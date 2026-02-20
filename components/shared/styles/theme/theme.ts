@@ -21,7 +21,7 @@ export const colors = {
   red: {
     error: "#C2534C",
   },
-};
+}
 
 export type Colors = typeof colors;
 
@@ -80,7 +80,7 @@ export const APP_LIGHT_COLOR_THEME = {
     textButtonAccentPressed: "#618909",
     textButtonAccentDisabled: "#DEDEDE",
   },
-};
+}
 
 export const APP_DARK_COLOR_THEME = {
   background: {
@@ -137,7 +137,7 @@ export const APP_DARK_COLOR_THEME = {
     textButtonAccentPressed: "#DEDEDE",
     textButtonAccentDisabled: "#696969",
   },
-};
+}
 export type AppColorTheme = typeof APP_LIGHT_COLOR_THEME;
 
 export interface AppTheme {

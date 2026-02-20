@@ -1,4 +1,4 @@
-import { FONT_NOKWY, FONT_OUTFIT } from "./font";
+import { FONT_NOKWY, FONT_OUTFIT } from "./font"
 
 export const TYPOGRAPHY = {
   title_1_regular_55pt: {
@@ -64,6 +64,6 @@ export const TYPOGRAPHY = {
     lineHeight: 12,
     ...FONT_OUTFIT.regular,
   },
-};
+}
 
 export type TypographyKeys = keyof typeof TYPOGRAPHY;

@@ -1,2 +1,2 @@
-export * from './font';
-export * from './typography';
+export * from './font'
+export * from './typography'

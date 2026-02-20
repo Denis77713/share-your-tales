@@ -1,13 +1,13 @@
-import { persister, store } from "@shared/store/store";
-import { useFonts } from 'expo-font';
-import { Stack } from "expo-router";
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from "react";
-import { Provider } from "react-redux";
-import { PersistGate } from "redux-persist/integration/react";
+import { persister, store } from "@shared/store/store"
+import { useFonts } from 'expo-font'
+import { Stack } from "expo-router"
+import * as SplashScreen from 'expo-splash-screen'
+import { useEffect } from "react"
+import { Provider } from "react-redux"
+import { PersistGate } from "redux-persist/integration/react"
 
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -21,16 +21,16 @@ export default function RootLayout() {
     'Outfit-SemiBold': require('@shared/assets/fonts/outfit/Outfit-SemiBold.ttf'),
     'Outfit-Thin': require('@shared/assets/fonts/outfit/Outfit-Thin.ttf'),
     'Nokwy': require('@shared/assets/fonts/nokwy/nokwy.otf'),
-  });
+  })
 
   useEffect(() => {
     if (loaded || error) {
-      SplashScreen.hideAsync();
+      SplashScreen.hideAsync()
     }
-  }, [loaded, error]);
+  }, [loaded, error])
 
   if (!loaded && !error) {
-    return null;
+    return null
   }
 
   return (

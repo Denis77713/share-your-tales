@@ -26,12 +26,12 @@ export const FONT_OUTFIT = {
   black: {
     fontFamily: "Outfit-Black",
   },
-};
+}
 export const FONT_NOKWY = {
   regular: {
     fontFamily: "Nokwy",
   },
-} as const;
+} as const
 
 export type FontOutfitKeys = keyof typeof FONT_OUTFIT;
 export type FontNokwyKeys = keyof typeof FONT_NOKWY;

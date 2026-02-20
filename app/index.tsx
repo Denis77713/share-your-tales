@@ -1,13 +1,13 @@
-import { useTheme } from "@shared/hooks/use-theme";
-import { TYPOGRAPHY } from "@shared/index";
-import { useAppSelector } from "@shared/store/store";
-import { getStyles } from "@shared/styles/style-app";
-import { Text, View } from "react-native";
+import { useTheme } from "@shared/hooks/use-theme"
+import { TYPOGRAPHY } from "@shared/index"
+import { useAppSelector } from "@shared/store/store"
+import { getStyles } from "@shared/styles/style-app"
+import { Text, View } from "react-native"
 
 export default function Index() {
 
   const theme = useAppSelector((state) => state.theme)
-  const styles = useTheme(getStyles);
+  const styles = useTheme(getStyles)
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.color.text.textDisabled }}>
@@ -21,5 +21,5 @@ export default function Index() {
         Title 1_Regular_55pt
       </Text>
     </View>
-  );
+  )
 }
