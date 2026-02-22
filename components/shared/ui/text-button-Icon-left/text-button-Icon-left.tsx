@@ -35,6 +35,8 @@ export const TextButtonIconLeft: FC<TextButtonIconLeftProps> = ({
   const coloredIcon = UseWithIconColor(
     icon,
     disabled ? theme.control.textButtonIconLeft.disabled : iconColor,
+    24,
+    24,
   )
 
   return (

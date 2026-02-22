@@ -105,6 +105,16 @@ export const APP_LIGHT_COLOR_THEME = {
       loading: '#618909',
       disabled: '#DEDEDE',
     },
+    inputColor: {
+      initial: '#9B9B9B',
+      label: '#9B9B9B',
+      placeholder: '#9B9B9B',
+      typing: '#131313',
+      disabled: '#DEDEDE',
+      success: '#87B71F',
+      error: '#C2534C',
+      cursorColor: '#87B71F',
+    },
   },
 }
 
@@ -187,6 +197,16 @@ export const APP_DARK_COLOR_THEME = {
       initial: '#FFFFFF',
       loading: '#B8DE64',
       disabled: '#696969',
+    },
+    inputColor: {
+      initial: '#696969',
+      label: '#9B9B9B',
+      placeholder: '#696969',
+      typing: '#FFFFFF',
+      disabled: '#696969',
+      success: '#B8DE64',
+      error: '#C2534C',
+      cursorColor: '#B8DE64',
     },
   },
 }

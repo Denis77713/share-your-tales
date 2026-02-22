@@ -1,12 +1,10 @@
-import { useAppTheme, UserIcon } from '@shared/index'
+import { useAppTheme } from '@shared/index'
 import { Button } from '@shared/ui/button/button'
-import { TextButtonIconLeft } from '@shared/ui/text-button-Icon-left/text-button-Icon-left'
-import { TextButton } from '@shared/ui/text-button/text-button'
+import { InputBase } from '@shared/ui/inputs'
 import { View } from 'react-native'
 
 export default function Index() {
-  const { theme, themeId, setDark, setLight } = useAppTheme()
-  console.log(theme)
+  const { themeId, setDark, setLight } = useAppTheme()
   return (
     <View
       style={{
@@ -15,8 +13,11 @@ export default function Index() {
         alignItems: 'center',
       }}
     >
-      <TextButtonIconLeft text="qweqweqe" icon={<UserIcon />} />
-      <TextButton text="qweqweqe" isLoading />
+      <InputBase
+        style={{ marginBottom: 20 }}
+        label="asdas"
+        errorText="error"
+      />
       <Button
         onPress={() => (themeId === 'light' ? setDark() : setLight())}
         size="large"
