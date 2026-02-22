@@ -8,10 +8,13 @@ module.exports = defineConfig([
     plugins: {
       '@stylistic/js': stylisticJs,
     },
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+    },
     rules: {
       semi: 'off',
       '@stylistic/js/semi': ['error', 'never'],
-
       '@stylistic/js/no-extra-semi': 'error',
     },
   },
