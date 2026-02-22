@@ -1,12 +1,13 @@
-import { StyleSheet } from "react-native"
-import { AppColorTheme } from "./theme/theme"
-import { TYPOGRAPHY } from "./typography"
+import { StyleSheet } from 'react-native'
+import { AppColorTheme } from './theme/theme'
 
 export const getStyles = (theme: AppColorTheme) => {
+  return StyleSheet.create({})
+}
+export const getIconStyles = (theme: AppColorTheme) => {
   return StyleSheet.create({
-    container: {
-      backgroundColor: theme.text.textAccent,
-      ...TYPOGRAPHY.body_3_medium_14pt,
+    iconPlus: {
+      backgroundColor: theme.control.button.large.buttonInitial,
     },
   })
 }
