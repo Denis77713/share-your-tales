@@ -73,6 +73,13 @@ export const APP_LIGHT_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#CFCFCF',
+    eyeIcon: {
+      initial: '#9B9B9B',
+      typing: '#131313',
+      disabled: '#DEDEDE',
+      success: '#B8DE64',
+      error: '#C2534C',
+    },
   },
   control: {
     button: {
@@ -166,6 +173,13 @@ export const APP_DARK_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#303030',
+    eyeIcon: {
+      initial: '#696969',
+      typing: '#DEDEDE',
+      disabled: '#696969',
+      success: '#B8DE64',
+      error: '#C2534C',
+    },
   },
   control: {
     button: {

@@ -24,7 +24,7 @@ import {
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['auth', 'theme'],
+  whitelist: ['auth'],
   blacklist: [baseApi.reducerPath],
 }
 

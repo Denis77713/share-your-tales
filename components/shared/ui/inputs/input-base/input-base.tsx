@@ -21,6 +21,8 @@ export type InputBaseProps = TextInputProps & {
   styleInput?: StyleProp<TextStyle>
   style?: StyleProp<ViewStyle>
   editable?: boolean
+  isIconSuccess?: boolean
+  onChangeText?: ((text: string) => void) | undefined
 }
 
 export const InputBase: FC<InputBaseProps> = ({
@@ -30,7 +32,9 @@ export const InputBase: FC<InputBaseProps> = ({
   customIcon,
   styleInput,
   style,
+  isIconSuccess = true,
   editable = true,
+  onChangeText,
   ...props
 }) => {
   const { theme } = useAppTheme()
@@ -54,6 +58,9 @@ export const InputBase: FC<InputBaseProps> = ({
     if (text.length === 0) {
       setInputStylesState(styles.textInputInitial)
     }
+    if (onChangeText) {
+      onChangeText(text)
+    }
   }
 
   return (
@@ -68,7 +75,7 @@ export const InputBase: FC<InputBaseProps> = ({
           onChangeText={handleChangeText}
           {...props}
         />
-        {isSuccess ? (
+        {isSuccess && isIconSuccess ? (
           <View style={styles.iconCenter}>
             <CompleteIcon fill={styles.textInputSuccess.color} />
           </View>

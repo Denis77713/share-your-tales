@@ -1,20 +1,23 @@
-import { Control, Controller, FieldValues, Path } from "react-hook-form";
-import { InputBase, InputBaseProps } from "../input-base/input-base";
-import { FC } from "react";
+import {
+  Control,
+  Controller,
+  FieldValues,
+  Path,
+} from 'react-hook-form'
+import { InputBase, InputBaseProps } from '../input-base/input-base'
 
 type rules = {
-  required?: string;
+  required?: string
   pattern: {
-    value: RegExp;
-    message: string;
+    value: RegExp
+    message: string
   }
 }
 
-
 export type InputTextProps<T extends FieldValues> = InputBaseProps & {
-  control: Control<T>,
-  rules?: rules,
-  name: Path<T>,
+  control: Control<T>
+  rules?: rules
+  name: Path<T>
   isSubmitted?: boolean
 }
 
@@ -28,25 +31,21 @@ export const InputText = <T extends FieldValues>({
   customIcon,
   ...props
 }: InputTextProps<T>) => {
-
-
   return (
     <Controller
       control={control}
       name={name}
       rules={rules}
       render={({ field, fieldState }) => {
-
         const handleBlur = () => {
-          field.onBlur();
+          field.onBlur()
         }
 
         const isSuccess =
-          !fieldState.error
-          && fieldState.isTouched
-          && isSubmitted
-          && field.value?.length > 0
-
+          !fieldState.error &&
+          fieldState.isTouched &&
+          isSubmitted &&
+          field.value?.length > 0
 
         return (
           <InputBase
@@ -64,4 +63,4 @@ export const InputText = <T extends FieldValues>({
       }}
     />
   )
-};
+}
