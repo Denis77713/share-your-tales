@@ -61,6 +61,10 @@ export const APP_LIGHT_COLOR_THEME = {
         textButtonError: '#C2534C',
       },
     },
+    textTab: {
+      initial: '#131313',
+      active: '#FFFFFF',
+    },
   },
   icon: {
     iconPrimary: '#131313',
@@ -136,6 +140,10 @@ export const APP_LIGHT_COLOR_THEME = {
       error: '#C2534C',
       cursorColor: '#87B71F',
     },
+    tab: {
+      initial: '#F4F5F4',
+      active: '#87B71F',
+    },
   },
 }
 
@@ -174,6 +182,10 @@ export const APP_DARK_COLOR_THEME = {
         textButtonDisabled: '#696969',
         textButtonError: '#C2534C',
       },
+    },
+    textTab: {
+      initial: '#FFFFFF',
+      active: '#  131313',
     },
   },
   icon: {
@@ -249,6 +261,10 @@ export const APP_DARK_COLOR_THEME = {
       success: '#B8DE64',
       error: '#C2534C',
       cursorColor: '#B8DE64',
+    },
+    tab: {
+      initial: '#303030',
+      active: '#B8DE64',
     },
   },
 }
