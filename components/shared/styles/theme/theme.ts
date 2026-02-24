@@ -144,6 +144,18 @@ export const APP_LIGHT_COLOR_THEME = {
       initial: '#F4F5F4',
       active: '#87B71F',
     },
+    checkbox: {
+      checked: {
+        backgroundColor: '#DEDEDE',
+        border: 'transparent',
+        icon: '#618909',
+      },
+      unchecked: {
+        backgroundColor: 'transparent',
+        border: '#696969',
+        icon: '#618909',
+      },
+    },
   },
 }
 
@@ -265,6 +277,18 @@ export const APP_DARK_COLOR_THEME = {
     tab: {
       initial: '#303030',
       active: '#B8DE64',
+    },
+    checkbox: {
+      checked: {
+        backgroundColor: '#303030',
+        border: 'transparent',
+        icon: '#B8DE64',
+      },
+      unchecked: {
+        backgroundColor: 'transparent',
+        border: '#696969',
+        icon: '#B8DE64',
+      },
     },
   },
 }
