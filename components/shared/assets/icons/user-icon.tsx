@@ -6,7 +6,6 @@ export const UserIcon: React.FC<SvgProps> = ({ ...props }) => (
     height={props.height ? props.height : 21}
     viewBox="0 0 17 21"
     fill="none"
-    {...props}
   >
     <Path
       d="M11.9989 4.5C11.9989 6.57107 10.3199 8.25 8.24887 8.25C6.1778 8.25 4.49886 6.57107 4.49886 4.5C4.49886 2.42893 6.1778 0.75 8.24887 0.75C10.3199 0.75 11.9989 2.42893 11.9989 4.5Z"

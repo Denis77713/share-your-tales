@@ -67,6 +67,10 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   icon: {
+    avatar: {
+      icon: '#9B9B9B',
+      secondary: '#DEDEDE',
+    },
     iconPrimary: '#131313',
     iconSecondary: '#9B9B9B',
     iconTertiary: '#DEDEDE',
@@ -201,6 +205,10 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   icon: {
+    avatar: {
+      icon: '#131313',
+      secondary: '#303030',
+    },
     iconPrimary: '#FFFFFF',
     iconSecondary: '#DEDEDE',
     iconTertiary: '#696969',

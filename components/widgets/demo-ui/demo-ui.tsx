@@ -4,6 +4,7 @@ import { getStylesBase } from '@shared/styles/style-app'
 import { Checkbox } from '@shared/ui/checkbox/checkbox'
 import { RadioButton } from '@shared/ui/radio-button/radio-button'
 import { Tab } from '@shared/ui/tab'
+import { Avatar } from '@shared/uIkit/avatar/avatar'
 import { useState } from 'react'
 
 export const DemoUi = () => {
@@ -13,6 +14,9 @@ export const DemoUi = () => {
 
   return (
     <>
+      <Avatar isAuth style={stylesBase.marginBottom} size="large" />
+      <Avatar style={stylesBase.marginBottom} size="medium" />
+      <Avatar style={stylesBase.marginBottom} size="small" />
       <Button
         style={stylesBase.marginBottom}
         isLoading
