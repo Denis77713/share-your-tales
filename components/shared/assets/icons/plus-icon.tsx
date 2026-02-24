@@ -6,7 +6,6 @@ export const PlusIcon: React.FC<SvgProps> = ({ ...props }) => (
     height={props.height ? props.height : 20}
     viewBox="0 0 20 20"
     fill="none"
-    {...props}
   >
     <Path
       d="M9.75 0.75V18.75M18.75 9.75L0.75 9.75"

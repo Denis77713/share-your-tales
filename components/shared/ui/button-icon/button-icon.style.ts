@@ -32,6 +32,7 @@ type getStylesProps = {
   IconSize?: number
   IconColor?: string
   IconOnPressColor?: string
+  IconDisabledColor?: string
 }
 
 export const getStyles = ({
@@ -40,6 +41,7 @@ export const getStyles = ({
   IconSize,
   IconColor,
   IconOnPressColor,
+  IconDisabledColor,
 }: getStylesProps) => {
   let radius = getBorderRadius(borderRadius)
   let sizes = getIconSize(IconSize)
@@ -63,6 +65,9 @@ export const getStyles = ({
     },
     IconOnPressColor: {
       backgroundColor: pressColor,
+    },
+    IconDisabledColor: {
+      backgroundColor: IconDisabledColor,
     },
   })
 }

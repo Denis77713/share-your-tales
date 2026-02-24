@@ -1,5 +1,10 @@
 import { useTheme } from '@shared/hooks/use-theme'
-import { Button, useAppTheme } from '@shared/index'
+import {
+  Button,
+  ButtonIcon,
+  PlusIcon,
+  useAppTheme,
+} from '@shared/index'
 import { getStylesBase } from '@shared/styles/style-app'
 import { Checkbox } from '@shared/ui/checkbox/checkbox'
 import { RadioButton } from '@shared/ui/radio-button/radio-button'
@@ -8,7 +13,7 @@ import { Avatar } from '@shared/uIkit/avatar/avatar'
 import { useState } from 'react'
 
 export const DemoUi = () => {
-  const { themeId, setDark, setLight } = useAppTheme()
+  const { theme, themeId, setDark, setLight } = useAppTheme()
   const [tab, setTab] = useState('left')
   const stylesBase = useTheme(getStylesBase)
 
@@ -17,6 +22,19 @@ export const DemoUi = () => {
       <Avatar isAuth style={stylesBase.marginBottom} size="large" />
       <Avatar style={stylesBase.marginBottom} size="medium" />
       <Avatar style={stylesBase.marginBottom} size="small" />
+      <ButtonIcon
+        style={stylesBase.marginBottom}
+        IconColor={theme.icon.iconPlus.color.initial}
+        IconOnPressColor={theme.icon.iconPlus.color.pressed}
+        IconDisabledColor={theme.icon.iconPlus.color.disabled}
+        IconSize={56}
+        borderRadius={32}
+        InnerIconColor={theme.icon.iconPlus.icon.initial}
+        InnerIconDisabledColor={theme.icon.iconPlus.icon.disabled}
+        InnerIconOnPressColor={theme.icon.iconPlus.icon.pressed}
+        InnerIconSize={24}
+        Icon={<PlusIcon />}
+      />
       <Button
         style={stylesBase.marginBottom}
         isLoading

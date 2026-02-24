@@ -102,6 +102,19 @@ export const APP_LIGHT_COLOR_THEME = {
         icon: '#618909',
       },
     },
+    // icons
+    iconPlus: {
+      color: {
+        initial: '#87B71F',
+        pressed: '#618909',
+        disabled: '#DEDEDE',
+      },
+      icon: {
+        initial: '#FFFFFF',
+        pressed: '#FFFFFF',
+        disabled: '#9B9B9B',
+      },
+    },
   },
   control: {
     button: {
@@ -238,6 +251,20 @@ export const APP_DARK_COLOR_THEME = {
       small: {
         spinner: '#898989',
         icon: '#B8DE64',
+      },
+    },
+    // icons
+
+    iconPlus: {
+      color: {
+        initial: '#B8DE64',
+        pressed: '#131313',
+        disabled: '#DEDEDE',
+      },
+      icon: {
+        initial: '#131313',
+        pressed: '#B8DE64',
+        disabled: '#9B9B9B',
       },
     },
   },
