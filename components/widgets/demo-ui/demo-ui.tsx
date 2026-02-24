@@ -4,11 +4,14 @@ import {
   ButtonIcon,
   PlusIcon,
   useAppTheme,
+  UserIcon,
 } from '@shared/index'
 import { getStylesBase } from '@shared/styles/style-app'
 import { Checkbox } from '@shared/ui/checkbox/checkbox'
 import { RadioButton } from '@shared/ui/radio-button/radio-button'
 import { Tab } from '@shared/ui/tab'
+import { TextButtonIconLeft } from '@shared/ui/text-button-Icon-left/text-button-Icon-left'
+import { TextButton } from '@shared/ui/text-button/text-button'
 import { Avatar } from '@shared/uIkit/avatar/avatar'
 import { useState } from 'react'
 
@@ -22,6 +25,15 @@ export const DemoUi = () => {
       <Avatar isAuth style={stylesBase.marginBottom} size="large" />
       <Avatar style={stylesBase.marginBottom} size="medium" />
       <Avatar style={stylesBase.marginBottom} size="small" />
+      <TextButton
+        style={stylesBase.marginBottom}
+        text="text button"
+      />
+      <TextButtonIconLeft
+        style={stylesBase.marginBottom}
+        icon={<UserIcon />}
+        text="icon text"
+      />
       <ButtonIcon
         style={stylesBase.marginBottom}
         IconColor={theme.icon.iconPlus.color.initial}

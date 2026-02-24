@@ -15,8 +15,8 @@ export const getStyles = (theme: AppColorTheme) => {
     textButtonIconLeftInitial: {
       color: theme.control.textButtonIconLeft.initial,
     },
-    textButtonIconLeftLoading: {
-      color: theme.control.textButtonIconLeft.loading,
+    textButtonIconLeftPressed: {
+      color: theme.control.textButtonIconLeft.pressed,
     },
     textButtonIconLeftDisabled: {
       color: theme.control.textButtonIconLeft.disabled,

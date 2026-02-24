@@ -8,16 +8,34 @@ export const getStyles = (theme: AppColorTheme) => {
       ...TYPOGRAPHY.body_2_medium_16pt,
       textDecorationLine: 'underline',
     },
+    border: {
+      height: 1,
+      width: '100%',
+    },
+    // Text
     textButtonInitial: {
       color: theme.control.textButton.initial,
       textDecorationColor: theme.control.textButton.initial,
     },
-    textButtonLoading: {
-      color: theme.control.textButton.loading,
-      textDecorationColor: theme.control.textButton.loading,
+    textButtonPressed: {
+      color: theme.control.textButton.pressed,
+      textDecorationColor: theme.control.textButton.pressed,
     },
     textButtonDisabled: {
       color: theme.control.textButton.disabled,
+      textDecorationColor: theme.control.textButton.disabled,
+    },
+    // Icon
+    borderInitial: {
+      backgroundColor: theme.control.textButton.initial,
+      textDecorationColor: theme.control.textButton.initial,
+    },
+    borderPressed: {
+      backgroundColor: theme.control.textButton.pressed,
+      textDecorationColor: theme.control.textButton.pressed,
+    },
+    borderDisabled: {
+      backgroundColor: theme.control.textButton.disabled,
       textDecorationColor: theme.control.textButton.disabled,
     },
   })

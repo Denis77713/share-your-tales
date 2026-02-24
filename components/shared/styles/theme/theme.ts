@@ -139,12 +139,12 @@ export const APP_LIGHT_COLOR_THEME = {
     },
     textButton: {
       initial: '#B8DE64',
-      loading: '#75C537',
+      pressed: '#75C537',
       disabled: '#696969',
     },
     textButtonIconLeft: {
       initial: '#131313',
-      loading: '#618909',
+      pressed: '#618909',
       disabled: '#DEDEDE',
     },
     inputColor: {
@@ -291,12 +291,12 @@ export const APP_DARK_COLOR_THEME = {
     },
     textButton: {
       initial: '#87B71F',
-      loading: '#618909',
+      pressed: '#618909',
       disabled: '#DEDEDE',
     },
     textButtonIconLeft: {
       initial: '#FFFFFF',
-      loading: '#B8DE64',
+      pressed: '#B8DE64',
       disabled: '#696969',
     },
     inputColor: {
