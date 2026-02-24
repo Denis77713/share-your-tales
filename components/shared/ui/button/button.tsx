@@ -7,6 +7,7 @@ import {
   Text,
   ViewStyle,
 } from 'react-native'
+import { Spinner } from '../spinner/spinner'
 import { getStyles } from './button.style'
 
 type ButtonProps = PressableProps & {
@@ -16,6 +17,7 @@ type ButtonProps = PressableProps & {
   style?: StyleProp<ViewStyle>
   size?: 'small' | 'medium' | 'large'
   isError?: boolean
+  isLoading?: boolean
 }
 
 export const Button: FC<ButtonProps> = ({
@@ -25,10 +27,16 @@ export const Button: FC<ButtonProps> = ({
   style,
   size = 'large',
   isError,
+  isLoading,
   ...props
 }) => {
   const { theme } = useAppTheme()
   const styles = useMemo(() => getStyles(theme, size), [theme, size])
+
+  const spinnerColor = {
+    fill: theme.icon.spinner[size].spinner,
+    icon: theme.icon.spinner[size].icon,
+  }
 
   return (
     <Pressable
@@ -41,20 +49,26 @@ export const Button: FC<ButtonProps> = ({
         style,
       ]}
     >
-      {({ pressed }) => (
-        <Text
-          style={[
-            styles.font,
-            pressed
-              ? styles.textButtonPressed
-              : styles.textButtonInitial,
-            isError && styles.textButtonError,
-            disabled && styles.textButtonDisabled,
-          ]}
-        >
-          {text}
-        </Text>
-      )}
+      {({ pressed }) =>
+        isLoading ? (
+          <Text>
+            <Spinner loaderColor={spinnerColor} />
+          </Text>
+        ) : (
+          <Text
+            style={[
+              styles.font,
+              pressed && !isLoading
+                ? styles.textButtonPressed
+                : styles.textButtonInitial,
+              isError && styles.textButtonError,
+              disabled && styles.textButtonDisabled,
+            ]}
+          >
+            {text}
+          </Text>
+        )
+      }
     </Pressable>
   )
 }

@@ -80,6 +80,20 @@ export const APP_LIGHT_COLOR_THEME = {
       success: '#B8DE64',
       error: '#C2534C',
     },
+    spinner: {
+      large: {
+        spinner: '#C3DB90',
+        icon: '#618909',
+      },
+      medium: {
+        spinner: '#9B9B9B',
+        icon: '#618909',
+      },
+      small: {
+        spinner: '#C3DB90',
+        icon: '#618909',
+      },
+    },
   },
   control: {
     button: {
@@ -179,6 +193,20 @@ export const APP_DARK_COLOR_THEME = {
       disabled: '#696969',
       success: '#B8DE64',
       error: '#C2534C',
+    },
+    spinner: {
+      large: {
+        spinner: '#979797',
+        icon: '#B8DE64',
+      },
+      medium: {
+        spinner: '#898989',
+        icon: '#B8DE64',
+      },
+      small: {
+        spinner: '#898989',
+        icon: '#B8DE64',
+      },
     },
   },
   control: {
