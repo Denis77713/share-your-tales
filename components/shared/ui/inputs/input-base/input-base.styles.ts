@@ -8,6 +8,7 @@ export const getStyles = (theme: AppColorTheme) => {
       marginBottom: 10,
       width: '100%',
       ...TYPOGRAPHY.body_5_regular_16pt,
+      height: 49,
     },
     wrapper: {
       width: '100%',

@@ -16,15 +16,17 @@ export const getStyles = (theme: AppColorTheme) => {
       width: 171,
       flexDirection: 'row',
       justifyContent: 'center',
+      alignItems: 'center',
     },
 
     activeTab: {
       backgroundColor: theme.control.tab.active,
     },
     text: {
-      height: '100%',
       textAlignVertical: 'center',
       color: theme.text.textTab.initial,
+      textAlign: 'center',
+      ...TYPOGRAPHY.body_4_regular_18pt,
     },
     activeText: {
       color: theme.text.textTab.active,
