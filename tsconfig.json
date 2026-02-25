@@ -2,16 +2,16 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@app/*": ["./components/app/*"],
+      "@processes/*": ["./components/processes/*"],
+      "@pages/*": ["./components/pages/*"],
+      "@widgets/*": ["./components/widgets/*"],
+      "@features/*": ["./components/features/*"],
+      "@entities/*": ["./components/entities/*"],
+      "@shared/*": ["./components/shared/*"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
