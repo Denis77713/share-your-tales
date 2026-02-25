@@ -5,6 +5,12 @@ import { Tabs } from 'expo-router'
 function TabsLayout() {
   const { theme } = useAppTheme()
 
+  const routes = [
+    { name: 'main', title: 'Main', icon: HomeIcon },
+    { name: 'favorites', title: 'Favorites', icon: FavoritesIcon },
+    { name: 'my-posts', title: 'My Posts', icon: MyPostsIcon },
+  ]
+
   return (
     <Tabs
       screenOptions={{
@@ -12,33 +18,18 @@ function TabsLayout() {
         tabBarInactiveTintColor: theme.icon.iconTertiary,
       }}
     >
-      <Tabs.Screen
-        name="main"
-        options={{
-          title: 'Main',
-          tabBarIcon: ({ color }) => (
-            <HomeIcon fill={color} stroke={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="favorites"
-        options={{
-          title: 'Favorites',
-          tabBarIcon: ({ color }) => (
-            <FavoritesIcon fill={color} stroke={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="my-posts"
-        options={{
-          title: 'My Posts Icon',
-          tabBarIcon: ({ color }) => (
-            <MyPostsIcon fill={color} stroke={color} />
-          ),
-        }}
-      />
+      {routes.map((route) => (
+        <Tabs.Screen
+          key={route.name}
+          name={route.name}
+          options={{
+            title: route.title,
+            tabBarIcon: ({ color }) => (
+              <route.icon fill={color} stroke={color} />
+            ),
+          }}
+        />
+      ))}
     </Tabs>
   )
 }

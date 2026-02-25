@@ -1,22 +1,22 @@
 import { Stack } from 'expo-router'
 
 export default function AuthLayout() {
+  const routes = [
+    { name: 'login', title: 'login' },
+    { name: 'register', title: 'register' },
+  ]
+
   return (
     <Stack>
-      <Stack.Screen
-        name="login"
-        options={{
-          title: 'Вход',
-          headerShown: true,
-        }}
-      />
-      <Stack.Screen
-        name="register"
-        options={{
-          title: 'Регистрация',
-          headerShown: true,
-        }}
-      />
+      {routes.map((route) => (
+        <Stack.Screen
+          key={route.name}
+          name={route.name}
+          options={{
+            title: route.title,
+          }}
+        />
+      ))}
     </Stack>
   )
 }
