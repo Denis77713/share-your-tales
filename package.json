@@ -57,5 +57,6 @@
     "prettier": "^3.8.1",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "main": "expo-router/entry"
 }

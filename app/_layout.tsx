@@ -8,7 +8,7 @@ import { PersistGate } from 'redux-persist/integration/react'
 
 SplashScreen.preventAutoHideAsync()
 
-export default function RootLayout() {
+function RootLayout() {
   const [loaded, error] = useFonts({
     'Outfit-Black': require('@shared/assets/fonts/outfit/Outfit-Black.ttf'),
     'Outfit-Bold': require('@shared/assets/fonts/outfit/Outfit-Bold.ttf'),
@@ -31,12 +31,26 @@ export default function RootLayout() {
   if (!loaded && !error) {
     return null
   }
+  const isAuth = false
 
   return (
     <Provider store={store}>
       <PersistGate persistor={persister}>
-        <Stack />
+        <Stack>
+          {isAuth ? (
+            <Stack.Screen
+              name="(auth)"
+              options={{ headerShown: false }}
+            />
+          ) : (
+            <Stack.Screen
+              name="(app)"
+              options={{ headerShown: false }}
+            />
+          )}
+        </Stack>
       </PersistGate>
     </Provider>
   )
 }
+export default RootLayout
