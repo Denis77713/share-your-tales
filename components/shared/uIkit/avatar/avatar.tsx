@@ -1,7 +1,8 @@
 import { UserIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks/use-app-theme'
+import { Image } from 'expo-image'
 import { useMemo } from 'react'
-import { Image, StyleProp, View, ViewStyle } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { getStyles } from './avatar.style'
 
 type AvatarProps = {
@@ -24,6 +25,8 @@ export const Avatar: React.FC<AvatarProps> = ({
         <Image
           style={styles.iconColor}
           source={require('./img/avatar.png')}
+          contentFit="cover"
+          transition={1000}
         />
       ) : (
         <UserIcon
