@@ -8,6 +8,9 @@ export const getStyles = (theme: AppColorTheme) => {
       ...TYPOGRAPHY.body_2_medium_16pt,
       textDecorationLine: 'underline',
     },
+    container: {
+      alignSelf: 'flex-start',
+    },
     border: {
       height: 1,
       width: '100%',

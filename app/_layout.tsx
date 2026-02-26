@@ -31,7 +31,7 @@ function RootLayout() {
   if (!loaded && !error) {
     return null
   }
-  const isAuth = false
+  const isAuth = true
 
   return (
     <Provider store={store}>

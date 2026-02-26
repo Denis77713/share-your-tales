@@ -1,10 +1,6 @@
-import { Text } from 'react-native'
+import { RegisterPage } from '@pages/register/ui/register-page'
 
 const Register = () => {
-  return (
-    <>
-      <Text>register</Text>
-    </>
-  )
+  return <RegisterPage />
 }
 export default Register

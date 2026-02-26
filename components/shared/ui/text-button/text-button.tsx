@@ -12,21 +12,21 @@ import { getStyles } from './text-button.style'
 type TextButtonProps = {
   text: string
   disabled?: boolean
-  isLoading?: boolean
   style?: StyleProp<ViewStyle>
+  onPress: () => void
 }
 export const TextButton: FC<TextButtonProps> = ({
   text,
   disabled,
-  isLoading,
   style,
+  onPress,
 }) => {
   const styles = useTheme(getStyles)
 
   return (
-    <Pressable>
+    <Pressable onPress={onPress} disabled={disabled}>
       {({ pressed }) => (
-        <View style={style}>
+        <View style={[styles.container, style]}>
           <Text
             style={[
               pressed

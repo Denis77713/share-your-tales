@@ -1,10 +1,6 @@
-import { Text } from 'react-native'
+import { LoginPage } from '@pages/login/ui/login-page'
 
 const Login = () => {
-  return (
-    <>
-      <Text>login</Text>
-    </>
-  )
+  return <LoginPage />
 }
 export default Login
