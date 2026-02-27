@@ -21,7 +21,8 @@
         "hermesEnabled": true
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.shareyourtales"
     },
     "web": {
       "output": "static",
