@@ -20,6 +20,8 @@
     "@react-navigation/native": "^7.1.31",
     "@reduxjs/toolkit": "^2.11.2",
     "@shopify/flash-list": "2.0.2",
+    "browserslist": "^4.28.1",
+    "caniuse-lite": "^1.0.30001774",
     "expo": "~54.0.33",
     "expo-constants": "~18.0.13",
     "expo-font": "~14.0.11",
