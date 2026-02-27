@@ -4,31 +4,9 @@ import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 
 function RootLayout() {
-  const isAuth = true
+  const isAuth = false
 
   return (
-    // <Provider store={store}>
-    //   <View
-    //     style={{
-    //       flex: 1,
-    //       justifyContent: 'center',
-    //       alignItems: 'center',
-    //     }}
-    //   >
-    //     <Text>Hello World</Text>
-    //   </View>
-    // </Provider>
-    //
-    // <View
-    //   style={{
-    //     flex: 1,
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    //   }}
-    // >
-    //   <Text>Hello World</Text>
-    // </View>
-    //
     <Provider store={store}>
       <PersistGate persistor={persister}>
         <Stack>
@@ -39,7 +17,7 @@ function RootLayout() {
             />
           ) : (
             <Stack.Screen
-              name="(app)"
+              name="(tabs)"
               options={{ headerShown: false }}
             />
           )}
