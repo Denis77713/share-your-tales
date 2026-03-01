@@ -28,6 +28,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "expo-image",
       "expo-router",
       [
         "expo-splash-screen",
@@ -43,7 +44,8 @@
             "imageWidth": 150
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

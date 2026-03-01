@@ -23,6 +23,7 @@ function TabsLayout() {
           key={route.name}
           name={route.name}
           options={{
+            headerShown: false,
             title: route.title,
             tabBarIcon: ({ color }) => (
               <route.icon fill={color} stroke={color} />
