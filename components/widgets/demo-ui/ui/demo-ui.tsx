@@ -3,6 +3,7 @@ import {
   Button,
   ButtonIcon,
   PlusIcon,
+  TextButton,
   useAppTheme,
   UserIcon,
 } from '@shared/index'
@@ -11,7 +12,6 @@ import { Checkbox } from '@shared/ui/checkbox/checkbox'
 import { RadioButton } from '@shared/ui/radio-button/radio-button'
 import { Tab } from '@shared/ui/tab'
 import { TextButtonIconLeft } from '@shared/ui/text-button-Icon-left/text-button-Icon-left'
-import { TextButton } from '@shared/ui/text-button/text-button'
 import { Avatar } from '@shared/uIkit/avatar/avatar'
 import { useState } from 'react'
 

@@ -1,0 +1,219 @@
+import {
+  DarkThemeIcon,
+  ExitIcon,
+  LightThemeIcon,
+  UserIcon,
+} from '@shared/assets'
+import { useAppTheme } from '@shared/hooks'
+import { useAppDispatch, useAppSelector } from '@shared/store'
+import { TextButtonIconLeft } from '@shared/ui'
+import { Avatar } from '@shared/uIkit'
+import React, { FC, useEffect, useMemo, useRef } from 'react'
+import {
+  Animated,
+  Dimensions,
+  PanResponder,
+  Text,
+  View,
+} from 'react-native'
+import { switchSideMenu } from '../model/side-menu-slice'
+import { getStyles } from './side-menu.styles'
+
+const { width } = Dimensions.get('window')
+const DRAWER_WIDTH = width * 0.8
+
+type SideMenuProps = {
+  children: React.ReactNode
+  userName: string
+}
+
+export const SideMenu: FC<SideMenuProps> = ({
+  children,
+  userName,
+}) => {
+  const { theme, themeId, setDark, setLight } = useAppTheme()
+
+  const styles = useMemo(
+    () => getStyles(theme, DRAWER_WIDTH),
+    [theme],
+  )
+  const isOpened = useAppSelector((state) => state.sideMenu.isOpened)
+  const dispatch = useAppDispatch()
+
+  const translateX = useRef(new Animated.Value(-DRAWER_WIDTH)).current
+  const overlayOpacity = useRef(new Animated.Value(0)).current
+
+  useEffect(() => {
+    if (isOpened) {
+      Animated.parallel([
+        Animated.timing(translateX, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(overlayOpacity, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start()
+    } else {
+      Animated.parallel([
+        Animated.timing(translateX, {
+          toValue: -DRAWER_WIDTH,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(overlayOpacity, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start()
+    }
+  }, [isOpened])
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        const isFromLeftEdge = gestureState.x0 < 30
+        const isHorizontalSwipe =
+          Math.abs(gestureState.dx) > Math.abs(gestureState.dy)
+        const isSignificantSwipe = Math.abs(gestureState.dx) > 20
+
+        return (
+          isFromLeftEdge && isHorizontalSwipe && isSignificantSwipe
+        )
+      },
+      onPanResponderMove: (_, gestureState) => {
+        if (!isOpened && gestureState.dx > 0) {
+          const newValue = Math.min(
+            0,
+            -DRAWER_WIDTH + gestureState.dx,
+          )
+          translateX.setValue(newValue)
+          overlayOpacity.setValue(gestureState.dx / DRAWER_WIDTH)
+        }
+      },
+      onPanResponderRelease: (_, gestureState) => {
+        const { dx, vx } = gestureState
+
+        if (dx > DRAWER_WIDTH * 0.3 || vx > 0.5) {
+          dispatch(switchSideMenu(true))
+        } else {
+          Animated.parallel([
+            Animated.timing(translateX, {
+              toValue: -DRAWER_WIDTH,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+            Animated.timing(overlayOpacity, {
+              toValue: 0,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+          ]).start()
+        }
+      },
+    }),
+  ).current
+
+  const drawerPanResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        return (
+          isOpened &&
+          Math.abs(gestureState.dx) > Math.abs(gestureState.dy)
+        )
+      },
+      onPanResponderMove: (_, gestureState) => {
+        if (gestureState.dx < 0) {
+          const newValue = Math.max(-DRAWER_WIDTH, gestureState.dx)
+          translateX.setValue(newValue)
+          overlayOpacity.setValue(
+            1 - Math.abs(gestureState.dx) / DRAWER_WIDTH,
+          )
+        }
+      },
+      onPanResponderRelease: (_, gestureState) => {
+        const { dx, vx } = gestureState
+
+        if (dx < -DRAWER_WIDTH * 0.3 || vx < -0.5) {
+          dispatch(switchSideMenu(false))
+        } else {
+          Animated.parallel([
+            Animated.timing(translateX, {
+              toValue: 0,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+            Animated.timing(overlayOpacity, {
+              toValue: 1,
+              duration: 200,
+              useNativeDriver: true,
+            }),
+          ]).start()
+        }
+      },
+    }),
+  ).current
+
+  return (
+    <>
+      <View style={{ flex: 1 }} {...panResponder.panHandlers}>
+        {children}
+      </View>
+
+      <Animated.View
+        style={[
+          styles.overlay,
+          {
+            opacity: overlayOpacity,
+            pointerEvents: isOpened ? 'auto' : 'none',
+          },
+        ]}
+      >
+        <View
+          style={styles.overlayTouch}
+          onTouchEnd={() => dispatch(switchSideMenu(false))}
+        />
+      </Animated.View>
+
+      <Animated.View
+        style={[
+          styles.drawer,
+          {
+            transform: [{ translateX }],
+          },
+        ]}
+        {...drawerPanResponder.panHandlers}
+      >
+        <View style={styles.drawerContent}>
+          <View>
+            <Avatar size="medium" style={styles.icon} />
+            <Text style={styles.drawerTitle}>{userName}</Text>
+            <TextButtonIconLeft
+              style={styles.profile}
+              text="profile"
+              icon={<UserIcon />}
+            />
+            <TextButtonIconLeft text="Exit" icon={<ExitIcon />} />
+          </View>
+          <TextButtonIconLeft
+            onPress={() =>
+              themeId === 'light' ? setDark() : setLight()
+            }
+            text={themeId === 'light' ? 'Light theme' : 'Dark theme'}
+            icon={
+              themeId === 'light' ? (
+                <LightThemeIcon />
+              ) : (
+                <DarkThemeIcon />
+              )
+            }
+          />
+        </View>
+      </Animated.View>
+    </>
+  )
+}

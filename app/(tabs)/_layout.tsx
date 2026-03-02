@@ -1,5 +1,7 @@
+import { SideMenu } from '@entities/side-menu'
 import { FavoritesIcon, HomeIcon, MyPostsIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/index'
+import { HeaderTabs } from '@widgets/header-tabs'
 import { Tabs } from 'expo-router'
 
 function TabsLayout() {
@@ -12,26 +14,33 @@ function TabsLayout() {
   ]
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: theme.icon.iconAccent,
-        tabBarInactiveTintColor: theme.icon.iconTertiary,
-      }}
-    >
-      {routes.map((route) => (
-        <Tabs.Screen
-          key={route.name}
-          name={route.name}
-          options={{
-            headerShown: false,
-            title: route.title,
-            tabBarIcon: ({ color }) => (
-              <route.icon fill={color} stroke={color} />
-            ),
-          }}
-        />
-      ))}
-    </Tabs>
+    <SideMenu userName="User">
+      <Tabs
+        screenOptions={({ route }) => ({
+          tabBarActiveTintColor: theme.icon.iconAccent,
+          tabBarInactiveTintColor: theme.icon.iconTertiary,
+          header: () => (
+            <HeaderTabs
+              text={
+                routes.find((r) => r.name === route.name)?.title || ''
+              }
+            />
+          ),
+        })}
+      >
+        {routes.map((route) => (
+          <Tabs.Screen
+            key={route.name}
+            name={route.name}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <route.icon fill={color} stroke={color} />
+              ),
+            }}
+          />
+        ))}
+      </Tabs>
+    </SideMenu>
   )
 }
 export default TabsLayout

@@ -13,7 +13,7 @@ type TextButtonProps = {
   text: string
   disabled?: boolean
   style?: StyleProp<ViewStyle>
-  onPress: () => void
+  onPress?: () => void
 }
 export const TextButton: FC<TextButtonProps> = ({
   text,

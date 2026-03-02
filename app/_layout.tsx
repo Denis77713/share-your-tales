@@ -16,7 +16,7 @@ function RootLayout() {
   return (
     <Provider store={store}>
       <PersistGate persistor={persister}>
-        <Stack />
+        <Stack screenOptions={{ headerShown: false }} />
       </PersistGate>
     </Provider>
   )
