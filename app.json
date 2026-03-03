@@ -27,26 +27,7 @@
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": [
-      "expo-image",
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "ios": {
-            "backgroundColor": "#ffffff",
-            "image": "./assets/images/splash-icon.png",
-            "resizeMode": "cover"
-          },
-          "android": {
-            "backgroundColor": "#f50707",
-            "image": "./assets/images/spinner-tree.png",
-            "imageWidth": 150
-          }
-        }
-      ],
-      "expo-secure-store"
-    ],
+    "plugins": ["expo-image", "expo-router", "expo-secure-store"],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
