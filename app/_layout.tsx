@@ -1,3 +1,6 @@
+import { ApolloClient, InMemoryCache } from '@apollo/client/core'
+import { HttpLink } from '@apollo/client/link/http'
+import { ApolloProvider } from '@apollo/client/react'
 import { SplashScreen } from '@entities/splash-screen.tsx/ui/splash-screen'
 import { persister, store } from '@shared/store'
 import ExpoFullscreenSplash, {
@@ -27,18 +30,30 @@ export default function RootLayout() {
       }, 0)
     }
   })
+
+  const httpLink = new HttpLink({
+    uri: 'https://internship-social-media.purrweb.net/graphql',
+  })
+
+  const client = new ApolloClient({
+    link: httpLink,
+    cache: new InMemoryCache(),
+  })
+
   return (
     <Provider store={store}>
       <PersistGate persistor={persister}>
-        <KeyboardProvider>
-          <ExpoFullscreenSplash
-            ref={splashRef}
-            SplashComponent={<SplashScreen />}
-            autoHide={false}
-          >
-            <Stack screenOptions={{ headerShown: false }} />
-          </ExpoFullscreenSplash>
-        </KeyboardProvider>
+        <ApolloProvider client={client}>
+          <KeyboardProvider>
+            <ExpoFullscreenSplash
+              ref={splashRef}
+              SplashComponent={<SplashScreen />}
+              autoHide={false}
+            >
+              <Stack screenOptions={{ headerShown: false }} />
+            </ExpoFullscreenSplash>
+          </KeyboardProvider>
+        </ApolloProvider>
       </PersistGate>
     </Provider>
   )

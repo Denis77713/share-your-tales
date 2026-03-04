@@ -1,0 +1,7 @@
+schema: 'https://internship-social-media.purrweb.net/graphql'
+documents: 'app/**/*.{ts,tsx}'
+generates:
+  types/graphql.ts:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
