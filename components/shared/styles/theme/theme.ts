@@ -42,6 +42,7 @@ export const APP_LIGHT_COLOR_THEME = {
   },
   text: {
     textPrimary: '#131313',
+    title: '#87B71F',
     textButton: {
       large: {
         textButtonInitial: '#FFFFFF',
@@ -192,6 +193,7 @@ export const APP_DARK_COLOR_THEME = {
     borderUnderline: '#B8DE64',
   },
   text: {
+    title: '#B8DE64',
     textPrimary: '#FFFFFF',
 
     textButton: {

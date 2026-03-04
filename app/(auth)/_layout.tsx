@@ -13,6 +13,8 @@ export default function AuthLayout() {
           key={route.name}
           name={route.name}
           options={{
+            headerShown: false,
+
             title: route.title,
           }}
         />
