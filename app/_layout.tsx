@@ -1,16 +1,17 @@
+import { SplashScreen } from '@entities/splash-screen.tsx/ui/splash-screen'
 import { persister, store } from '@shared/store'
-import SplashScreen from 'components/SplashScreen'
-import ExpoFullscreenSplash from 'expo-fullscreen-splash'
+import ExpoFullscreenSplash, {
+  SplashScreenRef,
+} from 'expo-fullscreen-splash'
 import { router, Stack } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 
 export default function RootLayout() {
-  const splashRef = useRef(null)
+  const splashRef = useRef<SplashScreenRef>(null)
 
   useEffect(() => {
-    // Например, скрыть через 2 секунды
     const timer = setTimeout(() => {
       splashRef.current?.hide()
     }, 2000)
@@ -31,7 +32,7 @@ export default function RootLayout() {
         <ExpoFullscreenSplash
           ref={splashRef}
           SplashComponent={<SplashScreen />}
-          autoHide={false} // управляем сами через hide()
+          autoHide={false}
         >
           <Stack screenOptions={{ headerShown: false }} />
         </ExpoFullscreenSplash>

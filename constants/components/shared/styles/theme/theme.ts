@@ -102,7 +102,6 @@ export const APP_LIGHT_COLOR_THEME = {
         icon: '#618909',
       },
     },
-    // icons
     iconPlus: {
       color: {
         initial: '#87B71F',
@@ -253,8 +252,6 @@ export const APP_DARK_COLOR_THEME = {
         icon: '#B8DE64',
       },
     },
-    // icons
-
     iconPlus: {
       color: {
         initial: '#B8DE64',

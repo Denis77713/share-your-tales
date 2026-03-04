@@ -7,28 +7,6 @@ function RootLayout() {
   const isAuth = false
 
   return (
-    // <Provider store={store}>
-    //   <View
-    //     style={{
-    //       flex: 1,
-    //       justifyContent: 'center',
-    //       alignItems: 'center',
-    //     }}
-    //   >
-    //     <Text>Hello World</Text>
-    //   </View>
-    // </Provider>
-    //
-    // <View
-    //   style={{
-    //     flex: 1,
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    //   }}
-    // >
-    //   <Text>Hello World</Text>
-    // </View>
-    //
     <Provider store={store}>
       <PersistGate persistor={persister}>
         <Stack>

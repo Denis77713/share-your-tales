@@ -1,29 +1,8 @@
 import { Button } from '@shared/ui'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
-import { StyleSheet, View } from 'react-native'
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'relative',
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  image: {
-    flex: 1,
-    width: '100%',
-    backgroundColor: '#0553',
-  },
-  button: {
-    position: 'absolute',
-    bottom: 50,
-  },
-  button2: {
-    position: 'absolute',
-    bottom: 170,
-  },
-})
+import { View } from 'react-native'
+import { styles } from './index.style'
 
 const Index = () => {
   return (
