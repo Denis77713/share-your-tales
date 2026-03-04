@@ -5,12 +5,19 @@ import { StyleSheet } from 'react-native'
 export const getStyles = (theme: AppColorTheme) => {
   return StyleSheet.create({
     container: {
-      paddingHorizontal: 16,
       marginBottom: 62,
       flex: 1,
     },
-    lastInputLogin: {
+    scrollContent: {
+      paddingTop: 40,
+      paddingHorizontal: 16,
+      flexGrow: 1,
+    },
+    lastInputSignUp: {
       paddingBottom: 71,
+    },
+    lastInputSignIn: {
+      paddingBottom: 154,
     },
     bottomTextContainer: {
       flexDirection: 'row',

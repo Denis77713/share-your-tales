@@ -13,30 +13,37 @@ import {
 import { router } from 'expo-router'
 import { useForm } from 'react-hook-form'
 import { Text, View } from 'react-native'
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { getStyles } from '../auth.style'
 
 export const SignUp = () => {
   const {
     control,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { isValid },
   } = useForm({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
       email: '',
       password: '',
+      confirmPassword: '',
     },
     mode: 'onBlur',
   })
   const onSubmit = (data: SignUpFormData) => {
     console.log(data)
   }
-  console.log(errors)
 
   const styles = useTheme(getStyles)
 
   return (
-    <View style={styles.container}>
+    <KeyboardAwareScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      bottomOffset={20}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={styles.title}>Join us</Text>
       <Text style={styles.description}>
         You will be able to fully communicate
@@ -56,7 +63,7 @@ export const SignUp = () => {
         placeholder="Enter your password"
       />
       <InputPassword
-        style={[styles.lastInputLogin, styles.input]}
+        style={[styles.lastInputSignUp, styles.input]}
         label="Confirm password"
         control={control}
         name="confirmPassword"
@@ -77,6 +84,6 @@ export const SignUp = () => {
         onPress={handleSubmit(onSubmit)}
         disabled={!isValid}
       />
-    </View>
+    </KeyboardAwareScrollView>
   )
 }

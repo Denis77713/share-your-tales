@@ -1,13 +1,5 @@
-import { TextButton } from '@shared/ui/text-button/text-button'
-import { router } from 'expo-router'
+import { SignIn } from '@features/auth'
 
 export const LoginPage = () => {
-  return (
-    <>
-      <TextButton
-        onPress={() => router.replace('/(auth)/register')}
-        text="Register"
-      />
-    </>
-  )
+  return <SignIn />
 }

@@ -14,3 +14,12 @@ export const SignUpSchema = z
   })
 
 export type SignUpFormData = z.infer<typeof SignUpSchema>
+
+export const SignInSchema = z.object({
+  email: z.string().email('Некорректный email'),
+  password: z
+    .string()
+    .min(6, 'Пароль должен содержать минимум 6 символов'),
+})
+
+export type SignInFormData = z.infer<typeof SignInSchema>

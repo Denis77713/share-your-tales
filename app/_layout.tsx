@@ -5,6 +5,7 @@ import ExpoFullscreenSplash, {
 } from 'expo-fullscreen-splash'
 import { router, Stack } from 'expo-router'
 import { useEffect, useRef } from 'react'
+import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 
@@ -29,13 +30,15 @@ export default function RootLayout() {
   return (
     <Provider store={store}>
       <PersistGate persistor={persister}>
-        <ExpoFullscreenSplash
-          ref={splashRef}
-          SplashComponent={<SplashScreen />}
-          autoHide={false}
-        >
-          <Stack screenOptions={{ headerShown: false }} />
-        </ExpoFullscreenSplash>
+        <KeyboardProvider>
+          <ExpoFullscreenSplash
+            ref={splashRef}
+            SplashComponent={<SplashScreen />}
+            autoHide={false}
+          >
+            <Stack screenOptions={{ headerShown: false }} />
+          </ExpoFullscreenSplash>
+        </KeyboardProvider>
       </PersistGate>
     </Provider>
   )
