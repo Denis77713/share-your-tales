@@ -21,6 +21,9 @@ export const colors = {
   red: {
     error: '#C2534C',
   },
+  DEFAULT: '#F5F5F5',
+  PRESS_DARK: '#696969',
+  PRESS_LIGHT: '#EBEBEB',
 }
 
 export type Colors = typeof colors

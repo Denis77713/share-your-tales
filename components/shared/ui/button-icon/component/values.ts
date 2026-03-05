@@ -1,3 +1,5 @@
+import { colors } from '@shared/styles/theme/theme'
+
 export const RADIUS = {
   DEFAULT: 20,
   SQUARE: 12,
@@ -10,8 +12,9 @@ export const SIZE = {
   SMALL: 34,
   DEFAULT: 80,
 }
+
 export const COLOR = {
-  DEFAULT: '#F5F5F5',
-  PRESS_DARK: '#696969',
-  PRESS_LIGHT: '#EBEBEB',
+  DEFAULT: colors.DEFAULT,
+  PRESS_DARK: colors.PRESS_DARK,
+  PRESS_LIGHT: colors.PRESS_LIGHT,
 }
