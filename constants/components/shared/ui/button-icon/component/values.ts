@@ -3,7 +3,6 @@ export const RADIUS = {
   SQUARE: 12,
   ELIPS: 95,
 }
-
 export const SIZE = {
   BIG: 65,
   MEDIUM: 46,
