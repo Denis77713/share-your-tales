@@ -1,0 +1,23 @@
+mutation SignUp($input: SignUpRequest!) {
+  userSignUp(input: $input) {
+    problem {
+      message
+    }
+    token
+    user {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+  }
+}

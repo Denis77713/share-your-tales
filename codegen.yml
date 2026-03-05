@@ -1,7 +1,14 @@
 schema: 'https://internship-social-media.purrweb.net/graphql'
-documents: 'app/**/*.{ts,tsx}'
+documents:
+  - 'components/**/*.graphql'
 generates:
-  types/graphql.ts:
+  ./components/shared/api/graphql/types.ts:
     plugins:
       - 'typescript'
       - 'typescript-operations'
+  ./components/shared/api/graphql/hooks.ts:
+    plugins:
+      - 'typescript-react-apollo'
+    config:
+      withHooks: true
+      reactApolloVersion: 3
