@@ -3,7 +3,7 @@ import {
   SignUpSchema,
 } from '@features/auth/libs/validation'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useSignUpMutation } from '@shared/api/graphql/hooks'
+import { useSignUpMutation } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
 import {
   Button,
