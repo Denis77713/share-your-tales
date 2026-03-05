@@ -48,6 +48,8 @@ export const SignIn = () => {
       console.log(response)
       if (response.data?.userSignIn.problem) {
         setErrorText(response.data?.userSignIn.problem.message)
+      } else {
+        router.replace('/(tabs)/main')
       }
     } catch (err) {
       console.log(err)

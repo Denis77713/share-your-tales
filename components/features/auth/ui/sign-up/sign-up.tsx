@@ -48,6 +48,8 @@ export const SignUp = () => {
       })
       if (response.data?.userSignUp.problem) {
         setErrorText(response.data?.userSignUp.problem.message)
+      } else {
+        router.replace('/(auth)/registration-success')
       }
       console.log(response)
     } catch (err) {
