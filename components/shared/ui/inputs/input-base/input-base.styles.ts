@@ -19,9 +19,6 @@ export const getStyles = (theme: AppColorTheme) => {
       bottom: 4,
       right: 4,
     },
-    errorText: {
-      color: theme.control.inputColor.error,
-    },
     positionRelative: {
       position: 'relative',
     },

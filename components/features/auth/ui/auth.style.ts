@@ -46,5 +46,13 @@ export const getStyles = (theme: AppColorTheme) => {
     input: {
       marginBottom: 16,
     },
+    error: {
+      marginHorizontal: 'auto',
+      position: 'absolute',
+      bottom: 160,
+      left: 0,
+      right: 0,
+      textAlign: 'center',
+    },
   })
 }

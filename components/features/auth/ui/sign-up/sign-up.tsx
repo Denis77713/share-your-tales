@@ -11,7 +11,9 @@ import {
   InputText,
   TextButton,
 } from '@shared/ui'
+import { ErrorMessage } from '@shared/ui/error-message/error-message'
 import { router } from 'expo-router'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Text, View } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
@@ -32,8 +34,10 @@ export const SignUp = () => {
     mode: 'onBlur',
   })
   const [signUp, { loading }] = useSignUpMutation()
+  const [errorText, setErrorText] = useState<string | null>(null)
 
   const onSubmit = async (data: SignUpFormData) => {
+    setErrorText(null)
     try {
       const response = await signUp({
         variables: {
@@ -42,6 +46,9 @@ export const SignUp = () => {
           passwordConfirm: data.confirmPassword,
         },
       })
+      if (response.data?.userSignUp.problem) {
+        setErrorText(response.data?.userSignUp.problem.message)
+      }
       console.log(response)
     } catch (err) {
       console.log(err)
@@ -83,6 +90,9 @@ export const SignUp = () => {
         name="confirmPassword"
         placeholder="Confirm your password"
       />
+      {errorText && (
+        <ErrorMessage style={styles.error} errorText={errorText} />
+      )}
       <View style={styles.bottomTextContainer}>
         <Text style={styles.bottomText}>
           Already have an account?
