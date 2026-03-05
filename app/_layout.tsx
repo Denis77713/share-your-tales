@@ -1,41 +1,41 @@
-import { persister, store } from '@shared/store/store'
-import { useFonts } from 'expo-font'
-import { Stack } from 'expo-router'
-import * as SplashScreen from 'expo-splash-screen'
-import { useEffect } from 'react'
+import { SplashScreen } from '@entities/splash-screen.tsx/ui/splash-screen'
+import { persister, store } from '@shared/store'
+import ExpoFullscreenSplash, {
+  SplashScreenRef,
+} from 'expo-fullscreen-splash'
+import { router, Stack } from 'expo-router'
+import { useEffect, useRef } from 'react'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 
-SplashScreen.preventAutoHideAsync()
-
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    'Outfit-Black': require('@shared/assets/fonts/outfit/Outfit-Black.ttf'),
-    'Outfit-Bold': require('@shared/assets/fonts/outfit/Outfit-Bold.ttf'),
-    'Outfit-ExtraBold': require('@shared/assets/fonts/outfit/Outfit-ExtraBold.ttf'),
-    'Outfit-ExtraLight': require('@shared/assets/fonts/outfit/Outfit-ExtraLight.ttf'),
-    'Outfit-Light': require('@shared/assets/fonts/outfit/Outfit-Light.ttf'),
-    'Outfit-Medium': require('@shared/assets/fonts/outfit/Outfit-Medium.ttf'),
-    'Outfit-Regular': require('@shared/assets/fonts/outfit/Outfit-Regular.ttf'),
-    'Outfit-SemiBold': require('@shared/assets/fonts/outfit/Outfit-SemiBold.ttf'),
-    'Outfit-Thin': require('@shared/assets/fonts/outfit/Outfit-Thin.ttf'),
-    Nokwy: require('@shared/assets/fonts/nokwy/nokwy.otf'),
-  })
+  const splashRef = useRef<SplashScreenRef>(null)
 
   useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync()
+    const timer = setTimeout(() => {
+      splashRef.current?.hide()
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const isAuth = false
+  useEffect(() => {
+    if (isAuth) {
+      setTimeout(() => {
+        router.replace('/(tabs)/main')
+      }, 0)
     }
-  }, [loaded, error])
-
-  if (!loaded && !error) {
-    return null
-  }
-
+  })
   return (
     <Provider store={store}>
       <PersistGate persistor={persister}>
-        <Stack />
+        <ExpoFullscreenSplash
+          ref={splashRef}
+          SplashComponent={<SplashScreen />}
+          autoHide={false}
+        >
+          <Stack screenOptions={{ headerShown: false }} />
+        </ExpoFullscreenSplash>
       </PersistGate>
     </Provider>
   )

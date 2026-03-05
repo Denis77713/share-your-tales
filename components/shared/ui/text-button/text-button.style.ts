@@ -8,11 +8,13 @@ export const getStyles = (theme: AppColorTheme) => {
       ...TYPOGRAPHY.body_2_medium_16pt,
       textDecorationLine: 'underline',
     },
+    container: {
+      alignSelf: 'flex-start',
+    },
     border: {
       height: 1,
       width: '100%',
     },
-    // Text
     textButtonInitial: {
       color: theme.control.textButton.initial,
       textDecorationColor: theme.control.textButton.initial,
@@ -25,7 +27,6 @@ export const getStyles = (theme: AppColorTheme) => {
       color: theme.control.textButton.disabled,
       textDecorationColor: theme.control.textButton.disabled,
     },
-    // Icon
     borderInitial: {
       backgroundColor: theme.control.textButton.initial,
       textDecorationColor: theme.control.textButton.initial,

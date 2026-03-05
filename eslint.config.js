@@ -1,24 +1,10 @@
-const { defineConfig } = require('eslint/config')
-const expoConfig = require('eslint-config-expo/flat')
-const stylisticJs = require('@stylistic/eslint-plugin-js')
+// https://docs.expo.dev/guides/using-eslint/
+const { defineConfig } = require('eslint/config');
+const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expoConfig,
   {
-    plugins: {
-      '@stylistic/js': stylisticJs,
-    },
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-    },
-    rules: {
-      semi: 'off',
-      '@stylistic/js/semi': ['error', 'never'],
-      '@stylistic/js/no-extra-semi': 'error',
-    },
-  },
-  {
     ignores: ['dist/*'],
   },
-])
+]);

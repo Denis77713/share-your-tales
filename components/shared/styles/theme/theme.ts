@@ -21,6 +21,9 @@ export const colors = {
   red: {
     error: '#C2534C',
   },
+  DEFAULT: '#F5F5F5',
+  PRESS_DARK: '#696969',
+  PRESS_LIGHT: '#EBEBEB',
 }
 
 export type Colors = typeof colors
@@ -28,6 +31,7 @@ export type Colors = typeof colors
 export const APP_LIGHT_COLOR_THEME = {
   background: {
     bgPrimary: '#FFFFFF',
+    bgPrimaryOpacity: 'rgba(0, 0, 0, 0.5)',
     bgSecondary: '#F4F5F4',
     bgTertiary: '#DEDEDE',
     bgOverlay: 'rgba(48, 48, 48, 0.8)',
@@ -41,6 +45,7 @@ export const APP_LIGHT_COLOR_THEME = {
     borderUnderline: '#87B71F',
   },
   text: {
+    textPrimary: '#131313',
     textButton: {
       large: {
         textButtonInitial: '#FFFFFF',
@@ -102,7 +107,6 @@ export const APP_LIGHT_COLOR_THEME = {
         icon: '#618909',
       },
     },
-    // icons
     iconPlus: {
       color: {
         initial: '#87B71F',
@@ -179,6 +183,7 @@ export const APP_LIGHT_COLOR_THEME = {
 export const APP_DARK_COLOR_THEME = {
   background: {
     bgPrimary: '#131313',
+    bgPrimaryOpacity: 'rgba(0, 0, 0, 0.5)',
     bgSecondary: '#1B1B1B',
     bgTertiary: '#303030',
     bgOverlay: 'rgba(48, 48, 48, 0.8)',
@@ -192,6 +197,8 @@ export const APP_DARK_COLOR_THEME = {
     borderUnderline: '#B8DE64',
   },
   text: {
+    textPrimary: '#FFFFFF',
+
     textButton: {
       large: {
         textButtonInitial: '#B8DE64',
@@ -253,7 +260,6 @@ export const APP_DARK_COLOR_THEME = {
         icon: '#B8DE64',
       },
     },
-    // icons
 
     iconPlus: {
       color: {

@@ -1,4 +1,4 @@
-import { FONT_NOKWY, FONT_OUTFIT } from "./font"
+import { FONT_NOKWY, FONT_OUTFIT } from './font'
 
 export const TYPOGRAPHY = {
   title_1_regular_55pt: {
@@ -16,6 +16,11 @@ export const TYPOGRAPHY = {
     lineHeight: 32,
     ...FONT_OUTFIT.semiBold,
   },
+  title_4_SemiBold_20pt: {
+    fontSize: 20,
+    lineHeight: 20,
+    ...FONT_OUTFIT.semiBold,
+  },
 
   headline_1_semibold_18pt: {
     fontSize: 18,
@@ -26,6 +31,11 @@ export const TYPOGRAPHY = {
     fontSize: 14,
     lineHeight: 14,
     ...FONT_OUTFIT.semiBold,
+  },
+  title_2_Medium_32pt: {
+    fontSize: 32,
+    lineHeight: 32,
+    ...FONT_OUTFIT.medium,
   },
 
   body_1_medium_18pt: {
@@ -45,7 +55,7 @@ export const TYPOGRAPHY = {
   },
   body_4_regular_18pt: {
     fontSize: 18,
-    lineHeight: 18,
+    lineHeight: 20,
     ...FONT_OUTFIT.regular,
   },
   body_5_regular_16pt: {
@@ -66,4 +76,4 @@ export const TYPOGRAPHY = {
   },
 }
 
-export type TypographyKeys = keyof typeof TYPOGRAPHY;
+export type TypographyKeys = keyof typeof TYPOGRAPHY
