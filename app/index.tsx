@@ -1,13 +1,12 @@
+import { useTheme } from '@shared/hooks'
 import { Button } from '@shared/ui'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
-import { useEffect } from 'react'
 import { View } from 'react-native'
-import { styles } from './index.style'
+import { getStyles } from './index.style'
 
 const Index = () => {
-  useEffect(() => {}, [])
-
+  const styles = useTheme(getStyles)
   return (
     <View style={styles.container}>
       <Image

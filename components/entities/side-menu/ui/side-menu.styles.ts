@@ -13,7 +13,7 @@ export const getStyles = (
       left: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      backgroundColor: theme.background.bgPrimaryOpacity,
       zIndex: 999,
     },
     overlayTouch: {
@@ -27,7 +27,7 @@ export const getStyles = (
       height: '100%',
       backgroundColor: theme.background.bgPrimary,
       zIndex: 1000,
-      shadowColor: '#000',
+      shadowColor: theme.background.bgPrimary,
       shadowOffset: { width: 2, height: 0 },
       shadowOpacity: 0.3,
       shadowRadius: 5,
