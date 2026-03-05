@@ -266,8 +266,18 @@ export type UserModel = {
   updatedAt: Scalars['String']['output'];
 };
 
+export type SignInMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+}>;
+
+
+export type SignInMutation = { __typename?: 'Mutation', userSignIn: { __typename?: 'SignInResponse', token?: string | null, problem?: { __typename?: 'EmailOrPasswordIncorrectProblem', message: string } | null, user?: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } | null } };
+
 export type SignUpMutationVariables = Exact<{
-  input: SignUpRequest;
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+  passwordConfirm: Scalars['String']['input'];
 }>;
 
 

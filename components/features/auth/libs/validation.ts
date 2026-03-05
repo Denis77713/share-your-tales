@@ -31,7 +31,15 @@ export const SignInSchema = z.object({
   email: z.string().email('Некорректный email'),
   password: z
     .string()
-    .min(6, 'Пароль должен содержать минимум 6 символов'),
+    .min(6, 'Пароль должен содержать минимум 6 символов')
+    .regex(
+      /[A-Z]/,
+      'Пароль должен содержать хотя бы одну заглавную букву',
+    )
+    .regex(
+      /[!@#$%^&*(),.?":{}|<>]/,
+      'Пароль должен содержать хотя бы один спецсимвол (!@#$%^&*)',
+    ),
 })
 
 export type SignInFormData = z.infer<typeof SignInSchema>

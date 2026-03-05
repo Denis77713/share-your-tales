@@ -3,6 +3,7 @@ import {
   SignInSchema,
 } from '@features/auth/libs/validation'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useSignInMutation } from '@shared/api/graphql/hooks'
 import { useTheme } from '@shared/hooks'
 import {
   Button,
@@ -29,8 +30,21 @@ export const SignIn = () => {
     },
     mode: 'onBlur',
   })
-  const onSubmit = (data: SignInFormData) => {
-    console.log(data)
+  console.log(isValid)
+  const [signIn, { loading }] = useSignInMutation()
+
+  const onSubmit = async (data: SignInFormData) => {
+    try {
+      const response = await signIn({
+        variables: {
+          email: data.email,
+          password: data.password,
+        },
+      })
+      console.log(response)
+    } catch (err) {
+      console.log(err)
+    }
   }
 
   const styles = useTheme(getStyles)
@@ -72,6 +86,7 @@ export const SignIn = () => {
         text="Continue"
         onPress={handleSubmit(onSubmit)}
         disabled={!isValid}
+        isLoading={loading}
       />
     </KeyboardAwareScrollView>
   )

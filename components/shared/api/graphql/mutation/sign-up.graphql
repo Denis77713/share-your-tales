@@ -1,5 +1,15 @@
-mutation SignUp($input: SignUpRequest!) {
-  userSignUp(input: $input) {
+mutation SignUp(
+  $email: String!
+  $password: String!
+  $passwordConfirm: String!
+) {
+  userSignUp(
+    input: {
+      email: $email
+      password: $password
+      passwordConfirm: $passwordConfirm
+    }
+  ) {
     problem {
       message
     }

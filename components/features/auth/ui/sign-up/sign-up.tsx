@@ -34,15 +34,12 @@ export const SignUp = () => {
   const [signUp, { loading }] = useSignUpMutation()
 
   const onSubmit = async (data: SignUpFormData) => {
-    console.log(data)
     try {
       const response = await signUp({
         variables: {
-          input: {
-            email: data.email,
-            password: data.password,
-            passwordConfirm: data.confirmPassword,
-          },
+          email: data.email,
+          password: data.password,
+          passwordConfirm: data.confirmPassword,
         },
       })
       console.log(response)
