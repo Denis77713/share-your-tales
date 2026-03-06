@@ -1,3 +1,4 @@
+import { logout } from '@features/auth'
 import {
   DarkThemeIcon,
   ExitIcon,
@@ -8,6 +9,7 @@ import { useAppTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
 import { TextButtonIconLeft } from '@shared/ui'
 import { Avatar } from '@shared/uIkit'
+import { router } from 'expo-router'
 import React, { FC, useEffect, useMemo, useRef } from 'react'
 import {
   Animated,
@@ -197,7 +199,14 @@ export const SideMenu: FC<SideMenuProps> = ({
               text="profile"
               icon={<UserIcon />}
             />
-            <TextButtonIconLeft text="Exit" icon={<ExitIcon />} />
+            <TextButtonIconLeft
+              onPress={() => {
+                dispatch(logout())
+                router.replace('/(auth)/login')
+              }}
+              text="Exit"
+              icon={<ExitIcon />}
+            />
           </View>
           <TextButtonIconLeft
             onPress={() =>

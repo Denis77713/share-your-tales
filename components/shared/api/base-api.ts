@@ -1,7 +1,11 @@
-import { createApi } from '@reduxjs/toolkit/query/react'
+import { ApolloClient, InMemoryCache } from '@apollo/client/core'
+import { HttpLink } from '@apollo/client/link/http'
 
-export const baseApi = createApi({
-  reducerPath: 'baseApi',
-  baseQuery: async () => ({ data: null }),
-  endpoints: () => ({}),
+const httpLink = new HttpLink({
+  uri: 'https://internship-social-media.purrweb.net/graphql',
+})
+
+export const baseApi = new ApolloClient({
+  link: httpLink,
+  cache: new InMemoryCache(),
 })

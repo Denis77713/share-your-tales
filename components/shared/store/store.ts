@@ -2,7 +2,6 @@ import sideMenuSlice from '@entities/side-menu/model/side-menu-slice'
 import authSlice from '@features/auth/model/auth-slice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { configureStore } from '@reduxjs/toolkit'
-import { baseApi } from '@shared/api/base-api'
 import themeSlice from '@shared/styles/theme/theme-slice'
 
 import {
@@ -26,14 +25,12 @@ const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
   whitelist: ['auth'],
-  blacklist: [baseApi.reducerPath],
 }
 
 const rootReducer = combineReducers({
   theme: themeSlice,
   auth: authSlice,
   sideMenu: sideMenuSlice,
-  [baseApi.reducerPath]: baseApi.reducer,
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
@@ -52,7 +49,7 @@ export const store = configureStore({
           REGISTER,
         ],
       },
-    }).concat(baseApi.middleware),
+    }).concat(),
 })
 
 export const persister = persistStore(store)

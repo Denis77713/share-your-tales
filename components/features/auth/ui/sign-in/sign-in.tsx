@@ -2,9 +2,11 @@ import {
   SignInFormData,
   SignInSchema,
 } from '@features/auth/libs/validation'
+import { signInReducer } from '@features/auth/model/auth-slice'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSignInMutation } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
+import { useAppDispatch } from '@shared/store'
 import {
   Button,
   InputPassword,
@@ -35,6 +37,7 @@ export const SignIn = () => {
   console.log(isValid)
   const [signIn, { loading }] = useSignInMutation()
   const [errorText, setErrorText] = useState<string | null>(null)
+  const dispatch = useAppDispatch()
 
   const onSubmit = async (data: SignInFormData) => {
     setErrorText(null)
@@ -45,10 +48,12 @@ export const SignIn = () => {
           password: data.password,
         },
       })
-      console.log(response)
       if (response.data?.userSignIn.problem) {
         setErrorText(response.data?.userSignIn.problem.message)
       } else {
+        const user = response.data?.userSignIn.user
+        const token = response.data?.userSignIn.token
+        dispatch(signInReducer({ user, token }))
         router.replace('/(tabs)/main')
       }
     } catch (err) {

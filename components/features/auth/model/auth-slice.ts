@@ -1,21 +1,33 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+type UserModel =
+  | {
+      __typename?: 'UserModel' | undefined
+      id: string
+      email: string
+      firstName?: string | null | undefined
+      lastName?: string | null | undefined
+      middleName?: string | null | undefined
+      avatarUrl?: string | null | undefined
+      birthDate?: string | null | undefined
+      country?: string | null | undefined
+      gender?: string | null | undefined
+      phone?: string | null | undefined
+      createdAt: string
+      updatedAt: string
+      deletedAt?: string | null | undefined
+    }
+  | null
+  | undefined
+
 interface AuthState {
-  token: string | null
-  isLoading: boolean
-  error: string | null
-  isRegister: string | null
-  userId: number | null
-  isAuth: boolean
+  user: UserModel | null
+  token: string | null | undefined
 }
 
 const initialState: AuthState = {
+  user: null,
   token: null,
-  isLoading: false,
-  error: null,
-  isRegister: null,
-  userId: null,
-  isAuth: false,
 }
 
 const authSlice = createSlice({
@@ -23,32 +35,22 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     logout: (state) => {
+      state.user = null
       state.token = null
-      state.isRegister = null
-      state.userId = null
     },
-    editLoad: (state, action) => {
-      state.isLoading = action.payload
+    signInReducer: (state, action: { payload: AuthState }) => {
+      const { user, token } = action.payload
+      state.user = user
+      state.token = token
     },
-    registered: (state) => {
-      state.token = state.isRegister
+    signUpReducer: (state, action: { payload: AuthState }) => {
+      const { user, token } = action.payload
+      state.user = user
+      state.token = token
     },
-  },
-  extraReducers: (builder) => {
-    builder
-    // .addCase(signUpThunk.fulfilled, (state, action) => {
-    //   const { token, id } = action.payload;
-    //   state.isRegister = token;
-    //   state.userId = id;
-    // })
-    // .addCase(signInThunk.fulfilled, (state, action) => {
-    //   const { token, id } = action.payload;
-    //   state.token = token;
-    //   state.isAuth = true;
-    //   state.userId = id;
-    // });
   },
 })
 
-export const { logout, editLoad, registered } = authSlice.actions
+export const { logout, signInReducer, signUpReducer } =
+  authSlice.actions
 export default authSlice.reducer

@@ -2,9 +2,11 @@ import {
   SignUpFormData,
   SignUpSchema,
 } from '@features/auth/libs/validation'
+import { signUpReducer } from '@features/auth/model/auth-slice'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSignUpMutation } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
+import { useAppDispatch } from '@shared/store'
 import {
   Button,
   InputPassword,
@@ -35,6 +37,7 @@ export const SignUp = () => {
   })
   const [signUp, { loading }] = useSignUpMutation()
   const [errorText, setErrorText] = useState<string | null>(null)
+  const dispatch = useAppDispatch()
 
   const onSubmit = async (data: SignUpFormData) => {
     setErrorText(null)
@@ -49,6 +52,9 @@ export const SignUp = () => {
       if (response.data?.userSignUp.problem) {
         setErrorText(response.data?.userSignUp.problem.message)
       } else {
+        const user = response.data?.userSignUp.user
+        const token = response.data?.userSignUp.token
+        dispatch(signUpReducer({ user, token }))
         router.replace('/(auth)/registration-success')
       }
       console.log(response)
