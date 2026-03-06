@@ -1,11 +1,28 @@
-import { ApolloClient, InMemoryCache } from '@apollo/client/core'
-import { HttpLink } from '@apollo/client/link/http'
+import {
+  ApolloClient,
+  HttpLink,
+  InMemoryCache,
+} from '@apollo/client/core'
 
-const httpLink = new HttpLink({
-  uri: 'https://internship-social-media.purrweb.net/graphql',
-})
-
-export const baseApi = new ApolloClient({
-  link: httpLink,
-  cache: new InMemoryCache(),
-})
+export const baseApi = (httpLink: HttpLink) =>
+  new ApolloClient({
+    link: httpLink,
+    cache: new InMemoryCache({
+      typePolicies: {
+        Query: {
+          fields: {
+            posts: {
+              keyArgs: ['type', 'limit'],
+              merge(existing, incoming, { args }) {
+                if (!existing) return incoming
+                return {
+                  ...incoming,
+                  data: [...existing.data, ...incoming.data],
+                }
+              },
+            },
+          },
+        },
+      },
+    }),
+  })

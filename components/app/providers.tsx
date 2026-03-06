@@ -1,16 +1,14 @@
+import { HttpLink } from '@apollo/client/link/http'
 import { FC, useEffect, useRef } from 'react'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
-import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
 
 import { ApolloProvider } from '@apollo/client/react'
 import { SplashScreen } from '@entities/splash-screen.tsx/ui/splash-screen'
 import { baseApi } from '@shared/api'
-import { persister, store } from '@shared/store'
+import { useAppSelector } from '@shared/store'
 import ExpoFullscreenSplash, {
   SplashScreenRef,
 } from 'expo-fullscreen-splash'
-
 type ProvidersProps = {
   children: React.ReactNode
 }
@@ -25,21 +23,25 @@ export const Providers: FC<ProvidersProps> = ({ children }) => {
     return () => clearTimeout(timer)
   }, [])
 
+  const token = useAppSelector((state) => state.auth.token)
+  const httpLink = new HttpLink({
+    uri: 'https://internship-social-media.purrweb.net/graphql',
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
+  })
+
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persister}>
-        <ApolloProvider client={baseApi}>
-          <KeyboardProvider>
-            <ExpoFullscreenSplash
-              ref={splashRef}
-              SplashComponent={<SplashScreen />}
-              autoHide={false}
-            >
-              {children}
-            </ExpoFullscreenSplash>
-          </KeyboardProvider>
-        </ApolloProvider>
-      </PersistGate>
-    </Provider>
+    <ApolloProvider client={baseApi(httpLink)}>
+      <KeyboardProvider>
+        <ExpoFullscreenSplash
+          ref={splashRef}
+          SplashComponent={<SplashScreen />}
+          autoHide={false}
+        >
+          {children}
+        </ExpoFullscreenSplash>
+      </KeyboardProvider>
+    </ApolloProvider>
   )
 }

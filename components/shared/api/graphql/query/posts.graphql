@@ -1,0 +1,42 @@
+query GetPosts(
+  $type: PostFilterType!
+  $limit: Int
+  $afterCursor: String
+) {
+  posts(
+    input: { type: $type, limit: $limit, afterCursor: $afterCursor }
+  ) {
+    data {
+      id
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      authorId
+      author {
+        id
+        email
+        firstName
+        lastName
+        middleName
+        avatarUrl
+        birthDate
+        country
+        gender
+        phone
+        createdAt
+        updatedAt
+        deletedAt
+      }
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
