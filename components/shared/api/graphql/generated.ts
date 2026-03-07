@@ -300,6 +300,22 @@ export type SignUpMutationVariables = Exact<{
 
 export type SignUpMutation = { __typename?: 'Mutation', userSignUp: { __typename?: 'SignUpResponse', token?: string | null, problem?: { __typename?: 'EmailAlreadyUsedProblem', message: string } | null, user?: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } | null } };
 
+export type GetFavouritePostsQueryVariables = Exact<{
+  afterCursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetFavouritePostsQuery = { __typename?: 'Query', favouritePosts: { __typename?: 'FindFavouritePostsPaginationResponse', data?: Array<{ __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } }> | null, pageInfo?: { __typename?: 'PageAfterCursorInfo', afterCursor?: string | null, count: number, perPage: number } | null } };
+
+export type GetMyPostsQueryVariables = Exact<{
+  afterCursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type GetMyPostsQuery = { __typename?: 'Query', myPosts: { __typename?: 'FindMyPostsPaginationResponse', data?: Array<{ __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } }> | null, pageInfo?: { __typename?: 'PageAfterCursorInfo', afterCursor?: string | null, count: number, perPage: number } | null } };
+
 export type GetPostsQueryVariables = Exact<{
   type: PostFilterType;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -531,6 +547,156 @@ export function useSignUpMutation(baseOptions?: Apollo.MutationHookOptions<SignU
 export type SignUpMutationHookResult = ReturnType<typeof useSignUpMutation>;
 export type SignUpMutationResult = Apollo.MutationResult<SignUpMutation>;
 export type SignUpMutationOptions = Apollo.BaseMutationOptions<SignUpMutation, SignUpMutationVariables>;
+export const GetFavouritePostsDocument = gql`
+    query GetFavouritePosts($afterCursor: String, $limit: Int = 10) {
+  favouritePosts(input: {afterCursor: $afterCursor, limit: $limit}) {
+    data {
+      id
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      authorId
+      author {
+        id
+        email
+        firstName
+        lastName
+        middleName
+        avatarUrl
+        birthDate
+        country
+        gender
+        phone
+        createdAt
+        updatedAt
+        deletedAt
+      }
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetFavouritePostsQuery__
+ *
+ * To run a query within a React component, call `useGetFavouritePostsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetFavouritePostsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetFavouritePostsQuery({
+ *   variables: {
+ *      afterCursor: // value for 'afterCursor'
+ *      limit: // value for 'limit'
+ *   },
+ * });
+ */
+export function useGetFavouritePostsQuery(baseOptions?: Apollo.QueryHookOptions<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>(GetFavouritePostsDocument, options);
+      }
+export function useGetFavouritePostsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>(GetFavouritePostsDocument, options);
+        }
+// @ts-ignore
+export function useGetFavouritePostsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>): Apollo.UseSuspenseQueryResult<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>;
+export function useGetFavouritePostsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>): Apollo.UseSuspenseQueryResult<GetFavouritePostsQuery | undefined, GetFavouritePostsQueryVariables>;
+export function useGetFavouritePostsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>(GetFavouritePostsDocument, options);
+        }
+export type GetFavouritePostsQueryHookResult = ReturnType<typeof useGetFavouritePostsQuery>;
+export type GetFavouritePostsLazyQueryHookResult = ReturnType<typeof useGetFavouritePostsLazyQuery>;
+export type GetFavouritePostsSuspenseQueryHookResult = ReturnType<typeof useGetFavouritePostsSuspenseQuery>;
+export type GetFavouritePostsQueryResult = Apollo.QueryResult<GetFavouritePostsQuery, GetFavouritePostsQueryVariables>;
+export const GetMyPostsDocument = gql`
+    query GetMyPosts($afterCursor: String, $limit: Int = 10) {
+  myPosts(input: {afterCursor: $afterCursor, limit: $limit}) {
+    data {
+      id
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      authorId
+      author {
+        id
+        email
+        firstName
+        lastName
+        middleName
+        avatarUrl
+        birthDate
+        country
+        gender
+        phone
+        createdAt
+        updatedAt
+        deletedAt
+      }
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetMyPostsQuery__
+ *
+ * To run a query within a React component, call `useGetMyPostsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetMyPostsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetMyPostsQuery({
+ *   variables: {
+ *      afterCursor: // value for 'afterCursor'
+ *      limit: // value for 'limit'
+ *   },
+ * });
+ */
+export function useGetMyPostsQuery(baseOptions?: Apollo.QueryHookOptions<GetMyPostsQuery, GetMyPostsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetMyPostsQuery, GetMyPostsQueryVariables>(GetMyPostsDocument, options);
+      }
+export function useGetMyPostsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetMyPostsQuery, GetMyPostsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetMyPostsQuery, GetMyPostsQueryVariables>(GetMyPostsDocument, options);
+        }
+// @ts-ignore
+export function useGetMyPostsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetMyPostsQuery, GetMyPostsQueryVariables>): Apollo.UseSuspenseQueryResult<GetMyPostsQuery, GetMyPostsQueryVariables>;
+export function useGetMyPostsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetMyPostsQuery, GetMyPostsQueryVariables>): Apollo.UseSuspenseQueryResult<GetMyPostsQuery | undefined, GetMyPostsQueryVariables>;
+export function useGetMyPostsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetMyPostsQuery, GetMyPostsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetMyPostsQuery, GetMyPostsQueryVariables>(GetMyPostsDocument, options);
+        }
+export type GetMyPostsQueryHookResult = ReturnType<typeof useGetMyPostsQuery>;
+export type GetMyPostsLazyQueryHookResult = ReturnType<typeof useGetMyPostsLazyQuery>;
+export type GetMyPostsSuspenseQueryHookResult = ReturnType<typeof useGetMyPostsSuspenseQuery>;
+export type GetMyPostsQueryResult = Apollo.QueryResult<GetMyPostsQuery, GetMyPostsQueryVariables>;
 export const GetPostsDocument = gql`
     query GetPosts($type: PostFilterType!, $limit: Int, $afterCursor: String) {
   posts(input: {type: $type, limit: $limit, afterCursor: $afterCursor}) {

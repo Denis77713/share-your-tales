@@ -1,5 +1,7 @@
 import { Post } from '@entities/post/ui/post'
 import {
+  GetFavouritePostsQueryHookResult,
+  GetMyPostsQueryHookResult,
   GetPostsQuery,
   GetPostsQueryHookResult,
   PostFilterType,
@@ -8,7 +10,12 @@ import { FC, useEffect } from 'react'
 import { FlatList } from 'react-native'
 
 type PostsListProps = {
-  queryResult: GetPostsQueryHookResult
+  nextCursor: string | null | undefined
+  data: GetPostsQuery['posts']['data']
+  queryResult:
+    | GetPostsQueryHookResult
+    | GetFavouritePostsQueryHookResult
+    | GetMyPostsQueryHookResult
   posts: GetPostsQuery['posts']['data']
   cursor: string | null
   setCursor: React.Dispatch<React.SetStateAction<string | null>>
@@ -19,6 +26,8 @@ type PostsListProps = {
 }
 
 export const PostsList: FC<PostsListProps> = ({
+  nextCursor,
+  data,
   setPosts,
   type,
   posts,
@@ -26,22 +35,22 @@ export const PostsList: FC<PostsListProps> = ({
   cursor,
   setCursor,
 }) => {
-  const { data, refetch } = queryResult
+  const { refetch } = queryResult
+  console.log(data)
   useEffect(() => {
-    if (data?.posts?.data) {
+    if (data) {
       if (!cursor) {
-        setPosts(data.posts.data)
+        setPosts(data)
       } else {
         setPosts((prev) => [
           ...(Array.isArray(prev) ? prev : []),
-          ...(data.posts?.data || []),
+          ...(data || []),
         ])
       }
     }
   }, [data, cursor, setPosts])
 
   const loadNextPage = () => {
-    const nextCursor = data?.posts.pageInfo?.afterCursor
     if (nextCursor) {
       setCursor(nextCursor)
       refetch({ type, limit: 10, afterCursor: nextCursor })

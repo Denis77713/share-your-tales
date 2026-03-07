@@ -15,9 +15,12 @@ export const MainPage = () => {
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10, afterCursor: cursor },
   })
-  console.log(posts)
+  const { data } = queryResult
+
   return (
     <PostsList
+      nextCursor={data?.posts.pageInfo?.afterCursor}
+      data={data?.posts.data}
       queryResult={queryResult}
       setPosts={setPosts}
       type={type}

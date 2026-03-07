@@ -1,11 +1,7 @@
-import { Text } from 'react-native'
+import { MyPostsPage } from '@pages/tabs/my-posts/ui/my-posts-page'
 
 const MyPosts = () => {
-  return (
-    <>
-      <Text>my posts</Text>
-    </>
-  )
+  return <MyPostsPage />
 }
 
 export default MyPosts

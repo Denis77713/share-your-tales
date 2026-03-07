@@ -1,11 +1,7 @@
-import { Text } from 'react-native'
+import { FavoritesPage } from '@pages/tabs/favorites/ui/favorites-page'
 
 const Favorites = () => {
-  return (
-    <>
-      <Text>favorites</Text>
-    </>
-  )
+  return <FavoritesPage />
 }
 
 export default Favorites
