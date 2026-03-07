@@ -1,10 +1,11 @@
+import { Post } from '@entities/post/ui/post'
 import {
   GetPostsQuery,
   GetPostsQueryHookResult,
   PostFilterType,
 } from '@shared/api/graphql/generated'
 import { FC, useEffect } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList } from 'react-native'
 
 type PostsListProps = {
   queryResult: GetPostsQueryHookResult
@@ -26,7 +27,6 @@ export const PostsList: FC<PostsListProps> = ({
   setCursor,
 }) => {
   const { data, refetch } = queryResult
-
   useEffect(() => {
     if (data?.posts?.data) {
       if (!cursor) {
@@ -50,17 +50,7 @@ export const PostsList: FC<PostsListProps> = ({
   return (
     <FlatList
       data={posts}
-      renderItem={({ item }) => (
-        <View
-          style={{
-            padding: 16,
-            borderBottomWidth: 1,
-            paddingVertical: 240,
-          }}
-        >
-          <Text>{item.title}</Text>
-        </View>
-      )}
+      renderItem={({ item }) => <Post post={item} />}
       keyExtractor={(item) => item.id}
       onEndReached={loadNextPage}
       onEndReachedThreshold={0.3}

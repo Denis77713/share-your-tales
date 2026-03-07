@@ -181,6 +181,15 @@ export const APP_LIGHT_COLOR_THEME = {
       },
     },
   },
+  post: {
+    background: '#F4F5F4',
+    title: '#131313',
+    date: '#9B9B9B',
+    userName: '#9B9B9B',
+    likes: '#87B71F',
+    likesCount: '#131313',
+    share: '#131313',
+  },
 }
 
 export const APP_DARK_COLOR_THEME = {
@@ -337,6 +346,15 @@ export const APP_DARK_COLOR_THEME = {
         icon: '#B8DE64',
       },
     },
+  },
+  post: {
+    background: '#1B1B1B',
+    title: '#FFFFFF',
+    date: '#9B9B9B',
+    userName: '#9B9B9B',
+    likes: '#B8DE64',
+    likesCount: '#9B9B9B',
+    share: '#DEDEDE',
   },
 }
 export type AppColorTheme = typeof APP_LIGHT_COLOR_THEME

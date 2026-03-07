@@ -1,32 +1,7 @@
-import {
-  GetPostsQuery,
-  PostFilterType,
-  useGetPostsQuery,
-} from '@shared/api/graphql/generated'
-import { PostsList } from '@widgets/posts-list/ui/posts-list'
-import { useState } from 'react'
+import { MainPage } from '@pages/tabs/main/ui/main-page'
 
 const Main = () => {
-  const type = PostFilterType.New
-  const [posts, setPosts] = useState<GetPostsQuery['posts']['data']>(
-    [],
-  )
-  const [cursor, setCursor] = useState<string | null>(null)
-
-  const queryResult = useGetPostsQuery({
-    variables: { type, limit: 10, afterCursor: cursor },
-  })
-  console.log(posts)
-  return (
-    <PostsList
-      queryResult={queryResult}
-      setPosts={setPosts}
-      type={type}
-      posts={posts}
-      cursor={cursor}
-      setCursor={setCursor}
-    />
-  )
+  return <MainPage />
 }
 
 export default Main
