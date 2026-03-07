@@ -269,6 +269,20 @@ export type UserModel = {
   updatedAt: Scalars['String']['output'];
 };
 
+export type LikePostMutationVariables = Exact<{
+  id: Scalars['String']['input'];
+}>;
+
+
+export type LikePostMutation = { __typename?: 'Mutation', postLike: { __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } } };
+
+export type UnlikePostMutationVariables = Exact<{
+  id: Scalars['String']['input'];
+}>;
+
+
+export type UnlikePostMutation = { __typename?: 'Mutation', postUnlike: { __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } } };
+
 export type SignInMutationVariables = Exact<{
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
@@ -296,6 +310,120 @@ export type GetPostsQueryVariables = Exact<{
 export type GetPostsQuery = { __typename?: 'Query', posts: { __typename?: 'FindPostsPaginationResponse', data?: Array<{ __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } }> | null, pageInfo?: { __typename?: 'PageAfterCursorInfo', afterCursor?: string | null, count: number, perPage: number } | null } };
 
 
+export const LikePostDocument = gql`
+    mutation LikePost($id: String!) {
+  postLike(input: {id: $id}) {
+    id
+    title
+    description
+    mediaUrl
+    likesCount
+    isLiked
+    authorId
+    author {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type LikePostMutationFn = Apollo.MutationFunction<LikePostMutation, LikePostMutationVariables>;
+
+/**
+ * __useLikePostMutation__
+ *
+ * To run a mutation, you first call `useLikePostMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useLikePostMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [likePostMutation, { data, loading, error }] = useLikePostMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useLikePostMutation(baseOptions?: Apollo.MutationHookOptions<LikePostMutation, LikePostMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<LikePostMutation, LikePostMutationVariables>(LikePostDocument, options);
+      }
+export type LikePostMutationHookResult = ReturnType<typeof useLikePostMutation>;
+export type LikePostMutationResult = Apollo.MutationResult<LikePostMutation>;
+export type LikePostMutationOptions = Apollo.BaseMutationOptions<LikePostMutation, LikePostMutationVariables>;
+export const UnlikePostDocument = gql`
+    mutation UnlikePost($id: String!) {
+  postUnlike(input: {id: $id}) {
+    id
+    title
+    description
+    mediaUrl
+    likesCount
+    isLiked
+    authorId
+    author {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type UnlikePostMutationFn = Apollo.MutationFunction<UnlikePostMutation, UnlikePostMutationVariables>;
+
+/**
+ * __useUnlikePostMutation__
+ *
+ * To run a mutation, you first call `useUnlikePostMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUnlikePostMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [unlikePostMutation, { data, loading, error }] = useUnlikePostMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useUnlikePostMutation(baseOptions?: Apollo.MutationHookOptions<UnlikePostMutation, UnlikePostMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UnlikePostMutation, UnlikePostMutationVariables>(UnlikePostDocument, options);
+      }
+export type UnlikePostMutationHookResult = ReturnType<typeof useUnlikePostMutation>;
+export type UnlikePostMutationResult = Apollo.MutationResult<UnlikePostMutation>;
+export type UnlikePostMutationOptions = Apollo.BaseMutationOptions<UnlikePostMutation, UnlikePostMutationVariables>;
 export const SignInDocument = gql`
     mutation SignIn($email: String!, $password: String!) {
   userSignIn(input: {email: $email, password: $password}) {

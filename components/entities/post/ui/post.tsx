@@ -1,10 +1,14 @@
-import { GetPostsQuery } from '@shared/api/graphql/generated'
+import {
+  GetPostsQuery,
+  useLikePostMutation,
+  useUnlikePostMutation,
+} from '@shared/api/graphql/generated'
 import { LikeIcon, ToShareUrlIcon } from '@shared/assets'
-import { useTheme } from '@shared/hooks'
+import { useAppTheme, useTheme } from '@shared/hooks'
 import { format } from 'date-fns/format'
 import { Image } from 'expo-image'
-import { FC } from 'react'
-import { Text, View } from 'react-native'
+import { FC, useState } from 'react'
+import { Pressable, Text, View } from 'react-native'
 import { getStyles } from './post.style'
 
 type PostProps = {
@@ -13,6 +17,27 @@ type PostProps = {
 
 export const Post: FC<PostProps> = ({ post }) => {
   const styles = useTheme(getStyles)
+  const { theme } = useAppTheme()
+  const [isLike, setIsLike] = useState(post.isLiked)
+
+  const [like] = useLikePostMutation()
+  const [unLike] = useUnlikePostMutation()
+
+  const handleLike = () => {
+    if (isLike) {
+      unLike({
+        variables: {
+          id: post.id,
+        },
+      })
+    } else {
+      like({
+        variables: {
+          id: post.id,
+        },
+      })
+    }
+  }
 
   return (
     <View style={styles.wrapper}>
@@ -37,9 +62,22 @@ export const Post: FC<PostProps> = ({ post }) => {
           </Text>
         </View>
         <View style={styles.iconsWrapper}>
-          <View style={styles.likeIcon}>
-            <LikeIcon />
-          </View>
+          <Pressable
+            style={styles.likeIcon}
+            onPress={() => {
+              handleLike()
+              setIsLike((prev) => !prev)
+            }}
+          >
+            <LikeIcon
+              fill={
+                isLike ? theme.post.likesActive : theme.post.likes
+              }
+              stroke={
+                isLike ? theme.post.likesActive : theme.post.likes
+              }
+            />
+          </Pressable>
           <Text style={styles.likeText}>{post.likesCount}</Text>
           <ToShareUrlIcon />
         </View>

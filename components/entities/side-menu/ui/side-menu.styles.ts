@@ -36,7 +36,7 @@ export const getStyles = (
     drawerContent: {
       flex: 1,
       marginTop: 80,
-      marginBottom: 40,
+      marginBottom: 80,
       paddingHorizontal: 32,
       flexDirection: 'column',
       justifyContent: 'space-between',
