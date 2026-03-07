@@ -7,18 +7,32 @@ import { LikeIcon, ToShareUrlIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
 import { format } from 'date-fns/format'
 import { Image } from 'expo-image'
-import { FC, useState } from 'react'
+import { FC, useEffect, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { getStyles } from './post.style'
 
 type PostProps = {
   post: NonNullable<GetPostsQuery['posts']['data']>[0]
+  isUpdate?: boolean
+  setPosts: React.Dispatch<
+    React.SetStateAction<GetPostsQuery['posts']['data']>
+  >
+  setIsUnlike: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-export const Post: FC<PostProps> = ({ post }) => {
+export const Post: FC<PostProps> = ({
+  post,
+  isUpdate,
+  setPosts,
+  setIsUnlike,
+}) => {
   const styles = useTheme(getStyles)
   const { theme } = useAppTheme()
   const [isLike, setIsLike] = useState(post.isLiked)
+
+  useEffect(() => {
+    setIsLike(post.isLiked)
+  }, [post.isLiked])
 
   const [like] = useLikePostMutation()
   const [unLike] = useUnlikePostMutation()
@@ -30,7 +44,14 @@ export const Post: FC<PostProps> = ({ post }) => {
           id: post.id,
         },
       })
+      if (isUpdate) {
+        setIsUnlike(true)
+        setPosts((prev) =>
+          prev?.filter((item) => item.id !== post.id),
+        )
+      }
     } else {
+      setIsUnlike(true)
       like({
         variables: {
           id: post.id,

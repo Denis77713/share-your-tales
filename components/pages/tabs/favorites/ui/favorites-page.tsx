@@ -13,7 +13,18 @@ export const FavoritesPage = () => {
   const queryResult = useGetFavouritePostsQuery({
     variables: { limit: 10, afterCursor: cursor },
   })
-  const { data } = queryResult
+  const {
+    data,
+    // refetch
+  } = queryResult
+
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     refetch()
+  //     console.log(data?.favouritePosts.data)
+  //   }, [refetch, data]),
+  // )
+
   return (
     <PostsList
       nextCursor={data?.favouritePosts.pageInfo?.afterCursor}
@@ -23,6 +34,7 @@ export const FavoritesPage = () => {
       posts={posts}
       cursor={cursor}
       setCursor={setCursor}
+      isUpdate={true}
     />
   )
 }

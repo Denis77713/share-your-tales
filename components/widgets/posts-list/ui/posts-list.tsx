@@ -6,10 +6,12 @@ import {
   GetPostsQueryHookResult,
   PostFilterType,
 } from '@shared/api/graphql/generated'
-import { FC, useEffect } from 'react'
+import { useFocusEffect } from 'expo-router'
+import { FC, useCallback, useEffect, useState } from 'react'
 import { FlatList } from 'react-native'
 
 type PostsListProps = {
+  isUpdate?: boolean
   nextCursor: string | null | undefined
   data: GetPostsQuery['posts']['data']
   queryResult:
@@ -26,6 +28,7 @@ type PostsListProps = {
 }
 
 export const PostsList: FC<PostsListProps> = ({
+  isUpdate,
   nextCursor,
   data,
   setPosts,
@@ -36,9 +39,10 @@ export const PostsList: FC<PostsListProps> = ({
   setCursor,
 }) => {
   const { refetch } = queryResult
-  console.log(data)
+  const [isUnlike, setIsUnlike] = useState(false)
+
   useEffect(() => {
-    if (data) {
+    if (data && !isUnlike) {
       if (!cursor) {
         setPosts(data)
       } else {
@@ -48,8 +52,17 @@ export const PostsList: FC<PostsListProps> = ({
         ])
       }
     }
-  }, [data, cursor, setPosts])
+  }, [data, cursor, setPosts, isUnlike])
 
+  useFocusEffect(
+    useCallback(() => {
+      if (isUnlike) {
+        refetch()
+        setPosts(data)
+      }
+    }, [refetch, data]),
+  )
+  console.log(123)
   const loadNextPage = () => {
     if (nextCursor) {
       setCursor(nextCursor)
@@ -59,7 +72,14 @@ export const PostsList: FC<PostsListProps> = ({
   return (
     <FlatList
       data={posts}
-      renderItem={({ item }) => <Post post={item} />}
+      renderItem={({ item }) => (
+        <Post
+          post={item}
+          isUpdate={isUpdate}
+          setPosts={setPosts}
+          setIsUnlike={setIsUnlike}
+        />
+      )}
       keyExtractor={(item) => item.id}
       onEndReached={loadNextPage}
       onEndReachedThreshold={0.3}
