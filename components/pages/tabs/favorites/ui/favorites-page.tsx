@@ -13,17 +13,7 @@ export const FavoritesPage = () => {
   const queryResult = useGetFavouritePostsQuery({
     variables: { limit: 10, afterCursor: cursor },
   })
-  const {
-    data,
-    // refetch
-  } = queryResult
-
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     refetch()
-  //     console.log(data?.favouritePosts.data)
-  //   }, [refetch, data]),
-  // )
+  const { data } = queryResult
 
   return (
     <PostsList

@@ -316,6 +316,13 @@ export type GetMyPostsQueryVariables = Exact<{
 
 export type GetMyPostsQuery = { __typename?: 'Query', myPosts: { __typename?: 'FindMyPostsPaginationResponse', data?: Array<{ __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } }> | null, pageInfo?: { __typename?: 'PageAfterCursorInfo', afterCursor?: string | null, count: number, perPage: number } | null } };
 
+export type GetPostQueryVariables = Exact<{
+  id: Scalars['String']['input'];
+}>;
+
+
+export type GetPostQuery = { __typename?: 'Query', post: { __typename?: 'PostModel', id: string, title: string, description: string, mediaUrl: string, likesCount: number, isLiked: boolean, authorId: string, createdAt: string, updatedAt: string, deletedAt?: string | null, author: { __typename?: 'UserModel', id: string, email: string, firstName?: string | null, lastName?: string | null, middleName?: string | null, avatarUrl?: string | null, birthDate?: string | null, country?: string | null, gender?: string | null, phone?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null } } };
+
 export type GetPostsQueryVariables = Exact<{
   type: PostFilterType;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -697,6 +704,73 @@ export type GetMyPostsQueryHookResult = ReturnType<typeof useGetMyPostsQuery>;
 export type GetMyPostsLazyQueryHookResult = ReturnType<typeof useGetMyPostsLazyQuery>;
 export type GetMyPostsSuspenseQueryHookResult = ReturnType<typeof useGetMyPostsSuspenseQuery>;
 export type GetMyPostsQueryResult = Apollo.QueryResult<GetMyPostsQuery, GetMyPostsQueryVariables>;
+export const GetPostDocument = gql`
+    query GetPost($id: String!) {
+  post(input: {id: $id}) {
+    id
+    title
+    description
+    mediaUrl
+    likesCount
+    isLiked
+    authorId
+    author {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+
+/**
+ * __useGetPostQuery__
+ *
+ * To run a query within a React component, call `useGetPostQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetPostQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetPostQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useGetPostQuery(baseOptions: Apollo.QueryHookOptions<GetPostQuery, GetPostQueryVariables> & ({ variables: GetPostQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
+      }
+export function useGetPostLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetPostQuery, GetPostQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
+        }
+// @ts-ignore
+export function useGetPostSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetPostQuery, GetPostQueryVariables>): Apollo.UseSuspenseQueryResult<GetPostQuery, GetPostQueryVariables>;
+export function useGetPostSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetPostQuery, GetPostQueryVariables>): Apollo.UseSuspenseQueryResult<GetPostQuery | undefined, GetPostQueryVariables>;
+export function useGetPostSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetPostQuery, GetPostQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetPostQuery, GetPostQueryVariables>(GetPostDocument, options);
+        }
+export type GetPostQueryHookResult = ReturnType<typeof useGetPostQuery>;
+export type GetPostLazyQueryHookResult = ReturnType<typeof useGetPostLazyQuery>;
+export type GetPostSuspenseQueryHookResult = ReturnType<typeof useGetPostSuspenseQuery>;
+export type GetPostQueryResult = Apollo.QueryResult<GetPostQuery, GetPostQueryVariables>;
 export const GetPostsDocument = gql`
     query GetPosts($type: PostFilterType!, $limit: Int, $afterCursor: String) {
   posts(input: {type: $type, limit: $limit, afterCursor: $afterCursor}) {

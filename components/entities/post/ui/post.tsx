@@ -7,14 +7,16 @@ import { LikeIcon, ToShareUrlIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
 import { format } from 'date-fns/format'
 import { Image } from 'expo-image'
+import { router } from 'expo-router'
 import { FC, useEffect, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { getStyles } from './post.style'
 
 type PostProps = {
   post: NonNullable<GetPostsQuery['posts']['data']>[0]
+  isSingle?: boolean
   isUpdate?: boolean
-  setPosts: React.Dispatch<
+  setPosts?: React.Dispatch<
     React.SetStateAction<GetPostsQuery['posts']['data']>
   >
   setIsUnlike: React.Dispatch<React.SetStateAction<boolean>>
@@ -25,6 +27,7 @@ export const Post: FC<PostProps> = ({
   isUpdate,
   setPosts,
   setIsUnlike,
+  isSingle,
 }) => {
   const styles = useTheme(getStyles)
   const { theme } = useAppTheme()
@@ -44,7 +47,7 @@ export const Post: FC<PostProps> = ({
           id: post.id,
         },
       })
-      if (isUpdate) {
+      if (isUpdate && setPosts) {
         setIsUnlike(true)
         setPosts((prev) =>
           prev?.filter((item) => item.id !== post.id),
@@ -61,14 +64,35 @@ export const Post: FC<PostProps> = ({
   }
 
   return (
-    <View style={styles.wrapper}>
-      <View style={styles.titleWrapper}>
-        <Text style={styles.title}>{post.title}</Text>
+    <View style={isSingle ? styles.wrapperSingle : styles.wrapper}>
+      <View
+        style={
+          isSingle ? styles.titleWrapperSingle : styles.titleWrapper
+        }
+      >
+        {!isSingle && <Text style={styles.title}>{post.title}</Text>}
         <Text style={styles.date}>
           {format(post.createdAt, 'dd.MM.yyyy')}
         </Text>
       </View>
-      <Image style={styles.img} source={{ uri: post.mediaUrl }} />
+      <Pressable
+        onPress={() =>
+          !isSingle &&
+          router.navigate({
+            pathname: `/(post)/${post.id}`,
+            params: {
+              id: `${post.id}`,
+              title: `${post.title}`,
+            },
+          })
+        }
+      >
+        <Image style={styles.img} source={{ uri: post.mediaUrl }} />
+      </Pressable>
+      {isSingle && (
+        <Text style={styles.description}>{post.description}</Text>
+      )}
+
       <View style={styles.bottomWrapper}>
         <View style={styles.authorWrapper}>
           <Image

@@ -124,6 +124,7 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   control: {
+    backArrow: '#131313',
     button: {
       large: {
         buttonInitial: '#87B71F',
@@ -291,6 +292,8 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   control: {
+    backArrow: '#ffffff',
+
     button: {
       large: {
         buttonInitial: '#303030',
