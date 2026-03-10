@@ -50,6 +50,7 @@ export const PostsList: FC<PostsListProps> = ({
   useScrollToTop(ref)
   const [refreshing, setRefreshing] = useState(false)
   const { theme } = useAppTheme()
+
   useEffect(() => {
     if (data && !isUnlike) {
       if (!cursor) {
@@ -95,16 +96,17 @@ export const PostsList: FC<PostsListProps> = ({
   }
 
   const renderFooter = () => {
-    if (!loading) return null
-    return (
-      <>
-        <PostSkeleton />
-        <PostSkeleton />
-        <PostSkeleton />
-        <PostSkeleton />
-        <PostSkeleton />
-      </>
-    )
+    if (!loading) {
+      return (
+        <>
+          <PostSkeleton />
+          <PostSkeleton />
+          <PostSkeleton />
+          <PostSkeleton />
+          <PostSkeleton />
+        </>
+      )
+    }
   }
   if (posts && posts.length === 0 && text)
     return <NoContent text={text} />

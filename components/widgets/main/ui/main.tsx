@@ -13,28 +13,40 @@ import { getStyles } from './main.style'
 export const Main = () => {
   const [type, setType] = useState(PostFilterType.New)
   const [tab, setTab] = useState('left')
-
   const [posts, setPosts] = useState<GetPostsQuery['posts']['data']>(
     [],
   )
   const [cursor, setCursor] = useState<string | null>(null)
+
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10, afterCursor: cursor },
   })
+
   const { data, error, refetch } = queryResult
-  if (error) {
-    UpdateToken()
-    refetch()
-  }
+
   useEffect(() => {
-    if (tab === 'left') {
-      setType(PostFilterType.New)
-      setPosts(data?.posts.data)
-    } else {
-      setType(PostFilterType.Top)
-      setPosts(data?.posts.data)
+    if (error) {
+      UpdateToken()
+      refetch()
     }
-  }, [tab])
+  }, [error])
+
+  const handleTabPress = () => {
+    const newType =
+      tab === 'right' ? PostFilterType.New : PostFilterType.Top
+
+    if (newType !== type) {
+      setType(newType)
+      setCursor(null)
+      setPosts([])
+
+      refetch({
+        type: newType,
+        limit: 10,
+        afterCursor: null,
+      })
+    }
+  }
 
   const styles = useTheme(getStyles)
 
@@ -46,6 +58,7 @@ export const Main = () => {
         right="top"
         active={tab}
         setActive={setTab}
+        onPress={handleTabPress}
       />
       <PostsList
         nextCursor={data?.posts.pageInfo?.afterCursor}

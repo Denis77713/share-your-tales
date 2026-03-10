@@ -10,6 +10,7 @@ type TabProps = ViewProps & {
   setActive: React.Dispatch<React.SetStateAction<string>>
   numLeft?: number
   numRight?: number
+  onPress: () => void
 }
 
 export const Tab: FC<TabProps> = ({
@@ -19,6 +20,7 @@ export const Tab: FC<TabProps> = ({
   setActive,
   numLeft,
   numRight,
+  onPress,
   ...props
 }) => {
   const styles = useTheme(getStyles)
@@ -28,7 +30,10 @@ export const Tab: FC<TabProps> = ({
       <View style={styles.tabs}>
         <TouchableOpacity
           style={[styles.tab, active === 'left' && styles.activeTab]}
-          onPress={() => setActive('left')}
+          onPress={() => {
+            setActive('left')
+            onPress()
+          }}
         >
           <Text
             style={[
@@ -45,7 +50,10 @@ export const Tab: FC<TabProps> = ({
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.tab, active === 'right' && styles.activeTab]}
-          onPress={() => setActive('right')}
+          onPress={() => {
+            setActive('right')
+            onPress()
+          }}
         >
           <Text
             style={[
