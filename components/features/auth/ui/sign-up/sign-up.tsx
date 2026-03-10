@@ -69,7 +69,6 @@ export const SignUp = () => {
     <KeyboardAwareScrollView
       style={styles.container}
       contentContainerStyle={styles.scrollContent}
-      bottomOffset={20}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >

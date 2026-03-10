@@ -6,7 +6,7 @@ import { StyleProp, View, ViewStyle } from 'react-native'
 import { getStyles } from './avatar.style'
 
 type AvatarProps = {
-  size: 'small' | 'medium' | 'large'
+  size: 'post' | 'small' | 'medium' | 'large'
   isAuth?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -32,8 +32,24 @@ export const Avatar: React.FC<AvatarProps> = ({
         <UserIcon
           stroke={theme.icon.avatar.icon}
           fill={theme.icon.avatar.icon}
-          width={size === 'small' ? 16 : size === 'medium' ? 40 : 63}
-          height={size === 'small' ? 20 : size === 'medium' ? 32 : 80}
+          width={
+            size === 'post'
+              ? 10
+              : size === 'small'
+                ? 16
+                : size === 'medium'
+                  ? 40
+                  : 63
+          }
+          height={
+            size === 'post'
+              ? 12
+              : size === 'small'
+                ? 20
+                : size === 'medium'
+                  ? 32
+                  : 80
+          }
         />
       )}
     </View>

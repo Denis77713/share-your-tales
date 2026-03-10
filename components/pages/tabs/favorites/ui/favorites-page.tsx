@@ -14,7 +14,7 @@ export const FavoritesPage = () => {
     variables: { limit: 10, afterCursor: cursor },
   })
   const { data } = queryResult
-
+  console.log(data)
   return (
     <PostsList
       nextCursor={data?.favouritePosts.pageInfo?.afterCursor}

@@ -8,8 +8,9 @@ export const getStyles = (theme: AppColorTheme) => {
       marginBottom: 62,
       flex: 1,
     },
+
     scrollContent: {
-      paddingTop: 40,
+      paddingTop: 224,
       paddingHorizontal: 16,
       flexGrow: 1,
     },

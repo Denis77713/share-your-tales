@@ -5,6 +5,7 @@ import {
 } from '@shared/api/graphql/generated'
 import { LikeIcon, ToShareUrlIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
+import { Avatar } from '@shared/uIkit'
 import { format } from 'date-fns/format'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
@@ -95,16 +96,27 @@ export const Post: FC<PostProps> = ({
 
       <View style={styles.bottomWrapper}>
         <View style={styles.authorWrapper}>
-          <Image
-            style={styles.authorImg}
-            source={{ uri: String(post.author.avatarUrl) }}
-          />
-          <Text style={styles.authorText}>
-            {post.author.firstName}
-          </Text>
-          <Text style={styles.authorText}>
-            {post.author.lastName}
-          </Text>
+          {post.author.avatarUrl ? (
+            <Image
+              style={styles.authorImg}
+              source={{ uri: String(post.author.avatarUrl) }}
+            />
+          ) : (
+            <Avatar style={styles.authorImg} size="post" />
+          )}
+          {post.author.firstName && post.author.firstName ? (
+            <>
+              <Text style={[styles.authorText, styles.name]}>
+                {post.author.firstName}
+              </Text>
+              <Text style={styles.authorText}>
+                {post.author.lastName &&
+                  `${post.author.lastName.charAt(0)}.`}
+              </Text>
+            </>
+          ) : (
+            <Text style={styles.authorText}>{post.author.email}</Text>
+          )}
         </View>
         <View style={styles.iconsWrapper}>
           <Pressable

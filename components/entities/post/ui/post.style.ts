@@ -57,6 +57,9 @@ export const getStyles = (theme: AppColorTheme) => {
       color: theme.post.userName,
       ...TYPOGRAPHY.body_6_regular_14pt,
     },
+    name: {
+      marginRight: 4,
+    },
     authorImg: {
       width: 24,
       height: 24,
