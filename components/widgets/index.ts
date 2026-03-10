@@ -1,3 +1,6 @@
 export * from './demo-ui'
+export * from './favorites'
 export * from './header-tabs'
+export * from './main'
+export * from './my-posts'
 export * from './test-form'
