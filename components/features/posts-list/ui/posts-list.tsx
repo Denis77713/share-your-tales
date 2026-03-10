@@ -94,9 +94,8 @@ export const PostsList: FC<PostsListProps> = ({
       />
     )
   }
-
   const renderFooter = () => {
-    if (!loading) {
+    if (nextCursor) {
       return (
         <>
           <PostSkeleton />
