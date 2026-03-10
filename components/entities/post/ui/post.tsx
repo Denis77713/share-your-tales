@@ -80,6 +80,7 @@ export const Post: FC<PostProps> = ({
         onPress={() =>
           !isSingle &&
           router.navigate({
+            // @ts-ignore
             pathname: `/(post)/${post.id}`,
             params: {
               id: `${post.id}`,
