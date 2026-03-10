@@ -39,7 +39,7 @@ export const Tab: FC<TabProps> = ({
             style={[
               styles.regular,
               styles.text,
-              active === left && styles.activeText,
+              active === 'left' && styles.activeText,
             ]}
           >
             {left}
@@ -59,7 +59,7 @@ export const Tab: FC<TabProps> = ({
             style={[
               styles.regular,
               styles.text,
-              active === right && styles.activeText,
+              active === 'right' && styles.activeText,
             ]}
           >
             {right}
