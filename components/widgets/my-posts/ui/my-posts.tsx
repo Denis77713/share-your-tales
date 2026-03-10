@@ -24,6 +24,7 @@ export const MyPosts = () => {
       posts={posts}
       cursor={cursor}
       setCursor={setCursor}
+      text={`You haven't posted any posts yet`}
     />
   )
 }

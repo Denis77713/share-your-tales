@@ -8,6 +8,7 @@ import {
   PostFilterType,
 } from '@shared/api/graphql/generated'
 import { useAppTheme } from '@shared/hooks'
+import { NoContent } from '@shared/ui'
 import { PostSkeleton } from '@shared/ui/post-skeleton/post-skeleton'
 import { useFocusEffect } from 'expo-router'
 import { FC, useCallback, useEffect, useRef, useState } from 'react'
@@ -28,6 +29,7 @@ type PostsListProps = {
     React.SetStateAction<GetPostsQuery['posts']['data']>
   >
   type?: PostFilterType
+  text?: string
 }
 
 export const PostsList: FC<PostsListProps> = ({
@@ -40,6 +42,7 @@ export const PostsList: FC<PostsListProps> = ({
   queryResult,
   cursor,
   setCursor,
+  text,
 }) => {
   const { refetch, loading } = queryResult
   const [isUnlike, setIsUnlike] = useState(false)
@@ -103,7 +106,8 @@ export const PostsList: FC<PostsListProps> = ({
       </>
     )
   }
-
+  if (posts && posts.length === 0 && text)
+    return <NoContent text={text} />
   return (
     <>
       <FlatList

@@ -26,6 +26,7 @@ export const Favorites = () => {
       cursor={cursor}
       setCursor={setCursor}
       isUpdate={true}
+      text={`You haven't added anything to your favorites yet`}
     />
   )
 }
