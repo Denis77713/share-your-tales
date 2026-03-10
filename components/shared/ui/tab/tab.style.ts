@@ -10,10 +10,11 @@ export const getStyles = (theme: AppColorTheme) => {
       backgroundColor: theme.control.tab.initial,
       borderRadius: 16,
       overflow: 'hidden',
+      marginHorizontal: 16,
     },
     tab: {
       height: 47,
-      width: 171,
+      width: '50%',
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',

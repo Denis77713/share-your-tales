@@ -4,11 +4,16 @@ import {
   PostFilterType,
   useGetPostsQuery,
 } from '@shared/api/graphql/generated'
+import { useTheme } from '@shared/hooks'
 import { UpdateToken } from '@shared/hooks/update-token'
-import { useState } from 'react'
+import { Tab } from '@shared/ui'
+import { useEffect, useState } from 'react'
+import { getStyles } from './main.style'
 
 export const Main = () => {
-  const type = PostFilterType.New
+  const [type, setType] = useState(PostFilterType.New)
+  const [tab, setTab] = useState('left')
+
   const [posts, setPosts] = useState<GetPostsQuery['posts']['data']>(
     [],
   )
@@ -21,16 +26,37 @@ export const Main = () => {
     UpdateToken()
     refetch()
   }
+  useEffect(() => {
+    if (tab === 'left') {
+      setType(PostFilterType.New)
+      setPosts(data?.posts.data)
+    } else {
+      setType(PostFilterType.Top)
+      setPosts(data?.posts.data)
+    }
+  }, [tab])
+
+  const styles = useTheme(getStyles)
+
   return (
-    <PostsList
-      nextCursor={data?.posts.pageInfo?.afterCursor}
-      data={data?.posts.data}
-      queryResult={queryResult}
-      setPosts={setPosts}
-      type={type}
-      posts={posts}
-      cursor={cursor}
-      setCursor={setCursor}
-    />
+    <>
+      <Tab
+        style={styles.tab}
+        left="new"
+        right="top"
+        active={tab}
+        setActive={setTab}
+      />
+      <PostsList
+        nextCursor={data?.posts.pageInfo?.afterCursor}
+        data={data?.posts.data}
+        queryResult={queryResult}
+        setPosts={setPosts}
+        type={type}
+        posts={posts}
+        cursor={cursor}
+        setCursor={setCursor}
+      />
+    </>
   )
 }
