@@ -103,6 +103,7 @@ export const PostsList: FC<PostsListProps> = ({
       </>
     )
   }
+
   return (
     <>
       <FlatList

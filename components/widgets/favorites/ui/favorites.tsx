@@ -3,6 +3,7 @@ import {
   GetPostsQuery,
   useGetFavouritePostsQuery,
 } from '@shared/api/graphql/generated'
+
 import { useState } from 'react'
 
 export const Favorites = () => {
@@ -14,6 +15,7 @@ export const Favorites = () => {
     variables: { limit: 10, afterCursor: cursor },
   })
   const { data } = queryResult
+
   return (
     <PostsList
       nextCursor={data?.favouritePosts.pageInfo?.afterCursor}
