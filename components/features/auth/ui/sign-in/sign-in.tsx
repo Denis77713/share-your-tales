@@ -53,7 +53,9 @@ export const SignIn = () => {
       } else {
         const user = response.data?.userSignIn.user
         const token = response.data?.userSignIn.token
-        dispatch(signInReducer({ user, token }))
+        dispatch(
+          signInReducer({ user, token, password: data.password }),
+        )
         router.replace('/(tabs)/main')
       }
     } catch (err) {

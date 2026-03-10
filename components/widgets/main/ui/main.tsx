@@ -4,6 +4,7 @@ import {
   PostFilterType,
   useGetPostsQuery,
 } from '@shared/api/graphql/generated'
+import { UpdateToken } from '@shared/hooks/update-token'
 import { useState } from 'react'
 
 export const Main = () => {
@@ -15,7 +16,11 @@ export const Main = () => {
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10, afterCursor: cursor },
   })
-  const { data } = queryResult
+  const { data, error, refetch } = queryResult
+  if (error) {
+    UpdateToken()
+    refetch()
+  }
   return (
     <PostsList
       nextCursor={data?.posts.pageInfo?.afterCursor}

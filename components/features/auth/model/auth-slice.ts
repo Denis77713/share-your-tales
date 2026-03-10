@@ -23,11 +23,13 @@ type UserModel =
 interface AuthState {
   user: UserModel | null
   token: string | null | undefined
+  password: string | null
 }
 
 const initialState: AuthState = {
   user: null,
   token: null,
+  password: null,
 }
 
 const authSlice = createSlice({
@@ -39,14 +41,16 @@ const authSlice = createSlice({
       state.token = null
     },
     signInReducer: (state, action: { payload: AuthState }) => {
-      const { user, token } = action.payload
+      const { user, token, password } = action.payload
       state.user = user
       state.token = token
+      state.password = password
     },
     signUpReducer: (state, action: { payload: AuthState }) => {
-      const { user, token } = action.payload
+      const { user, token, password } = action.payload
       state.user = user
       state.token = token
+      state.password = password
     },
   },
 })

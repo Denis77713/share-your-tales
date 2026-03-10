@@ -54,7 +54,9 @@ export const SignUp = () => {
       } else {
         const user = response.data?.userSignUp.user
         const token = response.data?.userSignUp.token
-        dispatch(signUpReducer({ user, token }))
+        dispatch(
+          signUpReducer({ user, token, password: data.password }),
+        )
         router.replace('/(auth)/registration-success')
       }
       console.log(response)
