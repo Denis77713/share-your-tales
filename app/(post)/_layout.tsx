@@ -39,6 +39,12 @@ export default function PostsLayout() {
             title: 'Пост',
           }}
         />
+        <Stack.Screen
+          name="create-post"
+          options={{
+            title: 'создать пост',
+          }}
+        />
       </Stack>
     </SideMenu>
   )
