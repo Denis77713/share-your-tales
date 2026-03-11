@@ -21,6 +21,7 @@
     "@react-navigation/native": "^7.1.8",
     "@reduxjs/toolkit": "^2.11.2",
     "@shopify/flash-list": "2.0.2",
+    "axios": "^1.13.6",
     "browserslist": "^4.28.1",
     "caniuse-lite": "^1.0.30001774",
     "date-fns": "^4.1.0",

@@ -20,6 +20,6 @@
     "expo-env.d.ts",
     "src/app/index.tsx.bac",
     "app/index.tsx",
-    "components/shared/api/base-api.ts"
+    "components/shared/api/graphql/base-api.ts"
   ]
 }

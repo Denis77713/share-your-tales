@@ -1,20 +1,93 @@
+import { api } from '@shared/api'
 import { PlusIcon } from '@shared/assets'
 import { useTheme } from '@shared/hooks'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useState } from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { getStyles } from './image-upload.style'
 
 interface ImageUploadProps {
+  setImageUrl: React.Dispatch<React.SetStateAction<string>>
+
   onImageSelected?: (image: ImagePicker.ImagePickerAsset) => void
+  onUploadSuccess?: (url: string) => void
+  onUploadError?: (error: string) => void
 }
 
 export const ImageUpload: React.FC<ImageUploadProps> = ({
+  setImageUrl,
   onImageSelected,
+  onUploadSuccess,
+  onUploadError,
 }) => {
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
   const styles = useTheme(getStyles)
+
+  const uploadImageToServer = async (
+    image: ImagePicker.ImagePickerAsset,
+  ) => {
+    setUploading(true)
+    setError(null)
+
+    try {
+      const fileExtension = image.uri.split('.').pop() || 'jpg'
+      const imageName =
+        image.fileName || `photo_${Date.now()}.${fileExtension}`
+
+      console.log('📤 Запрос signed URL для:', imageName)
+
+      // 1️⃣ Получаем signed URL
+      const signedUrlResponse = await api.get(
+        `/v1/aws/signed-url?fileName=${encodeURIComponent(imageName)}&fileCategory=POSTS`,
+      )
+
+      const uploadUrl = signedUrlResponse.data
+      console.log('✅ Получен signed URL:', uploadUrl)
+      setImageUrl(uploadUrl)
+      // 2️⃣ Загружаем файл через fetch с правильными заголовками
+      const fileData = await fetch(image.uri)
+      const fileBlob = await fileData.blob()
+
+      const uploadResponse = await fetch(uploadUrl, {
+        method: 'PUT',
+        body: fileBlob,
+        headers: {
+          'Content-Type': image.type || `image/${fileExtension}`,
+        },
+      })
+
+      if (uploadResponse.ok) {
+        const finalUrl = uploadUrl.split('?')[0]
+        console.log('✅ Фото загружено:', finalUrl)
+        onUploadSuccess?.(finalUrl)
+      } else {
+        console.log('❌ Статус ответа:', uploadResponse.status)
+        throw new Error(`Ошибка загрузки: ${uploadResponse.status}`)
+      }
+    } catch (err: any) {
+      console.log('❌ Ошибка:', err)
+
+      let errorMessage = 'Ошибка загрузки фото'
+
+      if (err.response?.status === 422) {
+        errorMessage = 'Неподдерживаемый формат файла'
+      } else if (
+        err.message === 'Network Error' ||
+        err.message.includes('Network request failed')
+      ) {
+        errorMessage = 'Нет соединения с сервером'
+      }
+
+      setError(errorMessage)
+      onUploadError?.(errorMessage)
+    } finally {
+      setUploading(false)
+    }
+  }
 
   const pickImage = async () => {
     const permissionResult =
@@ -34,17 +107,33 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
     if (!result.canceled && result.assets[0]) {
       const image = result.assets[0]
+      console.log('📸 Выбрано изображение:', image.uri)
       setSelectedImage(image)
+      setError(null)
       onImageSelected?.(image)
+      await uploadImageToServer(image)
     }
   }
+
   return (
     <TouchableOpacity
       style={styles.container}
       onPress={pickImage}
       activeOpacity={0.7}
+      disabled={uploading}
     >
-      {selectedImage ? (
+      {uploading ? (
+        <View style={styles.placeholder}>
+          <Text>Загрузка...</Text>
+        </View>
+      ) : error ? (
+        <View
+          style={[styles.placeholder, { backgroundColor: '#ffeeee' }]}
+        >
+          <Text style={{ color: 'red' }}>Ошибка</Text>
+          <Text style={{ fontSize: 12, color: 'red' }}>{error}</Text>
+        </View>
+      ) : selectedImage ? (
         <Image
           source={{ uri: selectedImage.uri }}
           style={styles.image}
