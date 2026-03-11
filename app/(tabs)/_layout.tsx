@@ -44,7 +44,7 @@ function TabsLayout() {
             borderColor: theme.background.bgTertiary,
             shadowColor: theme.background.bgTertiary,
             height: 100,
-            paddingTop: 20,
+            paddingTop: 5,
             ...TYPOGRAPHY.caption_1_regular_12pt,
           },
           header: () => (

@@ -66,11 +66,9 @@ export const PostsList: FC<PostsListProps> = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (isUnlike) {
-        refetch()
-        setPosts(data)
-      }
-    }, [refetch, data]),
+      refetch()
+      setPosts(data)
+    }, [refetch, data, setPosts]),
   )
   const onRefresh = useCallback(() => {
     setRefreshing(true)
