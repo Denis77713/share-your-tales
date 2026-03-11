@@ -9,8 +9,6 @@ import {
 } from '@shared/api/graphql/generated'
 import { useAppTheme } from '@shared/hooks'
 import { NoContent } from '@shared/ui'
-import { PostSkeleton } from '@shared/ui/post-skeleton/post-skeleton'
-import { useFocusEffect } from 'expo-router'
 import { FC, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl } from 'react-native'
 
@@ -52,10 +50,11 @@ export const PostsList: FC<PostsListProps> = ({
   const { theme } = useAppTheme()
 
   useEffect(() => {
-    if (data && !isUnlike) {
+    if (data) {
       if (!cursor) {
         setPosts(data)
       } else {
+        console.log(1)
         setPosts((prev) => [
           ...(Array.isArray(prev) ? prev : []),
           ...(data || []),
@@ -64,15 +63,11 @@ export const PostsList: FC<PostsListProps> = ({
     }
   }, [data, cursor, setPosts, isUnlike])
 
-  useFocusEffect(
-    useCallback(() => {
-      refetch()
-      setPosts(data)
-    }, [refetch, data, setPosts]),
-  )
   const onRefresh = useCallback(() => {
     setRefreshing(true)
-    refetch().finally(() => setRefreshing(false))
+    refetch({ limit: 10, afterCursor: null }).finally(() =>
+      setRefreshing(false),
+    )
   }, [refetch])
 
   const loadNextPage = () => {
@@ -82,29 +77,6 @@ export const PostsList: FC<PostsListProps> = ({
     }
   }
 
-  if (loading && (!posts || posts.length === 0)) {
-    return (
-      <FlatList
-        data={[1, 2, 3, 4, 5]}
-        renderItem={() => <PostSkeleton />}
-        keyExtractor={(item) => item.toString()}
-        showsVerticalScrollIndicator={false}
-      />
-    )
-  }
-  const renderFooter = () => {
-    if (nextCursor) {
-      return (
-        <>
-          <PostSkeleton />
-          <PostSkeleton />
-          <PostSkeleton />
-          <PostSkeleton />
-          <PostSkeleton />
-        </>
-      )
-    }
-  }
   if (posts && posts.length === 0 && text)
     return <NoContent text={text} />
   return (
@@ -133,7 +105,6 @@ export const PostsList: FC<PostsListProps> = ({
             progressBackgroundColor={theme.background.bgPrimary}
           />
         }
-        ListFooterComponent={renderFooter}
       />
     </>
   )

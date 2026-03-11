@@ -33,13 +33,18 @@ export const Post: FC<PostProps> = ({
   const styles = useTheme(getStyles)
   const { theme } = useAppTheme()
   const [isLike, setIsLike] = useState(post.isLiked)
+  const [likeCount, setlikeCount] = useState(post.likesCount)
 
   useEffect(() => {
     setIsLike(post.isLiked)
   }, [post.isLiked])
 
-  const [like] = useLikePostMutation()
-  const [unLike] = useUnlikePostMutation()
+  const [like] = useLikePostMutation({
+    fetchPolicy: 'no-cache',
+  })
+  const [unLike] = useUnlikePostMutation({
+    fetchPolicy: 'no-cache',
+  })
 
   const handleLike = () => {
     if (isLike) {
@@ -54,13 +59,14 @@ export const Post: FC<PostProps> = ({
           prev?.filter((item) => item.id !== post.id),
         )
       }
+      setlikeCount((prev) => prev - 1)
     } else {
-      setIsUnlike(true)
       like({
         variables: {
           id: post.id,
         },
       })
+      setlikeCount((prev) => prev + 1)
     }
   }
 
@@ -136,7 +142,7 @@ export const Post: FC<PostProps> = ({
               }
             />
           </Pressable>
-          <Text style={styles.likeText}>{post.likesCount}</Text>
+          <Text style={styles.likeText}>{likeCount}</Text>
           <ToShareUrlIcon />
         </View>
       </View>

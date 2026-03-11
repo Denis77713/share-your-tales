@@ -20,6 +20,7 @@ export const Main = () => {
 
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10, afterCursor: cursor },
+    fetchPolicy: 'no-cache',
   })
 
   const { data, error, refetch } = queryResult
