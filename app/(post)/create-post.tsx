@@ -1,7 +1,7 @@
-import { Text } from 'react-native'
+import { CreatePostPage } from '@pages/post/create-post/ui/create-post-page'
 
 const CreatePost = () => {
-  return <Text>123123</Text>
+  return <CreatePostPage />
 }
 
 export default CreatePost
