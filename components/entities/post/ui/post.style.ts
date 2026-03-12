@@ -73,6 +73,10 @@ export const getStyles = (theme: AppColorTheme) => {
     likeIcon: {
       marginRight: 8,
     },
+    likeWrapper: {
+      alignItems: 'center',
+      flexDirection: 'row',
+    },
     likeText: {
       color: theme.post.likesCount,
       marginRight: 12,

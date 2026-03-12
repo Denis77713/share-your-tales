@@ -1,4 +1,4 @@
-import { useApolloClient } from '@apollo/client' // 👈 добавляем
+import { useApolloClient } from '@apollo/client'
 import {
   GetPostsQuery,
   useLikePostMutation,
@@ -38,6 +38,21 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
     })
   }
 
+  const removeFromFavourites = (postId: string) => {
+    client.cache.modify({
+      id: 'ROOT_QUERY',
+      fields: {
+        favouritePosts(existingData = { data: [] }, { readField }) {
+          return {
+            ...existingData,
+            data: existingData.data.filter(
+              (item: any) => readField('id', item) !== postId,
+            ),
+          }
+        },
+      },
+    })
+  }
   const handleLike = async () => {
     if (post.isLiked) {
       const { data } = await unLike({
@@ -45,6 +60,7 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
       })
       if (data?.postUnlike) {
         updateCache(data.postUnlike)
+        removeFromFavourites(post.id)
       }
     } else {
       const { data } = await like({
@@ -113,20 +129,24 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
         </View>
         <View style={styles.iconsWrapper}>
           <Pressable style={styles.likeIcon} onPress={handleLike}>
-            <LikeIcon
-              fill={
-                post.isLiked
-                  ? theme.post.likesActive
-                  : theme.post.likes
-              }
-              stroke={
-                post.isLiked
-                  ? theme.post.likesActive
-                  : theme.post.likes
-              }
-            />
+            <View style={styles.likeWrapper}>
+              <View style={styles.likeIcon}>
+                <LikeIcon
+                  fill={
+                    post.isLiked
+                      ? theme.post.likesActive
+                      : theme.post.likes
+                  }
+                  stroke={
+                    post.isLiked
+                      ? theme.post.likesActive
+                      : theme.post.likes
+                  }
+                />
+              </View>
+              <Text style={styles.likeText}>{post.likesCount}</Text>
+            </View>
           </Pressable>
-          <Text style={styles.likeText}>{post.likesCount}</Text>
           <ToShareUrlIcon />
         </View>
       </View>

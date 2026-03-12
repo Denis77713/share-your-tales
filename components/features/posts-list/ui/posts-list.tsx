@@ -42,10 +42,7 @@ export const PostsList: FC<PostsListProps> = ({
 
   const onRefresh = useCallback(() => {
     setRefreshing(true)
-    refetch({ type, limit: 10 }).finally(() =>
-      // 👈 убрали afterCursor
-      setRefreshing(false),
-    )
+    refetch({ type, limit: 10 }).finally(() => setRefreshing(false))
   }, [refetch, type])
 
   const loadNextPage = () => {
@@ -54,7 +51,7 @@ export const PostsList: FC<PostsListProps> = ({
         variables: {
           type,
           limit: 10,
-          afterCursor: nextCursor, // 👈 курсор ТОЛЬКО здесь
+          afterCursor: nextCursor,
         },
       })
     }
