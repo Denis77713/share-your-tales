@@ -26,7 +26,7 @@ export const CreatePostContent = () => {
       title: '',
       text: '',
     },
-    mode: 'onBlur',
+    mode: 'onSubmit',
   })
 
   const [createPost, { loading }] = useCreatePostMutation()
@@ -50,7 +50,6 @@ export const CreatePostContent = () => {
     }
   }
   const styles = useTheme(getStyles)
-
   return (
     <KeyboardAwareScrollView
       style={styles.container}
