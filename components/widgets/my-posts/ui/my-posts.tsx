@@ -1,27 +1,28 @@
 import { PostsList } from '@features/posts-list/ui/posts-list'
-import {
-  GetPostsQuery,
-  useGetMyPostsQuery,
-} from '@shared/api/graphql/generated'
+import { useFocusEffect } from '@react-navigation/native'
+import { useGetMyPostsQuery } from '@shared/api/graphql/generated'
 import { PlusIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
 import { ButtonIcon } from '@shared/ui'
 import { router } from 'expo-router'
-import { useState } from 'react'
+import { useCallback } from 'react'
 import { View } from 'react-native'
 import { getStyles } from './my-posts.style'
 
 export const MyPosts = () => {
-  const [posts, setPosts] = useState<GetPostsQuery['posts']['data']>(
-    [],
-  )
-  const [cursor, setCursor] = useState<string | null>(null)
   const queryResult = useGetMyPostsQuery({
-    variables: { limit: 10, afterCursor: cursor },
+    variables: { limit: 10 },
+    fetchPolicy: 'cache-and-network',
   })
-  const { data } = queryResult
+  const { data, refetch } = queryResult
   const { theme } = useAppTheme()
   const styles = useTheme(getStyles)
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch()
+    }, [refetch]),
+  )
 
   return (
     <View style={styles.wrapper}>
@@ -29,10 +30,6 @@ export const MyPosts = () => {
         nextCursor={data?.myPosts.pageInfo?.afterCursor}
         data={data?.myPosts.data}
         queryResult={queryResult}
-        setPosts={setPosts}
-        posts={posts}
-        cursor={cursor}
-        setCursor={setCursor}
         text={`You haven't posted any posts yet`}
       />
       <ButtonIcon

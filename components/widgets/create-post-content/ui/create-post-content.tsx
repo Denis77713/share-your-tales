@@ -1,7 +1,10 @@
 import { ImageUpload } from '@features/image-upload/ui/image-upload'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useCreatePostMutation } from '@shared/api/graphql/generated'
+import { useTheme } from '@shared/hooks'
 import { Button, InputText } from '@shared/ui'
+import { ErrorMessage } from '@shared/ui/error-message/error-message'
+import { router } from 'expo-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { View } from 'react-native'
@@ -9,6 +12,7 @@ import {
   createPostFormData,
   createPostSchema,
 } from '../libs/validation'
+import { getStyles } from './create-post-content.style'
 
 export const CreatePostContent = () => {
   const {
@@ -24,29 +28,60 @@ export const CreatePostContent = () => {
     mode: 'onBlur',
   })
 
-  const [createPost] = useCreatePostMutation()
+  const [createPost, { loading }] = useCreatePostMutation()
   const [imageUrl, setImageUrl] = useState('')
 
   const onSubmit = async (data: createPostFormData) => {
-    try {
-      const res = await createPost({
-        variables: {
-          mediaUrl: imageUrl,
-          title: data.title,
-          description: data.text,
-        },
-      })
-    } catch (err) {
-      console.log(err)
+    if (imageUrl.length !== 0) {
+      try {
+        const res = await createPost({
+          variables: {
+            mediaUrl: imageUrl,
+            title: data.title,
+            description: data.text,
+          },
+        })
+        router.push('/(tabs)/my-posts')
+        console.log(res)
+      } catch (err) {
+        console.log(JSON.stringify(err, null, 2))
+      }
     }
   }
-  console.log(errors)
+  const styles = useTheme(getStyles)
+
   return (
-    <View>
-      <ImageUpload setImageUrl={setImageUrl} />
-      <InputText control={control} name="title" />
-      <InputText control={control} name="text" />
-      <Button text="Publish" onPress={handleSubmit(onSubmit)} />
+    <View style={styles.wrapper}>
+      <View style={styles.imgWrapper}>
+        <ImageUpload setImageUrl={setImageUrl} />
+      </View>
+
+      <InputText
+        style={styles.inputTop}
+        label="Title"
+        placeholder="Enter title of post"
+        control={control}
+        name="title"
+      />
+      <InputText
+        style={styles.inputBottom}
+        label="Post"
+        placeholder="Enter your post"
+        control={control}
+        name="text"
+      />
+
+      {imageUrl.length === 0 && isValid && (
+        <ErrorMessage
+          style={styles.error}
+          errorText={'Image is required'}
+        />
+      )}
+      <Button
+        isLoading={loading}
+        text="Publish"
+        onPress={handleSubmit(onSubmit)}
+      />
     </View>
   )
 }
