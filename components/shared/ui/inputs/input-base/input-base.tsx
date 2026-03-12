@@ -24,6 +24,7 @@ export type InputBaseProps = TextInputProps & {
   editable?: boolean
   isIconSuccess?: boolean
   onChangeText?: ((text: string) => void) | undefined
+  heightInput?: boolean
 }
 
 export const InputBase: FC<InputBaseProps> = ({
@@ -36,6 +37,7 @@ export const InputBase: FC<InputBaseProps> = ({
   isIconSuccess = true,
   editable = true,
   onChangeText,
+  heightInput = true,
   ...props
 }) => {
   const { theme } = useAppTheme()
@@ -72,7 +74,11 @@ export const InputBase: FC<InputBaseProps> = ({
           placeholderTextColor={styles.placeholder.color}
           cursorColor={theme.control.inputColor.cursorColor}
           editable={editable}
-          style={[styles.inputBase, inputStylesState]}
+          style={[
+            styles.inputBase,
+            heightInput && styles.heightInput,
+            inputStylesState,
+          ]}
           onChangeText={handleChangeText}
           {...props}
         />

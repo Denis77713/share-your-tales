@@ -18,7 +18,7 @@ export const CreatePostContent = () => {
   const {
     control,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { isValid },
   } = useForm({
     resolver: zodResolver(createPostSchema),
     defaultValues: {
@@ -64,13 +64,14 @@ export const CreatePostContent = () => {
         name="title"
       />
       <InputText
+        heightInput={false}
+        multiline={true}
         style={styles.inputBottom}
         label="Post"
         placeholder="Enter your post"
         control={control}
         name="text"
       />
-
       {imageUrl.length === 0 && isValid && (
         <ErrorMessage
           style={styles.error}
