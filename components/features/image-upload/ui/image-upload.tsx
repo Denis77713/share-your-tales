@@ -38,14 +38,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const imageName =
         image.fileName || `photo_${Date.now()}.${fileExtension}`
 
-      // 1️⃣ Получаем signed URL
       const signedUrlResponse = await api.get(
         `/v1/aws/signed-url?fileName=${encodeURIComponent(imageName)}&fileCategory=POSTS`,
       )
 
       const uploadUrl = signedUrlResponse.data
       setImageUrl(uploadUrl)
-      // 2️⃣ Загружаем файл через fetch с правильными заголовками
       const fileData = await fetch(image.uri)
       const fileBlob = await fileData.blob()
 

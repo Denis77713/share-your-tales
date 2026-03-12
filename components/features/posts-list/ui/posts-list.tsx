@@ -9,6 +9,7 @@ import {
 } from '@shared/api/graphql/generated'
 import { useAppTheme } from '@shared/hooks'
 import { NoContent } from '@shared/ui'
+import { PostSkeleton } from '@shared/ui/post-skeleton/post-skeleton'
 import { FC, useCallback, useRef, useState } from 'react'
 import { FlatList, RefreshControl } from 'react-native'
 
@@ -58,7 +59,7 @@ export const PostsList: FC<PostsListProps> = ({
   }
 
   if (posts.length === 0 && text) return <NoContent text={text} />
-
+  const hasMore = Boolean(nextCursor) && !loading
   return (
     <FlatList
       ref={ref}
@@ -78,6 +79,15 @@ export const PostsList: FC<PostsListProps> = ({
           tintColor={theme.icon.iconAccent}
           progressBackgroundColor={theme.background.bgPrimary}
         />
+      }
+      ListFooterComponent={
+        hasMore ? (
+          <>
+            <PostSkeleton />
+            <PostSkeleton />
+            <PostSkeleton />
+          </>
+        ) : null
       }
     />
   )

@@ -36,7 +36,7 @@ export const Main = () => {
   }
 
   const styles = useTheme(getStyles)
-
+  console.log(data)
   return (
     <>
       <Tab
