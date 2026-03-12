@@ -23,17 +23,14 @@ export const Main = () => {
     const newType =
       tab === 'right' ? PostFilterType.New : PostFilterType.Top
     if (newType !== type) {
-      // 👇 Очищаем кэш для СТАРОГО типа
       client.cache.evict({
         id: 'ROOT_QUERY',
         fieldName: `posts({"type":"${type}","limit":10})`,
       })
       client.cache.gc()
 
-      // 👇 Сначала меняем тип
       setType(newType)
 
-      // 👇 Потом рефетчим с НОВЫМ типом
       refetch({ limit: 10, type: newType })
     }
   }
