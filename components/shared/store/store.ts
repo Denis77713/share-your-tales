@@ -1,5 +1,6 @@
 import sideMenuSlice from '@entities/side-menu/model/side-menu-slice'
 import authSlice from '@features/auth/model/auth-slice'
+import imageUploadSlice from '@features/image-upload/model/image-upload-slice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { configureStore } from '@reduxjs/toolkit'
 import themeSlice from '@shared/styles/theme/theme-slice'
@@ -31,6 +32,7 @@ const rootReducer = combineReducers({
   theme: themeSlice,
   auth: authSlice,
   sideMenu: sideMenuSlice,
+  imageUploadSlice: imageUploadSlice,
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

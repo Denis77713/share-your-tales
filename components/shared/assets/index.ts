@@ -1,4 +1,5 @@
 export * from './icons/back-arrow-icon'
+export * from './icons/close-icon'
 export * from './icons/complete-ellipse-icon'
 export * from './icons/complete-icon'
 export * from './icons/dark-theme-icon'

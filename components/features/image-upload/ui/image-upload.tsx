@@ -1,8 +1,9 @@
 import { api } from '@shared/api'
 import { UploadIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
+import { useAppSelector } from '@shared/store'
 import * as ImagePicker from 'expo-image-picker'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { getStyles } from './image-upload.style'
 
@@ -87,7 +88,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       await ImagePicker.requestMediaLibraryPermissionsAsync()
 
     if (!permissionResult.granted) {
-      alert('Нужен доступ к галерее')
+      alert('I need access to the gallery to upload an image.')
       return
     }
 
@@ -107,6 +108,16 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     }
   }
   const { theme } = useAppTheme()
+  const clearImg = useAppSelector(
+    (state) => state.imageUploadSlice.isUploading,
+  )
+  useEffect(() => {
+    setSelectedImage(null)
+    setImageUrl('')
+    setUploading(false)
+    setError(null)
+  }, [clearImg])
+
   return (
     <TouchableOpacity
       style={
@@ -118,7 +129,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     >
       {uploading ? (
         <View style={styles.placeholder}>
-          <Text style={styles.text}>Загрузка...</Text>
+          <Text style={styles.text}>loading...</Text>
         </View>
       ) : error ? (
         <View

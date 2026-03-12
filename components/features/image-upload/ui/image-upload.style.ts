@@ -39,5 +39,9 @@ export const getStyles = (theme: AppColorTheme) => {
       marginTop: 8,
       ...TYPOGRAPHY.body_3_medium_14pt,
     },
+    resetButton: {
+      position: 'absolute',
+      top: 0,
+    },
   })
 }

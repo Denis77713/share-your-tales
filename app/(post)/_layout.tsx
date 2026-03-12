@@ -1,10 +1,14 @@
 import { SideMenu } from '@entities/side-menu'
+import { switchUpload } from '@features/image-upload/model/image-upload-slice'
+import { CloseIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks'
+import { useAppDispatch } from '@shared/store'
 import { Stack } from 'expo-router'
+import { Pressable } from 'react-native'
 
 export default function PostsLayout() {
   const { theme } = useAppTheme()
-
+  const dispatch = useAppDispatch()
   return (
     <SideMenu userName="User">
       <Stack
@@ -42,7 +46,19 @@ export default function PostsLayout() {
         <Stack.Screen
           name="create-post"
           options={{
-            title: 'создать пост',
+            title: 'Create post',
+            headerRight: () => (
+              <Pressable
+                onPress={() => dispatch(switchUpload())}
+                style={{ marginRight: 16 }}
+              >
+                <CloseIcon
+                  width={24}
+                  height={24}
+                  fill={theme.control.backArrow}
+                />
+              </Pressable>
+            ),
           }}
         />
       </Stack>
