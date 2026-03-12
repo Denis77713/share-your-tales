@@ -28,7 +28,6 @@ export const CreatePostContent = () => {
   const [imageUrl, setImageUrl] = useState('')
 
   const onSubmit = async (data: createPostFormData) => {
-    console.log(123)
     try {
       const res = await createPost({
         variables: {
@@ -37,7 +36,6 @@ export const CreatePostContent = () => {
           description: data.text,
         },
       })
-      console.log(res)
     } catch (err) {
       console.log(err)
     }

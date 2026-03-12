@@ -31,7 +31,6 @@ function TabsLayout() {
       buttonText: 'My posts',
     },
   ]
-  console.log(user)
   return (
     <SideMenu userName="User">
       <Tabs

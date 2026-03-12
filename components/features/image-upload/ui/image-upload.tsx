@@ -38,15 +38,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const imageName =
         image.fileName || `photo_${Date.now()}.${fileExtension}`
 
-      console.log('📤 Запрос signed URL для:', imageName)
-
       // 1️⃣ Получаем signed URL
       const signedUrlResponse = await api.get(
         `/v1/aws/signed-url?fileName=${encodeURIComponent(imageName)}&fileCategory=POSTS`,
       )
 
       const uploadUrl = signedUrlResponse.data
-      console.log('✅ Получен signed URL:', uploadUrl)
       setImageUrl(uploadUrl)
       // 2️⃣ Загружаем файл через fetch с правильными заголовками
       const fileData = await fetch(image.uri)
@@ -62,14 +59,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
       if (uploadResponse.ok) {
         const finalUrl = uploadUrl.split('?')[0]
-        console.log('✅ Фото загружено:', finalUrl)
         onUploadSuccess?.(finalUrl)
       } else {
-        console.log('❌ Статус ответа:', uploadResponse.status)
         throw new Error(`Ошибка загрузки: ${uploadResponse.status}`)
       }
     } catch (err: any) {
-      console.log('❌ Ошибка:', err)
+      console.log('Ошибка:', err)
 
       let errorMessage = 'Ошибка загрузки фото'
 
@@ -107,7 +102,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
     if (!result.canceled && result.assets[0]) {
       const image = result.assets[0]
-      console.log('📸 Выбрано изображение:', image.uri)
       setSelectedImage(image)
       setError(null)
       onImageSelected?.(image)

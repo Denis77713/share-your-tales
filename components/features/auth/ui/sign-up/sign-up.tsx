@@ -59,7 +59,6 @@ export const SignUp = () => {
         )
         router.replace('/(auth)/registration-success')
       }
-      console.log(response)
     } catch (err) {
       console.log(err)
     }

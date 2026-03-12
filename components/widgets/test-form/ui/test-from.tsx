@@ -24,9 +24,7 @@ export const TestFrom = () => {
   })
   console.log(errors)
 
-  const onSubmit = (data: FormData) => {
-    console.log(data)
-  }
+  const onSubmit = (data: FormData) => {}
 
   return (
     <View

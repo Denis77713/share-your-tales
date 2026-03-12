@@ -16,11 +16,6 @@ export const baseApi = (httpLink: HttpLink) =>
               merge(existing, incoming, { args }) {
                 if (!existing) return incoming
 
-                console.log('🔄 Merge:', {
-                  existing: existing.data?.length,
-                  incoming: incoming.data?.length,
-                })
-
                 return {
                   ...incoming,
                   data: [...existing.data, ...incoming.data],

@@ -12,7 +12,6 @@ export const Main = () => {
   const [type, setType] = useState(PostFilterType.New)
   const [tab, setTab] = useState('left')
 
-  // 👇 Убрали afterCursor из variables
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10 },
   })

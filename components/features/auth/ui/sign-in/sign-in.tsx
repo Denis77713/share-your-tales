@@ -34,7 +34,6 @@ export const SignIn = () => {
     },
     mode: 'onBlur',
   })
-  console.log(isValid)
   const [signIn, { loading }] = useSignInMutation()
   const [errorText, setErrorText] = useState<string | null>(null)
   const dispatch = useAppDispatch()
