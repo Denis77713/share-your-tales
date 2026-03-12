@@ -5,9 +5,8 @@ import {
   useGetPostsQuery,
 } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
-import { UpdateToken } from '@shared/hooks/update-token'
 import { Tab } from '@shared/ui'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { getStyles } from './main.style'
 
 export const Main = () => {
@@ -24,13 +23,6 @@ export const Main = () => {
   })
 
   const { data, error, refetch } = queryResult
-
-  useEffect(() => {
-    if (error) {
-      UpdateToken()
-      refetch()
-    }
-  }, [error])
 
   const handleTabPress = () => {
     const newType =
