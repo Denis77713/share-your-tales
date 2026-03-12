@@ -1,6 +1,5 @@
 import { PostsList } from '@features/posts-list/ui/posts-list'
 import {
-  GetPostsQuery,
   PostFilterType,
   useGetPostsQuery,
 } from '@shared/api/graphql/generated'
@@ -12,32 +11,19 @@ import { getStyles } from './main.style'
 export const Main = () => {
   const [type, setType] = useState(PostFilterType.New)
   const [tab, setTab] = useState('left')
-  const [posts, setPosts] = useState<GetPostsQuery['posts']['data']>(
-    [],
-  )
-  const [cursor, setCursor] = useState<string | null>(null)
 
+  // 👇 Убрали afterCursor из variables
   const queryResult = useGetPostsQuery({
-    variables: { type, limit: 10, afterCursor: cursor },
-    fetchPolicy: 'no-cache',
+    variables: { type, limit: 10 },
   })
 
-  const { data, error, refetch } = queryResult
+  const { data } = queryResult
 
   const handleTabPress = () => {
     const newType =
       tab === 'right' ? PostFilterType.New : PostFilterType.Top
-
     if (newType !== type) {
       setType(newType)
-      setCursor(null)
-      setPosts([])
-
-      refetch({
-        type: newType,
-        limit: 10,
-        afterCursor: null,
-      })
     }
   }
 
@@ -57,11 +43,7 @@ export const Main = () => {
         nextCursor={data?.posts.pageInfo?.afterCursor}
         data={data?.posts.data}
         queryResult={queryResult}
-        setPosts={setPosts}
         type={type}
-        posts={posts}
-        cursor={cursor}
-        setCursor={setCursor}
       />
     </>
   )

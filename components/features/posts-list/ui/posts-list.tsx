@@ -9,7 +9,7 @@ import {
 } from '@shared/api/graphql/generated'
 import { useAppTheme } from '@shared/hooks'
 import { NoContent } from '@shared/ui'
-import { FC, useCallback, useEffect, useRef, useState } from 'react'
+import { FC, useCallback, useRef, useState } from 'react'
 import { FlatList, RefreshControl } from 'react-native'
 
 type PostsListProps = {
@@ -20,12 +20,6 @@ type PostsListProps = {
     | GetPostsQueryHookResult
     | GetFavouritePostsQueryHookResult
     | GetMyPostsQueryHookResult
-  posts: GetPostsQuery['posts']['data']
-  cursor: string | null
-  setCursor: React.Dispatch<React.SetStateAction<string | null>>
-  setPosts: React.Dispatch<
-    React.SetStateAction<GetPostsQuery['posts']['data']>
-  >
   type?: PostFilterType
   text?: string
 }
@@ -34,78 +28,60 @@ export const PostsList: FC<PostsListProps> = ({
   isUpdate,
   nextCursor,
   data,
-  setPosts,
-  type,
-  posts,
   queryResult,
-  cursor,
-  setCursor,
+  type,
   text,
 }) => {
-  const { refetch, loading } = queryResult
-  const [isUnlike, setIsUnlike] = useState(false)
+  const { fetchMore, loading, refetch } = queryResult
   const ref = useRef<FlatList>(null)
   useScrollToTop(ref)
   const [refreshing, setRefreshing] = useState(false)
   const { theme } = useAppTheme()
 
-  useEffect(() => {
-    if (data) {
-      if (!cursor) {
-        setPosts(data)
-      } else {
-        console.log(1)
-        setPosts((prev) => [
-          ...(Array.isArray(prev) ? prev : []),
-          ...(data || []),
-        ])
-      }
-    }
-  }, [data, cursor, setPosts, isUnlike])
+  const posts = data || []
 
   const onRefresh = useCallback(() => {
     setRefreshing(true)
-    refetch({ limit: 10, afterCursor: null }).finally(() =>
+    refetch({ type, limit: 10 }).finally(() =>
+      // 👈 убрали afterCursor
       setRefreshing(false),
     )
-  }, [refetch])
+  }, [refetch, type])
 
   const loadNextPage = () => {
-    if (nextCursor) {
-      setCursor(nextCursor)
-      refetch({ type, limit: 10, afterCursor: nextCursor })
+    if (nextCursor && !loading) {
+      fetchMore({
+        variables: {
+          type,
+          limit: 10,
+          afterCursor: nextCursor, // 👈 курсор ТОЛЬКО здесь
+        },
+      })
     }
   }
 
-  if (posts && posts.length === 0 && text)
-    return <NoContent text={text} />
+  if (posts.length === 0 && text) return <NoContent text={text} />
+
   return (
-    <>
-      <FlatList
-        ref={ref}
-        data={posts}
-        renderItem={({ item }) => (
-          <Post
-            post={item}
-            isUpdate={isUpdate}
-            setPosts={setPosts}
-            setIsUnlike={setIsUnlike}
-          />
-        )}
-        keyExtractor={(item) => item.id}
-        onEndReached={loadNextPage}
-        onEndReachedThreshold={0.3}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            colors={[theme.icon.iconAccent]}
-            tintColor={theme.icon.iconAccent}
-            progressBackgroundColor={theme.background.bgPrimary}
-          />
-        }
-      />
-    </>
+    <FlatList
+      ref={ref}
+      data={posts}
+      renderItem={({ item }) => (
+        <Post post={item} isUpdate={isUpdate} />
+      )}
+      keyExtractor={(item) => item.id}
+      onEndReached={loadNextPage}
+      onEndReachedThreshold={0.3}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          colors={[theme.icon.iconAccent]}
+          tintColor={theme.icon.iconAccent}
+          progressBackgroundColor={theme.background.bgPrimary}
+        />
+      }
+    />
   )
 }
