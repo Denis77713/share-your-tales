@@ -28,7 +28,9 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
   const [like] = useLikePostMutation()
   const [unLike] = useUnlikePostMutation()
 
-  const updateCache = (updatedPost: any) => {
+  const updateCache = (
+    updatedPost: NonNullable<GetPostsQuery['posts']['data']>[0],
+  ) => {
     client.cache.modify({
       id: client.cache.identify(updatedPost),
       fields: {
