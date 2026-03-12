@@ -8,6 +8,7 @@ import { router } from 'expo-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { View } from 'react-native'
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import {
   createPostFormData,
   createPostSchema,
@@ -51,38 +52,45 @@ export const CreatePostContent = () => {
   const styles = useTheme(getStyles)
 
   return (
-    <View style={styles.wrapper}>
-      <View style={styles.imgWrapper}>
-        <ImageUpload setImageUrl={setImageUrl} />
-      </View>
-
-      <InputText
-        style={styles.inputTop}
-        label="Title"
-        placeholder="Enter title of post"
-        control={control}
-        name="title"
-      />
-      <InputText
-        heightInput={false}
-        multiline={true}
-        style={styles.inputBottom}
-        label="Post"
-        placeholder="Enter your post"
-        control={control}
-        name="text"
-      />
-      {imageUrl.length === 0 && isValid && (
-        <ErrorMessage
-          style={styles.error}
-          errorText={'Upload your photo'}
+    <KeyboardAwareScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      bottomOffset={0}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.wrapper}>
+        <View style={styles.imgWrapper}>
+          <ImageUpload setImageUrl={setImageUrl} />
+        </View>
+        <InputText
+          style={styles.inputTop}
+          label="Title"
+          placeholder="Enter title of post"
+          control={control}
+          name="title"
         />
-      )}
-      <Button
-        isLoading={loading}
-        text="Publish"
-        onPress={handleSubmit(onSubmit)}
-      />
-    </View>
+        <InputText
+          heightInput={false}
+          multiline={true}
+          style={styles.inputBottom}
+          label="Post"
+          placeholder="Enter your post"
+          control={control}
+          name="text"
+        />
+        {imageUrl.length === 0 && isValid && (
+          <ErrorMessage
+            style={styles.error}
+            errorText={'Upload your photo'}
+          />
+        )}
+        <Button
+          isLoading={loading}
+          text="Publish"
+          onPress={handleSubmit(onSubmit)}
+        />
+      </View>
+    </KeyboardAwareScrollView>
   )
 }
