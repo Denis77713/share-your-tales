@@ -1,0 +1,6 @@
+mutation DeletePost($id: String!) {
+  postDelete(input: { id: $id }) {
+    id
+    ok
+  }
+}

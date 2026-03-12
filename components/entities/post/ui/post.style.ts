@@ -8,7 +8,6 @@ export const getStyles = (theme: AppColorTheme) => {
       backgroundColor: theme.post.background,
       paddingHorizontal: 20,
       paddingVertical: 24,
-      marginBottom: 4,
     },
     wrapperSingle: {
       paddingHorizontal: 20,

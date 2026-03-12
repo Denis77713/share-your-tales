@@ -9,6 +9,8 @@ import { useAppSelector } from '@shared/store'
 import ExpoFullscreenSplash, {
   SplashScreenRef,
 } from 'expo-fullscreen-splash'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+
 type ProvidersProps = {
   children: React.ReactNode
 }
@@ -32,16 +34,18 @@ export const Providers: FC<ProvidersProps> = ({ children }) => {
   })
 
   return (
-    <ApolloProvider client={baseApi(httpLink)}>
-      <KeyboardProvider>
-        <ExpoFullscreenSplash
-          ref={splashRef}
-          SplashComponent={<SplashScreen />}
-          autoHide={false}
-        >
-          {children}
-        </ExpoFullscreenSplash>
-      </KeyboardProvider>
-    </ApolloProvider>
+    <GestureHandlerRootView>
+      <ApolloProvider client={baseApi(httpLink)}>
+        <KeyboardProvider>
+          <ExpoFullscreenSplash
+            ref={splashRef}
+            SplashComponent={<SplashScreen />}
+            autoHide={false}
+          >
+            {children}
+          </ExpoFullscreenSplash>
+        </KeyboardProvider>
+      </ApolloProvider>
+    </GestureHandlerRootView>
   )
 }

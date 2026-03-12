@@ -124,6 +124,11 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   control: {
+    delete: {
+      color: '#C2534C',
+      text: '#FFFFFF',
+      icon: '#FFFFFF',
+    },
     imageUpload: {
       border: '#87B71F',
       icon: '#87B71F',
@@ -298,6 +303,11 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   control: {
+    delete: {
+      color: '#C2534C',
+      text: '#FFFFFF',
+      icon: '#FFFFFF',
+    },
     imageUpload: {
       border: '#696969',
       icon: '#B8DE64',

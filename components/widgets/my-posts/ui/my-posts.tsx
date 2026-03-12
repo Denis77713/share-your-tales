@@ -17,7 +17,6 @@ export const MyPosts = () => {
   const { data, refetch } = queryResult
   const { theme } = useAppTheme()
   const styles = useTheme(getStyles)
-
   useFocusEffect(
     useCallback(() => {
       refetch()
@@ -31,6 +30,7 @@ export const MyPosts = () => {
         data={data?.myPosts.data}
         queryResult={queryResult}
         text={`You haven't posted any posts yet`}
+        isDelete
       />
       <ButtonIcon
         style={styles.createPost}
