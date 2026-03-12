@@ -1,3 +1,4 @@
+import { useApolloClient } from '@apollo/client'
 import { PostsList } from '@features/posts-list/ui/posts-list'
 import {
   PostFilterType,
@@ -11,18 +12,29 @@ import { getStyles } from './main.style'
 export const Main = () => {
   const [type, setType] = useState(PostFilterType.New)
   const [tab, setTab] = useState('left')
-
+  const client = useApolloClient()
   const queryResult = useGetPostsQuery({
     variables: { type, limit: 10 },
   })
 
-  const { data } = queryResult
+  const { data, refetch } = queryResult
 
   const handleTabPress = () => {
     const newType =
       tab === 'right' ? PostFilterType.New : PostFilterType.Top
     if (newType !== type) {
+      // 👇 Очищаем кэш для СТАРОГО типа
+      client.cache.evict({
+        id: 'ROOT_QUERY',
+        fieldName: `posts({"type":"${type}","limit":10})`,
+      })
+      client.cache.gc()
+
+      // 👇 Сначала меняем тип
       setType(newType)
+
+      // 👇 Потом рефетчим с НОВЫМ типом
+      refetch({ limit: 10, type: newType })
     }
   }
 
