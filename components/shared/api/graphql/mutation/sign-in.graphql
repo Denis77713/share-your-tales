@@ -1,0 +1,23 @@
+mutation SignIn($email: String!, $password: String!) {
+  userSignIn(input: { email: $email, password: $password }) {
+    problem {
+      message
+    }
+    token
+    user {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+  }
+}

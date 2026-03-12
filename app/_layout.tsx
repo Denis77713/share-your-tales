@@ -1,42 +1,11 @@
-import { SplashScreen } from '@entities/splash-screen.tsx/ui/splash-screen'
-import { persister, store } from '@shared/store'
-import ExpoFullscreenSplash, {
-  SplashScreenRef,
-} from 'expo-fullscreen-splash'
-import { router, Stack } from 'expo-router'
-import { useEffect, useRef } from 'react'
-import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
+import { Providers } from '@app/providers'
+
+import { Stack } from 'expo-router'
 
 export default function RootLayout() {
-  const splashRef = useRef<SplashScreenRef>(null)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      splashRef.current?.hide()
-    }, 2000)
-    return () => clearTimeout(timer)
-  }, [])
-
-  const isAuth = false
-  useEffect(() => {
-    if (isAuth) {
-      setTimeout(() => {
-        router.replace('/(tabs)/main')
-      }, 0)
-    }
-  })
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persister}>
-        <ExpoFullscreenSplash
-          ref={splashRef}
-          SplashComponent={<SplashScreen />}
-          autoHide={false}
-        >
-          <Stack screenOptions={{ headerShown: false }} />
-        </ExpoFullscreenSplash>
-      </PersistGate>
-    </Provider>
+    <Providers>
+      <Stack screenOptions={{ headerShown: false }} />
+    </Providers>
   )
 }

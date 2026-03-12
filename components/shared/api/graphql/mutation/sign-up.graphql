@@ -1,0 +1,33 @@
+mutation SignUp(
+  $email: String!
+  $password: String!
+  $passwordConfirm: String!
+) {
+  userSignUp(
+    input: {
+      email: $email
+      password: $password
+      passwordConfirm: $passwordConfirm
+    }
+  ) {
+    problem {
+      message
+    }
+    token
+    user {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+  }
+}

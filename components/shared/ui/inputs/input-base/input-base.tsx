@@ -1,6 +1,7 @@
 import { CompleteIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks/use-app-theme'
 import { useTheme } from '@shared/hooks/use-theme'
+import { ErrorMessage } from '@shared/ui/error-message/error-message'
 import React, { FC, ReactNode, useEffect, useState } from 'react'
 import {
   StyleProp,
@@ -84,9 +85,7 @@ export const InputBase: FC<InputBaseProps> = ({
         )}
       </View>
 
-      {errorText && (
-        <Text style={[styles.errorText]}>{errorText}</Text>
-      )}
+      {errorText && <ErrorMessage errorText={errorText} />}
     </View>
   )
 }

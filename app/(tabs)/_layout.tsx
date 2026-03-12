@@ -19,6 +19,12 @@ function TabsLayout() {
         screenOptions={({ route }) => ({
           tabBarActiveTintColor: theme.icon.iconAccent,
           tabBarInactiveTintColor: theme.icon.iconTertiary,
+          tabBarStyle: {
+            backgroundColor: theme.background.bgPrimary,
+            borderTopWidth: 0,
+            borderColor: theme.background.bgTertiary,
+            shadowColor: theme.background.bgTertiary,
+          },
           header: () => (
             <HeaderTabs
               text={
@@ -26,6 +32,7 @@ function TabsLayout() {
               }
             />
           ),
+          sceneStyle: { backgroundColor: theme.background.bgPrimary },
         })}
       >
         {routes.map((route) => (
@@ -43,4 +50,5 @@ function TabsLayout() {
     </SideMenu>
   )
 }
+
 export default TabsLayout

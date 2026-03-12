@@ -35,6 +35,7 @@ export const APP_LIGHT_COLOR_THEME = {
     bgSecondary: '#F4F5F4',
     bgTertiary: '#DEDEDE',
     bgOverlay: 'rgba(48, 48, 48, 0.8)',
+    registrationSuccess: '#87B71F',
   },
   border: {
     borderDefault: '#87B71F',
@@ -45,7 +46,9 @@ export const APP_LIGHT_COLOR_THEME = {
     borderUnderline: '#87B71F',
   },
   text: {
+    registrationSuccess: '#FFFFFF',
     textPrimary: '#131313',
+    title: '#87B71F',
     textButton: {
       large: {
         textButtonInitial: '#FFFFFF',
@@ -187,6 +190,7 @@ export const APP_DARK_COLOR_THEME = {
     bgSecondary: '#1B1B1B',
     bgTertiary: '#303030',
     bgOverlay: 'rgba(48, 48, 48, 0.8)',
+    registrationSuccess: '#B8DE64',
   },
   border: {
     borderDefault: '#696969',
@@ -197,7 +201,9 @@ export const APP_DARK_COLOR_THEME = {
     borderUnderline: '#B8DE64',
   },
   text: {
+    title: '#B8DE64',
     textPrimary: '#FFFFFF',
+    registrationSuccess: '#131313',
 
     textButton: {
       large: {
