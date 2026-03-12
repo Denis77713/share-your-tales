@@ -1,6 +1,6 @@
 import { api } from '@shared/api'
-import { PlusIcon } from '@shared/assets'
-import { useTheme } from '@shared/hooks'
+import { UploadIcon } from '@shared/assets'
+import { useAppTheme, useTheme } from '@shared/hooks'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
@@ -106,17 +106,19 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       await uploadImageToServer(image)
     }
   }
-
+  const { theme } = useAppTheme()
   return (
     <TouchableOpacity
-      style={styles.container}
+      style={
+        selectedImage ? styles.containerWithImage : styles.container
+      }
       onPress={pickImage}
       activeOpacity={0.7}
       disabled={uploading}
     >
       {uploading ? (
         <View style={styles.placeholder}>
-          <Text>Загрузка...</Text>
+          <Text style={styles.text}>Загрузка...</Text>
         </View>
       ) : error ? (
         <View
@@ -132,7 +134,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         />
       ) : (
         <View style={styles.placeholder}>
-          <PlusIcon width={40} height={40} color="#999" />
+          <UploadIcon
+            width={36}
+            height={36}
+            fill={theme.control.imageUpload.icon}
+          />
+          <Text style={styles.text}>Upload your photo here</Text>
         </View>
       )}
     </TouchableOpacity>

@@ -124,6 +124,12 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   control: {
+    imageUpload: {
+      border: '#87B71F',
+      icon: '#87B71F',
+      background: '#F4F5F4',
+      text: '#131313',
+    },
     backArrow: '#131313',
     button: {
       large: {
@@ -292,8 +298,13 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   control: {
+    imageUpload: {
+      border: '#696969',
+      icon: '#B8DE64',
+      background: '#303030',
+      text: '#FFFFFF',
+    },
     backArrow: '#ffffff',
-
     button: {
       large: {
         buttonInitial: '#303030',

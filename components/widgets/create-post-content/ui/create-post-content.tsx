@@ -74,7 +74,7 @@ export const CreatePostContent = () => {
       {imageUrl.length === 0 && isValid && (
         <ErrorMessage
           style={styles.error}
-          errorText={'Image is required'}
+          errorText={'Upload your photo'}
         />
       )}
       <Button
