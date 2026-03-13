@@ -17,7 +17,6 @@ export default function PostsLayout() {
             backgroundColor: theme.background.bgPrimary,
           },
           headerTintColor: theme.control.backArrow,
-
           headerTitleStyle: {
             fontSize: 18,
             fontWeight: '600',
@@ -38,7 +37,7 @@ export default function PostsLayout() {
           }}
         />
         <Stack.Screen
-          name="[id]"
+          name="[post]"
           options={{
             title: 'Пост',
           }}

@@ -11,7 +11,7 @@ const Index = () => {
   })
 
   if (!data?.post) return <></>
-  return <Post post={data.post} isUpdate setIsUnlike={setIsUnlike} />
+  return <Post post={data.post} isUpdate />
 }
 
 export default Index
