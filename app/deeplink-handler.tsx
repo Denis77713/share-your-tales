@@ -7,20 +7,19 @@ export const DeepLinkHandler = () => {
 
   useEffect(() => {
     const handleDeepLink = (url: string | null) => {
-      if (processed.current) return
-
+      // Убираем processed — теперь обрабатываем всегда
+      console.log('🔥 LINK в DeepLinkHandler:', url)
       if (!url) return
 
       const match = url.match(/[?&]post=([a-f0-9-]+)/)
+      console.log('🔍 MATCH:', match)
+
       if (match) {
         const postId = match[1]
+        console.log('📌 Post ID в DeepLinkHandler:', postId)
 
-        processed.current = true
-
-        router.push({
-          pathname: '/(post)/[post]',
-          params: { post: postId },
-        })
+        // Убираем processed.current = true
+        router.replace(`/(post)/${postId}`) // 👈 без дублирования параметров
       }
     }
 

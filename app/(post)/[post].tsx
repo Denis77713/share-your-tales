@@ -1,13 +1,17 @@
 import { PostPage } from '@pages/post/post/ui/post-page'
-import { useLocalSearchParams } from 'expo-router'
+import { usePathname } from 'expo-router'
 import { Text } from 'react-native'
 
 export default function Post() {
-  const { post } = useLocalSearchParams()
+  const pathname = usePathname()
+  const postId = pathname.split('/').pop() // 👈 берем из пути
+
+  console.log('📦 postId из пути:', postId)
+
   return (
     <>
-      <Text>22222</Text>
-      <PostPage post={post} />
+      <Text>{postId}</Text>
+      <PostPage post={postId} />
     </>
   )
 }
