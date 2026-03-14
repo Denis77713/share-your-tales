@@ -4,9 +4,7 @@ import { Text } from 'react-native'
 
 export default function Post() {
   const pathname = usePathname()
-  const postId = pathname.split('/').pop() // 👈 берем из пути
-
-  console.log('📦 postId из пути:', postId)
+  const postId = pathname.split('/').pop()
 
   return (
     <>

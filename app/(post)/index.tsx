@@ -8,8 +8,6 @@ const Index = () => {
     variables: { id: id as string },
   })
 
-  // if (!data?.post) return <Text>123123</Text>
-  // return <Post post={data.post} isUpdate />
   return <Text>123123</Text>
 }
 

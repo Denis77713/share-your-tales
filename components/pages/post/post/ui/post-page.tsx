@@ -1,7 +1,7 @@
 import { PostContent } from '@widgets/post-content/ui/post-content'
 
 export type PostPageProps = {
-  post: string | string[]
+  post: string | undefined
 }
 
 export const PostPage: React.FC<PostPageProps> = ({ post }) => {
