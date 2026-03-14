@@ -1,18 +1,13 @@
+import { PostPage } from '@pages/post/post/ui/post-page'
 import { useLocalSearchParams } from 'expo-router'
-import { Text, View } from 'react-native'
+import { Text } from 'react-native'
 
-export default function PostPage() {
+export default function Post() {
   const { post } = useLocalSearchParams()
-
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Text>Post ID: {post}</Text>
-    </View>
+    <>
+      <Text>22222</Text>
+      <PostPage post={post} />
+    </>
   )
 }

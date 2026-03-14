@@ -9,13 +9,11 @@ export const DeepLinkHandler = () => {
     const handleDeepLink = (url: string | null) => {
       if (processed.current) return
 
-      console.log('🔥 LINK в DeepLinkHandler:', url)
       if (!url) return
 
       const match = url.match(/[?&]post=([a-f0-9-]+)/)
       if (match) {
         const postId = match[1]
-        console.log('📌 Post ID в DeepLinkHandler:', postId)
 
         processed.current = true
 

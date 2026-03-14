@@ -1,10 +1,10 @@
 import { SideMenu } from '@entities/side-menu'
 import { switchUpload } from '@features/image-upload/model/image-upload-slice'
-import { CloseIcon } from '@shared/assets'
+import { BackArrowIcon, CloseIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks'
 import { useAppDispatch } from '@shared/store'
-import { Stack } from 'expo-router'
-import { Pressable } from 'react-native'
+import { router, Stack } from 'expo-router'
+import { Pressable, TouchableOpacity } from 'react-native'
 
 export default function PostsLayout() {
   const { theme } = useAppTheme()
@@ -40,6 +40,13 @@ export default function PostsLayout() {
           name="[post]"
           options={{
             title: 'Пост',
+            headerLeft: () => (
+              <TouchableOpacity
+                onPress={() => router.replace('/(tabs)/main')}
+              >
+                <BackArrowIcon fill={theme.icon.iconPrimary} />
+              </TouchableOpacity>
+            ),
           }}
         />
         <Stack.Screen
