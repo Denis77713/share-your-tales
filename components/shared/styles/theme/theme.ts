@@ -89,6 +89,10 @@ export const APP_LIGHT_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#CFCFCF',
+    photoCamera: {
+      ellipse: '#87B71F',
+      icon: '#FFFFFF',
+    },
     eyeIcon: {
       initial: '#9B9B9B',
       typing: '#131313',
@@ -267,6 +271,10 @@ export const APP_DARK_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#303030',
+    photoCamera: {
+      ellipse: '#B8DE64',
+      icon: '#131313',
+    },
     eyeIcon: {
       initial: '#696969',
       typing: '#DEDEDE',

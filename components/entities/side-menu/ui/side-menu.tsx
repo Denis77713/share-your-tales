@@ -196,9 +196,7 @@ export const SideMenu: FC<SideMenuProps> = ({
             <Text style={styles.drawerTitle}>{userName}</Text>
 
             <TextButtonIconLeft
-              onPress={() =>
-                router.navigate(`/(user)/${JSON.stringify(user)}`)
-              }
+              onPress={() => router.navigate(`/(user)/${123}`)}
               style={styles.profile}
               text="profile"
               icon={<UserIcon />}

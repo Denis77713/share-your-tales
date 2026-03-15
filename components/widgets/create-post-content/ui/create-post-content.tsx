@@ -1,20 +1,20 @@
 import { ImageUpload } from '@features/image-upload/ui/image-upload'
-import { getStylesImg } from '@features/image-upload/ui/image-upload.style'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useCreatePostMutation } from '@shared/api/graphql/generated'
-import { useTheme } from '@shared/hooks'
+import { UploadIcon } from '@shared/assets'
+import { useAppTheme, useTheme } from '@shared/hooks'
 import { Button, InputText } from '@shared/ui'
 import { ErrorMessage } from '@shared/ui/error-message/error-message'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import {
   createPostFormData,
   createPostSchema,
 } from '../libs/validation'
-import { getStyles } from './create-post-content.style'
+import { getStyles, getStylesImg } from './create-post-content.style'
 
 export const CreatePostContent = () => {
   const {
@@ -52,7 +52,7 @@ export const CreatePostContent = () => {
   }
   const styles = useTheme(getStyles)
   const stylesImg = useTheme(getStylesImg)
-
+  const { theme } = useAppTheme()
   return (
     <KeyboardAwareScrollView
       style={styles.container}
@@ -67,6 +67,18 @@ export const CreatePostContent = () => {
             styles={stylesImg}
             setImageUrl={setImageUrl}
             fileCategory="POSTS"
+            iconComponent={
+              <View style={stylesImg.placeholder}>
+                <UploadIcon
+                  width={36}
+                  height={36}
+                  fill={theme.control.imageUpload.icon}
+                />
+                <Text style={stylesImg.text}>
+                  Upload your photo here
+                </Text>
+              </View>
+            }
           />
         </View>
         <InputText

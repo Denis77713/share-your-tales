@@ -1,6 +1,4 @@
 import { api } from '@shared/api'
-import { UploadIcon } from '@shared/assets'
-import { useAppTheme } from '@shared/hooks'
 import { useAppSelector } from '@shared/store'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useEffect, useState } from 'react'
@@ -17,6 +15,7 @@ import {
 interface ImageUploadProps {
   setImageUrl: React.Dispatch<React.SetStateAction<string>>
   fileCategory: 'POSTS' | 'AVATARS'
+  iconComponent: React.ReactNode
   styles: {
     container: ViewStyle
     containerWithImage: ViewStyle
@@ -30,6 +29,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   setImageUrl,
   fileCategory,
   styles,
+  iconComponent,
 }) => {
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
@@ -91,7 +91,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       await uploadImageToServer(image)
     }
   }
-  const { theme } = useAppTheme()
   const clearImg = useAppSelector(
     (state) => state.imageUploadSlice.isUploading,
   )
@@ -120,14 +119,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           style={styles.image}
         />
       ) : (
-        <View style={styles.placeholder}>
-          <UploadIcon
-            width={36}
-            height={36}
-            fill={theme.control.imageUpload.icon}
-          />
-          <Text style={styles.text}>Upload your photo here</Text>
-        </View>
+        iconComponent
       )}
     </TouchableOpacity>
   )

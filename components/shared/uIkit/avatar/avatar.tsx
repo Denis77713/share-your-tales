@@ -1,5 +1,6 @@
 import { UserIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks/use-app-theme'
+import { useAppSelector } from '@shared/store'
 import { Image } from 'expo-image'
 import { useMemo } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
@@ -11,20 +12,17 @@ type AvatarProps = {
   style?: StyleProp<ViewStyle>
 }
 
-export const Avatar: React.FC<AvatarProps> = ({
-  size,
-  style,
-  isAuth = false,
-}) => {
+export const Avatar: React.FC<AvatarProps> = ({ size, style }) => {
   const { theme } = useAppTheme()
   const styles = useMemo(() => getStyles(theme, size), [theme, size])
+  const user = useAppSelector((state) => state.auth.user)
 
   return (
     <View style={[styles.iconColor, style]}>
-      {isAuth ? (
+      {user?.avatarUrl ? (
         <Image
           style={styles.iconColor}
-          source={require('./img/avatar.png')}
+          source={{ uri: user.avatarUrl }}
           contentFit="cover"
           transition={1000}
         />

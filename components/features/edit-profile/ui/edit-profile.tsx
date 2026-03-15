@@ -1,20 +1,36 @@
 import { updateUser } from '@features/auth'
+import { ImageUpload } from '@features/image-upload/ui/image-upload'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEditProfileMutation } from '@shared/api/graphql/generated'
+import {
+  GenderType,
+  useEditProfileMutation,
+} from '@shared/api/graphql/generated'
+import { PhotoCameraIcon } from '@shared/assets'
+import { useAppTheme, useTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
+import { Button, InputText, RadioButton } from '@shared/ui'
 import { Avatar } from '@shared/uIkit'
-import { Button, InputText } from '@shared/ui'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { ScrollView, Text } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import {
   userFormData,
   userSchema,
 } from '../model/edit-profile-schema'
+import { getStyles, getStylesImg } from './edit-profile.style'
 
 export const EditProfile = () => {
   const [editProfile] = useEditProfileMutation()
   const user = useAppSelector((state) => state.auth.user)
   const dispatch = useAppDispatch()
+  const [imageUrl, setImageUrl] = useState('')
+  const stylesImg = useTheme(getStylesImg)
+  const styles = useTheme(getStyles)
+  const { theme } = useAppTheme()
+
+  const [checked, setChecked] = useState(
+    GenderType.Female === user?.gender ? true : false,
+  )
 
   const { control, handleSubmit } = useForm({
     resolver: zodResolver(userSchema),
@@ -36,11 +52,13 @@ export const EditProfile = () => {
     try {
       const variables = {
         email: data.email ? data.email : String(user?.email),
-        ...(data.avatarUrl && { avatarUrl: data.avatarUrl }),
+        ...(imageUrl && { avatarUrl: imageUrl }),
         ...(data.birthDate && { birthDate: data.birthDate }),
         ...(data.country && { country: data.country }),
         ...(data.firstName && { firstName: data.firstName }),
-        ...(data.gender && { gender: data.gender }),
+        ...{
+          gender: checked ? GenderType.Female : GenderType.Male,
+        },
         ...(data.lastName && { lastName: data.lastName }),
         ...(data.middleName && { middleName: data.middleName }),
         ...(data.phone && { phone: data.phone }),
@@ -60,55 +78,84 @@ export const EditProfile = () => {
     <ScrollView
       contentContainerStyle={{ paddingBottom: 120 }}
       showsVerticalScrollIndicator={false}
+      style={styles.wrapper}
     >
-      <Avatar size="large" />
-      <Text>Personal info</Text>
-      <InputText
-        name="firstName"
-        label="First name"
-        placeholder="Enter your first name"
-        control={control}
+      <ImageUpload
+        styles={stylesImg}
+        setImageUrl={setImageUrl}
+        fileCategory="AVATARS"
+        iconComponent={
+          <>
+            <View style={stylesImg.iconPhotoCameraIcon}>
+              <PhotoCameraIcon fill={theme.icon.photoCamera.icon} />
+            </View>
+            <Avatar size="large" />
+          </>
+        }
       />
-      <InputText
-        name="lastName"
-        label="Last name"
-        placeholder="Enter your last name"
-        control={control}
-      />
-      <InputText
-        name="middleName"
-        label="Surname"
-        placeholder="Enter your surname"
-        control={control}
-      />
-      <Text>Gender</Text>
-      <Text>Date of birth</Text>
-      <InputText
-        name="birthDate"
-        label="B-day"
-        placeholder="Enter B-day"
-        control={control}
-      />
-      <Text>Account info</Text>
-      <InputText
-        name="email"
-        label="E-mail"
-        placeholder="example@example.com"
-        control={control}
-      />
-      <InputText
-        name="phone"
-        label="Phone number"
-        placeholder="Enter your phone number"
-        control={control}
-      />
-      <InputText
-        name="country"
-        label="Country"
-        placeholder="Enter your country"
-        control={control}
-      />
-      <Button text="Save" onPress={handleSubmit(onSubmit)} />
+      <View style={styles.section}>
+        <Text style={styles.title}>Personal info</Text>
+        <InputText
+          name="firstName"
+          label="First name"
+          placeholder="Enter your first name"
+          control={control}
+        />
+        <InputText
+          name="lastName"
+          label="Last name"
+          placeholder="Enter your last name"
+          control={control}
+        />
+        <InputText
+          name="middleName"
+          label="Surname"
+          placeholder="Enter your surname"
+          control={control}
+        />
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.title}>Gender</Text>
+        <View style={[styles.gender, styles.mb]}>
+          <RadioButton checked={!checked} setChecked={setChecked} />
+          <Text style={styles.genderText}>Male</Text>
+        </View>
+        <View style={styles.gender}>
+          <RadioButton checked={checked} setChecked={setChecked} />
+          <Text style={styles.genderText}>Female</Text>
+        </View>
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.title}>Date of birth</Text>
+        <InputText
+          name="birthDate"
+          label="B-day"
+          placeholder="Enter B-day"
+          control={control}
+        />
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.title}>Account info</Text>
+        <InputText
+          name="email"
+          label="E-mail"
+          placeholder="example@example.com"
+          control={control}
+        />
+        <InputText
+          name="phone"
+          label="Phone number"
+          placeholder="Enter your phone number"
+          control={control}
+        />
+        <InputText
+          name="country"
+          label="Country"
+          placeholder="Enter your country"
+          control={control}
+        />
+        <Button text="Save" onPress={handleSubmit(onSubmit)} />
+      </View>
     </ScrollView>
   )
 }

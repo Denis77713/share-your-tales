@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { GenderType } from '@shared/api/graphql/generated'
 
 type UserModel =
   | {
@@ -11,7 +12,7 @@ type UserModel =
       avatarUrl?: string | null | undefined
       birthDate?: string | null | undefined
       country?: string | null | undefined
-      gender?: string | null | undefined
+      gender?: GenderType | null
       phone?: string | null | undefined
       createdAt: string
       updatedAt: string
