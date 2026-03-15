@@ -56,9 +56,17 @@ const authSlice = createSlice({
     testToken: (state, action: { payload: string }) => {
       state.token = action.payload
     },
+    updateUser: (state, action: { payload: UserModel }) => {
+      state.user = action.payload
+    },
   },
 })
 
-export const { logout, signInReducer, signUpReducer, testToken } =
-  authSlice.actions
+export const {
+  logout,
+  signInReducer,
+  signUpReducer,
+  testToken,
+  updateUser,
+} = authSlice.actions
 export default authSlice.reducer

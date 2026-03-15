@@ -2,11 +2,10 @@ import { Post } from '@entities/post/ui/post'
 import { PostPageProps } from '@pages/post/post/ui/post-page'
 import { useGetPostQuery } from '@shared/api/graphql/generated'
 import { useLocalSearchParams, useNavigation } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 export const PostContent: React.FC<PostPageProps> = ({ post }) => {
   const { id, title } = useLocalSearchParams()
-  const [, setIsUnlike] = useState(false)
   const { data } = useGetPostQuery({
     variables: { id: post ? post : (id as string) },
   })
