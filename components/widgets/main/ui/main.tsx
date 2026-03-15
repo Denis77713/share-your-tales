@@ -34,9 +34,7 @@ export const Main = () => {
       refetch({ limit: 10, type: newType })
     }
   }
-
   const styles = useTheme(getStyles)
-  console.log(data)
   return (
     <>
       <Tab

@@ -39,6 +39,7 @@ const authSlice = createSlice({
     logout: (state) => {
       state.user = null
       state.token = null
+      state.password = null
     },
     signInReducer: (state, action: { payload: AuthState }) => {
       const { user, token, password } = action.payload
@@ -52,9 +53,12 @@ const authSlice = createSlice({
       state.token = token
       state.password = password
     },
+    testToken: (state, action: { payload: string }) => {
+      state.token = action.payload
+    },
   },
 })
 
-export const { logout, signInReducer, signUpReducer } =
+export const { logout, signInReducer, signUpReducer, testToken } =
   authSlice.actions
 export default authSlice.reducer
