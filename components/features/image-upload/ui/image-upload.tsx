@@ -17,7 +17,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
   const [uploading, setUploading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
 
   const styles = useTheme(getStyles)
 
@@ -25,7 +24,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     image: ImagePicker.ImagePickerAsset,
   ) => {
     setUploading(true)
-    setError(null)
 
     try {
       const fileExtension = image.uri.split('.').pop() || 'jpg'
@@ -67,8 +65,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       ) {
         errorMessage = 'Нет соединения с сервером'
       }
-
-      setError(errorMessage)
     } finally {
       setUploading(false)
     }
@@ -93,7 +89,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     if (!result.canceled && result.assets[0]) {
       const image = result.assets[0]
       setSelectedImage(image)
-      setError(null)
 
       await uploadImageToServer(image)
     }
@@ -106,7 +101,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     setSelectedImage(null)
     setImageUrl('')
     setUploading(false)
-    setError(null)
   }, [clearImg])
 
   return (
@@ -121,13 +115,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       {uploading ? (
         <View style={styles.placeholder}>
           <Text style={styles.text}>loading...</Text>
-        </View>
-      ) : error ? (
-        <View
-          style={[styles.placeholder, { backgroundColor: '#ffeeee' }]}
-        >
-          <Text style={{ color: 'red' }}>Ошибка</Text>
-          <Text style={{ fontSize: 12, color: 'red' }}>{error}</Text>
         </View>
       ) : selectedImage ? (
         <Image
