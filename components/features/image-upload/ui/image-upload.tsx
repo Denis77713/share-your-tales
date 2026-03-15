@@ -9,17 +9,10 @@ import { getStyles } from './image-upload.style'
 
 interface ImageUploadProps {
   setImageUrl: React.Dispatch<React.SetStateAction<string>>
-
-  onImageSelected?: (image: ImagePicker.ImagePickerAsset) => void
-  onUploadSuccess?: (url: string) => void
-  onUploadError?: (error: string) => void
 }
 
 export const ImageUpload: React.FC<ImageUploadProps> = ({
   setImageUrl,
-  onImageSelected,
-  onUploadSuccess,
-  onUploadError,
 }) => {
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
@@ -58,7 +51,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
       if (uploadResponse.ok) {
         const finalUrl = uploadUrl.split('?')[0]
-        onUploadSuccess?.(finalUrl)
       } else {
         throw new Error(`Ошибка загрузки: ${uploadResponse.status}`)
       }
@@ -77,7 +69,6 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       }
 
       setError(errorMessage)
-      onUploadError?.(errorMessage)
     } finally {
       setUploading(false)
     }
@@ -103,7 +94,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const image = result.assets[0]
       setSelectedImage(image)
       setError(null)
-      onImageSelected?.(image)
+
       await uploadImageToServer(image)
     }
   }
