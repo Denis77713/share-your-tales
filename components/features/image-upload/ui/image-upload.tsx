@@ -39,32 +39,15 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const fileData = await fetch(image.uri)
       const fileBlob = await fileData.blob()
 
-      const uploadResponse = await fetch(uploadUrl, {
+      await fetch(uploadUrl, {
         method: 'PUT',
         body: fileBlob,
         headers: {
           'Content-Type': image.type || `image/${fileExtension}`,
         },
       })
-
-      if (uploadResponse.ok) {
-        const finalUrl = uploadUrl.split('?')[0]
-      } else {
-        throw new Error(`Ошибка загрузки: ${uploadResponse.status}`)
-      }
     } catch (err: any) {
-      console.log('Ошибка:', err)
-
-      let errorMessage = 'Ошибка загрузки фото'
-
-      if (err.response?.status === 422) {
-        errorMessage = 'Неподдерживаемый формат файла'
-      } else if (
-        err.message === 'Network Error' ||
-        err.message.includes('Network request failed')
-      ) {
-        errorMessage = 'Нет соединения с сервером'
-      }
+      console.log(err)
     } finally {
       setUploading(false)
     }
