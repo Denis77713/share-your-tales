@@ -11,7 +11,7 @@ import { format } from 'date-fns/format'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import { FC } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, Share, Text, View } from 'react-native'
 import { getStyles } from './post.style'
 
 type PostProps = {
@@ -71,6 +71,20 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
       if (data?.postLike) {
         updateCache(data.postLike)
       }
+    }
+  }
+
+  const handleShare = async () => {
+    try {
+      const shareUrl = `exp://192.168.0.11:8081/--/post?post=${post.id}`
+
+      await Share.share({
+        message: shareUrl,
+        url: shareUrl,
+        title: post.title,
+      })
+    } catch (error) {
+      console.error('share error:', error)
     }
   }
 
@@ -149,7 +163,9 @@ export const Post: FC<PostProps> = ({ post, isSingle }) => {
               <Text style={styles.likeText}>{post.likesCount}</Text>
             </View>
           </Pressable>
-          <ToShareUrlIcon />
+          <Pressable onPress={handleShare}>
+            <ToShareUrlIcon />
+          </Pressable>
         </View>
       </View>
     </View>
