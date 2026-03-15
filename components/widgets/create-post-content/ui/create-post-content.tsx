@@ -1,4 +1,5 @@
 import { ImageUpload } from '@features/image-upload/ui/image-upload'
+import { getStylesImg } from '@features/image-upload/ui/image-upload.style'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useCreatePostMutation } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
@@ -50,6 +51,8 @@ export const CreatePostContent = () => {
     }
   }
   const styles = useTheme(getStyles)
+  const stylesImg = useTheme(getStylesImg)
+
   return (
     <KeyboardAwareScrollView
       style={styles.container}
@@ -60,7 +63,11 @@ export const CreatePostContent = () => {
     >
       <View style={styles.wrapper}>
         <View style={styles.imgWrapper}>
-          <ImageUpload setImageUrl={setImageUrl} />
+          <ImageUpload
+            styles={stylesImg}
+            setImageUrl={setImageUrl}
+            fileCategory="POSTS"
+          />
         </View>
         <InputText
           style={styles.inputTop}

@@ -1,24 +1,39 @@
 import { api } from '@shared/api'
 import { UploadIcon } from '@shared/assets'
-import { useAppTheme, useTheme } from '@shared/hooks'
+import { useAppTheme } from '@shared/hooks'
 import { useAppSelector } from '@shared/store'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useEffect, useState } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
-import { getStyles } from './image-upload.style'
+import {
+  Image,
+  ImageStyle,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native'
 
 interface ImageUploadProps {
   setImageUrl: React.Dispatch<React.SetStateAction<string>>
+  fileCategory: 'POSTS' | 'AVATARS'
+  styles: {
+    container: ViewStyle
+    containerWithImage: ViewStyle
+    placeholder: ViewStyle
+    image: ImageStyle
+    text: TextStyle
+  }
 }
 
 export const ImageUpload: React.FC<ImageUploadProps> = ({
   setImageUrl,
+  fileCategory,
+  styles,
 }) => {
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
   const [uploading, setUploading] = useState(false)
-
-  const styles = useTheme(getStyles)
 
   const uploadImageToServer = async (
     image: ImagePicker.ImagePickerAsset,
@@ -31,7 +46,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         image.fileName || `photo_${Date.now()}.${fileExtension}`
 
       const signedUrlResponse = await api.get(
-        `/v1/aws/signed-url?fileName=${encodeURIComponent(imageName)}&fileCategory=POSTS`,
+        `/v1/aws/signed-url?fileName=${encodeURIComponent(imageName)}&fileCategory=${fileCategory}`,
       )
 
       const uploadUrl = signedUrlResponse.data
