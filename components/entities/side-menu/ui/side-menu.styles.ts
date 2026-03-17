@@ -52,5 +52,10 @@ export const getStyles = (
     profile: {
       marginBottom: 32,
     },
+    wrapper: {
+      flexDirection: 'column',
+      justifyContent: 'flex-start',
+      alignItems: 'flex-start',
+    },
   })
 }

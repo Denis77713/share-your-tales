@@ -1,8 +1,10 @@
+import { useAppSelector } from '@shared/store'
 import { router } from 'expo-router'
 import { useEffect } from 'react'
 import { Linking } from 'react-native'
 
 export const DeepLinkHandler = () => {
+  const user = useAppSelector((state) => state.auth.user)
   useEffect(() => {
     const handleDeepLink = (url: string | null) => {
       if (!url) return
@@ -11,8 +13,11 @@ export const DeepLinkHandler = () => {
 
       if (match) {
         const postId = match[1]
-
-        router.replace(`/(post)/${postId}`)
+        if (!user) {
+          router.replace('/(auth)/login')
+        } else {
+          router.replace(`/(post)/${postId}`)
+        }
       }
     }
 

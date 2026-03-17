@@ -43,6 +43,7 @@ export const SideMenu: FC<SideMenuProps> = ({
   const dispatch = useAppDispatch()
   const translateX = useRef(new Animated.Value(-DRAWER_WIDTH)).current
   const overlayOpacity = useRef(new Animated.Value(0)).current
+  const user = useAppSelector((state) => state.auth.user)
 
   useEffect(() => {
     if (isOpened) {
@@ -191,8 +192,12 @@ export const SideMenu: FC<SideMenuProps> = ({
       >
         <View style={styles.drawerContent}>
           <View>
-            <Avatar size="medium" style={styles.icon} />
-            <Text style={styles.drawerTitle}>{userName}</Text>
+            <View style={styles.wrapper}>
+              <Avatar size="medium" style={styles.icon} />
+              <Text style={styles.drawerTitle}>
+                {user?.firstName ? user?.firstName : user?.email}
+              </Text>
+            </View>
 
             <TextButtonIconLeft
               onPress={() => {
