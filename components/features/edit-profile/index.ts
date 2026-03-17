@@ -1,1 +1,1 @@
-export * from './ui/edit-profile'
+export * from './ui/edit-profile.style/edit-profile'

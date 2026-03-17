@@ -128,6 +128,13 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   control: {
+    datePicker: {
+      bg: '#FFFFFF',
+      top: '#87B71F',
+      bottom: '#C2534C',
+      opacity: 'rgba(0, 0, 0, 0.4)',
+      title: '#131313',
+    },
     delete: {
       color: '#C2534C',
       text: '#FFFFFF',
@@ -311,6 +318,13 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   control: {
+    datePicker: {
+      bg: '#131313',
+      top: '#B8DE64',
+      bottom: '#C2534C',
+      opacity: 'rgba(255, 255, 255, 0.4)',
+      title: '#ffffff',
+    },
     delete: {
       color: '#C2534C',
       text: '#FFFFFF',
