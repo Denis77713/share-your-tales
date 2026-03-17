@@ -8,7 +8,7 @@ import {
 import { PhotoCameraIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
-import { InputText, RadioButton } from '@shared/ui'
+import { InputText, PhoneInput, RadioButton } from '@shared/ui'
 import { Avatar } from '@shared/uIkit'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -38,7 +38,7 @@ export const EditProfile = () => {
     GenderType.Female === user?.gender ? true : false,
   )
 
-  const { control, handleSubmit, setValue, watch } = useForm({
+  const { control, setValue, watch } = useForm({
     resolver: zodResolver(userSchema),
     defaultValues: {
       avatarUrl: '',
@@ -55,6 +55,26 @@ export const EditProfile = () => {
   })
 
   const onSubmit = async (data: userFormData) => {
+    const formatPhone = (phone: string | null | undefined) => {
+      if (!phone) return undefined
+
+      const digits = phone.replace(/\D/g, '')
+
+      if (digits.length === 10) {
+        return `+7${digits}`
+      }
+
+      if (digits.startsWith('7') && digits.length === 11) {
+        return `+7${digits.slice(1)}`
+      }
+
+      if (phone.startsWith('+7')) {
+        return phone
+      }
+
+      return undefined
+    }
+
     try {
       let formattedBirthDate = data.birthDate
       if (data.birthDate && data.birthDate.includes('.')) {
@@ -73,7 +93,7 @@ export const EditProfile = () => {
         },
         ...(data.lastName && { lastName: data.lastName }),
         ...(data.middleName && { middleName: data.middleName }),
-        ...(data.phone && { phone: data.phone }),
+        ...(data.phone && { phone: formatPhone(data.phone) }),
       }
 
       const response = await editProfile({ variables })
@@ -82,7 +102,7 @@ export const EditProfile = () => {
         dispatch(updateUser(response.data.userEditProfile.user))
       }
     } catch (err) {
-      console.log(err)
+      console.log(JSON.stringify(err, null, 2))
     }
   }
 
@@ -175,7 +195,7 @@ export const EditProfile = () => {
           placeholder="example@example.com"
           control={control}
         />
-        <InputText
+        <PhoneInput
           name="phone"
           label="Phone number"
           placeholder="Enter your phone number"
