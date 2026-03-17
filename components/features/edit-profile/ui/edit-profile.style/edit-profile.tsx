@@ -54,10 +54,16 @@ export const EditProfile = () => {
 
   const onSubmit = async (data: userFormData) => {
     try {
+      let formattedBirthDate = data.birthDate
+      if (data.birthDate && data.birthDate.includes('.')) {
+        const [day, month, year] = data.birthDate.split('.')
+        formattedBirthDate = `${year}-${month}-${day}`
+      }
+
       const variables = {
         email: data.email ? data.email : String(user?.email),
         ...(imageUrl && { avatarUrl: imageUrl }),
-        ...(data.birthDate && { birthDate: data.birthDate }),
+        ...(data.birthDate && { birthDate: formattedBirthDate }),
         ...(data.country && { country: data.country }),
         ...(data.firstName && { firstName: data.firstName }),
         ...{
@@ -67,17 +73,16 @@ export const EditProfile = () => {
         ...(data.middleName && { middleName: data.middleName }),
         ...(data.phone && { phone: data.phone }),
       }
-      const response = await editProfile({ variables })
 
+      const response = await editProfile({ variables })
+      console.log(response)
       if (response.data) {
         dispatch(updateUser(response.data.userEditProfile.user))
       }
-      console.log(response)
     } catch (err) {
       console.log(err)
     }
   }
-
   return (
     <ScrollView
       contentContainerStyle={{ paddingBottom: 120 }}

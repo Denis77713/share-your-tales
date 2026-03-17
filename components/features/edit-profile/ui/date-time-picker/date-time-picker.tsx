@@ -1,5 +1,5 @@
 import DateTimePicker from '@react-native-community/datetimepicker'
-import { useAppTheme, useTheme } from '@shared/hooks'
+import { useTheme } from '@shared/hooks'
 import { useAppSelector } from '@shared/store'
 import { format } from 'date-fns'
 import React, { FC, useState } from 'react'
@@ -22,7 +22,6 @@ export const DataPiker: FC<DataPikerProps> = ({
   setValue,
 }) => {
   const theme = useAppSelector((state) => state.theme.id)
-  const { theme: themeColor } = useAppTheme()
   const [tempDate, setTempDate] = useState(date)
   const styles = useTheme(getStyles)
   const onChange = (event: any, selectedDate?: Date) => {
