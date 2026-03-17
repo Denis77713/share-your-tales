@@ -89,13 +89,7 @@ export const DataPiker: FC<DataPikerProps> = ({
             style={styles.picker}
           />
 
-          <View
-            style={{
-              bottom: -90,
-              width: '110%',
-              position: 'absolute',
-            }}
-          >
+          <View style={styles.wrapperButtons}>
             <Pressable
               style={[styles.button, styles.topButton]}
               onPress={handleConfirm}

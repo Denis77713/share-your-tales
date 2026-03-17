@@ -71,5 +71,10 @@ export const getStyles = (theme: AppColorTheme) => {
       alignSelf: 'center',
       marginHorizontal: 16,
     },
+    wrapperButtons: {
+      bottom: -100,
+      width: '110%',
+      position: 'absolute',
+    },
   })
 }

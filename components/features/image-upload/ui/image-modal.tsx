@@ -7,6 +7,7 @@ import { getStyles } from './image-modal.style'
 
 type ImageModalProps = {
   pickImage: () => void
+  takePhoto: () => void
   uploading: boolean
   isModal: boolean
   setIsModal: React.Dispatch<React.SetStateAction<boolean>>
@@ -14,12 +15,14 @@ type ImageModalProps = {
 
 export const ImageModal: FC<ImageModalProps> = ({
   pickImage,
+  takePhoto,
   uploading,
   isModal,
   setIsModal,
 }) => {
   const styles = useTheme(getStyles)
   const dispatch = useAppDispatch()
+
   return (
     <Modal
       visible={isModal}
@@ -36,20 +39,31 @@ export const ImageModal: FC<ImageModalProps> = ({
           <Pressable
             style={styles.button}
             onPress={() => {
+              takePhoto()
+              setIsModal(false)
+            }}
+          >
+            <Text style={styles.text}>Take a Photo</Text>
+          </Pressable>
+          <Pressable
+            style={styles.button}
+            onPress={() => {
               pickImage()
               setIsModal(false)
             }}
           >
-            <Text style={styles.text}>Upload</Text>
+            <Text style={styles.text}>Choose from the library</Text>
           </Pressable>
           <Pressable
-            style={styles.button}
+            style={[styles.button, styles.mb]}
             onPress={() => dispatch(switchUpload())}
           >
-            <Text style={styles.text}>Delete photo</Text>
+            <Text style={[styles.text, styles.textRed]}>
+              Delete photo
+            </Text>
           </Pressable>
           <Pressable
-            style={styles.button}
+            style={[styles.button, styles.last]}
             onPress={() => setIsModal(false)}
           >
             <Text style={styles.text}>Cancel</Text>

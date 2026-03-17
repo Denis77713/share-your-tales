@@ -74,6 +74,7 @@ export const getStyles = (theme: AppColorTheme) => {
       marginBottom: 32,
     },
     genderText: {
+      color: theme.text.textPrimary,
       marginLeft: 8,
     },
     gender: {

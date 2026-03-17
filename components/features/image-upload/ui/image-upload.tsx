@@ -3,6 +3,7 @@ import { useAppSelector } from '@shared/store'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useEffect, useState } from 'react'
 import {
+  Alert,
   Image,
   ImageStyle,
   Text,
@@ -72,12 +73,41 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     }
   }
 
+  const takePhoto = async () => {
+    const cameraPermission =
+      await ImagePicker.requestCameraPermissionsAsync()
+
+    if (!cameraPermission.granted) {
+      Alert.alert(
+        'Permission required',
+        'Camera access is needed to take photos',
+      )
+      return
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 0.8,
+      base64: false,
+    })
+
+    if (!result.canceled && result.assets[0]) {
+      const image = result.assets[0]
+      setSelectedImage(image)
+      await uploadImageToServer(image)
+    }
+  }
+
   const pickImage = async () => {
     const permissionResult =
       await ImagePicker.requestMediaLibraryPermissionsAsync()
 
     if (!permissionResult.granted) {
-      alert('I need access to the gallery to upload an image.')
+      Alert.alert(
+        'Permission required',
+        'Gallery access is needed to select photos',
+      )
       return
     }
 
@@ -91,13 +121,14 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     if (!result.canceled && result.assets[0]) {
       const image = result.assets[0]
       setSelectedImage(image)
-
       await uploadImageToServer(image)
     }
   }
+
   const clearImg = useAppSelector(
     (state) => state.imageUploadSlice.isUploading,
   )
+
   useEffect(() => {
     setSelectedImage(null)
     setImageUrl('')
@@ -127,9 +158,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           iconComponent
         )}
       </TouchableOpacity>
+
       {isModal && buttonClick && (
         <ImageModal
           pickImage={pickImage}
+          takePhoto={takePhoto}
           uploading={uploading}
           isModal={isModal}
           setIsModal={setIsModal}
