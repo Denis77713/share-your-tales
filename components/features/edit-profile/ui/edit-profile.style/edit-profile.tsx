@@ -8,9 +8,9 @@ import {
 import { PhotoCameraIcon } from '@shared/assets'
 import { useAppTheme, useTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
-import { Button, InputText, RadioButton } from '@shared/ui'
+import { InputText, RadioButton } from '@shared/ui'
 import { Avatar } from '@shared/uIkit'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { ScrollView, Text, View } from 'react-native'
 import {
@@ -31,12 +31,14 @@ export const EditProfile = () => {
   const { theme } = useAppTheme()
   const [date, setDate] = useState(new Date())
   const [open, setOpen] = useState(false)
-
+  const submitProfile = useAppSelector(
+    (state) => state.profileUploadSlice.isSubmitProfile,
+  )
   const [checked, setChecked] = useState(
     GenderType.Female === user?.gender ? true : false,
   )
 
-  const { control, handleSubmit, setValue } = useForm({
+  const { control, handleSubmit, setValue, watch } = useForm({
     resolver: zodResolver(userSchema),
     defaultValues: {
       avatarUrl: '',
@@ -83,6 +85,18 @@ export const EditProfile = () => {
       console.log(err)
     }
   }
+
+  useEffect(() => {
+    const submitForm = async () => {
+      if (submitProfile) {
+        const formData = watch()
+        await onSubmit(formData as userFormData)
+      }
+    }
+
+    submitForm()
+  }, [submitProfile])
+
   return (
     <ScrollView
       contentContainerStyle={{ paddingBottom: 120 }}
@@ -173,7 +187,6 @@ export const EditProfile = () => {
           placeholder="Enter your country"
           control={control}
         />
-        <Button text="Save" onPress={handleSubmit(onSubmit)} />
       </View>
     </ScrollView>
   )

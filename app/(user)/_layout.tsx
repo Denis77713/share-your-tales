@@ -1,6 +1,8 @@
 import { SideMenu } from '@entities/side-menu'
+import { switchEditProfile } from '@features/edit-profile/model/edit-profile-slice'
 import { useAppTheme } from '@shared/hooks'
 import { useAppDispatch } from '@shared/store'
+import { TextButton } from '@shared/ui'
 import { Stack } from 'expo-router'
 
 export default function UserLayout() {
@@ -30,7 +32,12 @@ export default function UserLayout() {
           name="[user]"
           options={{
             title: 'Profile',
-            // headerShown: false,
+            headerRight: () => (
+              <TextButton
+                text="Done"
+                onPress={() => dispatch(switchEditProfile())}
+              />
+            ),
           }}
         />
       </Stack>

@@ -41,7 +41,6 @@ export const SideMenu: FC<SideMenuProps> = ({
   )
   const isOpened = useAppSelector((state) => state.sideMenu.isOpened)
   const dispatch = useAppDispatch()
-  const user = useAppSelector((state) => state.auth.user)
   const translateX = useRef(new Animated.Value(-DRAWER_WIDTH)).current
   const overlayOpacity = useRef(new Animated.Value(0)).current
 
@@ -196,7 +195,10 @@ export const SideMenu: FC<SideMenuProps> = ({
             <Text style={styles.drawerTitle}>{userName}</Text>
 
             <TextButtonIconLeft
-              onPress={() => router.navigate(`/(user)/${123}`)}
+              onPress={() => {
+                dispatch(switchSideMenu(false))
+                router.navigate(`/(user)/${123}`)
+              }}
               style={styles.profile}
               text="profile"
               icon={<UserIcon />}
