@@ -11,6 +11,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native'
+import { ImageModal } from './image-modal'
 
 interface ImageUploadProps {
   setImageUrl: React.Dispatch<React.SetStateAction<string>>
@@ -23,6 +24,7 @@ interface ImageUploadProps {
     image: ImageStyle
     text: TextStyle
   }
+  buttonClick?: boolean
 }
 
 export const ImageUpload: React.FC<ImageUploadProps> = ({
@@ -30,10 +32,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   fileCategory,
   styles,
   iconComponent,
+  buttonClick = false,
 }) => {
   const [selectedImage, setSelectedImage] =
     useState<ImagePicker.ImagePickerAsset | null>(null)
   const [uploading, setUploading] = useState(false)
+  const [isModal, setIsModal] = useState(false)
 
   const uploadImageToServer = async (
     image: ImagePicker.ImagePickerAsset,
@@ -101,26 +105,36 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   }, [clearImg])
 
   return (
-    <TouchableOpacity
-      style={
-        selectedImage ? styles.containerWithImage : styles.container
-      }
-      onPress={pickImage}
-      activeOpacity={0.7}
-      disabled={uploading}
-    >
-      {uploading ? (
-        <View style={styles.placeholder}>
-          <Text style={styles.text}>loading...</Text>
-        </View>
-      ) : selectedImage ? (
-        <Image
-          source={{ uri: selectedImage.uri }}
-          style={styles.image}
+    <>
+      <TouchableOpacity
+        style={
+          selectedImage ? styles.containerWithImage : styles.container
+        }
+        onPress={buttonClick ? () => setIsModal(true) : pickImage}
+        activeOpacity={0.7}
+        disabled={uploading}
+      >
+        {uploading ? (
+          <View style={styles.placeholder}>
+            <Text style={styles.text}>loading...</Text>
+          </View>
+        ) : selectedImage ? (
+          <Image
+            source={{ uri: selectedImage.uri }}
+            style={styles.image}
+          />
+        ) : (
+          iconComponent
+        )}
+      </TouchableOpacity>
+      {isModal && buttonClick && (
+        <ImageModal
+          pickImage={pickImage}
+          uploading={uploading}
+          isModal={isModal}
+          setIsModal={setIsModal}
         />
-      ) : (
-        iconComponent
       )}
-    </TouchableOpacity>
+    </>
   )
 }

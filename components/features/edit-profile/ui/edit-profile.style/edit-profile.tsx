@@ -101,6 +101,7 @@ export const EditProfile = () => {
             <Avatar size="large" />
           </>
         }
+        buttonClick={true}
       />
       <View style={styles.section}>
         <Text style={styles.title}>Personal info</Text>
