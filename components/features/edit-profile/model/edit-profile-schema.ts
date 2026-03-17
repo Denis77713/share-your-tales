@@ -24,7 +24,18 @@ export const userSchema = z.object({
   gender: z.enum([GenderType.Female, GenderType.Male]).optional(),
   lastName: z.string().optional(),
   middleName: z.string().optional(),
-  phone: z.string().optional(),
+  phone: z
+    .string()
+    .optional()
+    .refine(
+      (val) => {
+        if (!val) return true
+        // Убираем всё кроме цифр
+        const digits = val.replace(/\D/g, '')
+        return digits.length === 10
+      },
+      { message: 'Должно быть ровно 10 цифр' },
+    ),
 })
 
 export type userFormData = z.infer<typeof userSchema>

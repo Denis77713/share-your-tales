@@ -38,7 +38,7 @@ export const EditProfile = () => {
     GenderType.Female === user?.gender ? true : false,
   )
 
-  const { control, setValue, watch } = useForm({
+  const { control, setValue, watch, trigger } = useForm({
     resolver: zodResolver(userSchema),
     defaultValues: {
       avatarUrl: '',
@@ -109,6 +109,12 @@ export const EditProfile = () => {
   useEffect(() => {
     const submitForm = async () => {
       if (submitProfile) {
+        const isValid = await trigger()
+
+        if (!isValid) {
+          return
+        }
+
         const formData = watch()
         await onSubmit(formData as userFormData)
       }
@@ -201,6 +207,7 @@ export const EditProfile = () => {
           placeholder="Enter your phone number"
           control={control}
         />
+
         <InputText
           name="country"
           label="Country"

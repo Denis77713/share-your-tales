@@ -37,6 +37,7 @@ interface PhoneInputProps<T extends FieldValues> {
   name: Path<T>
   label: string
   placeholder?: string
+  isSubmitted?: boolean
 }
 
 export const PhoneInput = <T extends FieldValues>({
@@ -44,56 +45,74 @@ export const PhoneInput = <T extends FieldValues>({
   name,
   label,
   placeholder,
+  isSubmitted,
 }: PhoneInputProps<T>) => {
   const styles = useTheme(getStyles)
   const { theme } = useAppTheme()
-  let borderAndTextColor = styles.textInputInitial
-
   const [inputStylesState, setInputStylesState] = useState(
-    borderAndTextColor,
+    styles.textInputInitial,
   )
 
   useEffect(() => {
-    setInputStylesState(borderAndTextColor)
-  }, [theme, borderAndTextColor])
-
-  const handleChangeText = (text: string) => {
-    if (text.length === 1) {
-      setInputStylesState(styles.textInputTyping)
-    }
-    if (text.length === 0) {
-      setInputStylesState(styles.textInputInitial)
-    }
-  }
+    setInputStylesState(styles.textInputInitial)
+  }, [theme])
 
   return (
     <Controller
       control={control}
       name={name}
-      render={({
-        field: { onChange, value },
-        fieldState: { error },
-      }) => (
-        <View style={[styles.wrapper]}>
-          {label && <Text style={[styles.label]}>{label}</Text>}
-          <View style={styles.positionRelative}>
-            <MaskInput
-              style={[styles.inputBase, inputStylesState]}
-              value={value}
-              onChangeText={(masked, unmasked) => {
-                onChange(unmasked)
-                handleChangeText(value)
-              }}
-              mask={PHONE_MASK}
-              placeholder={placeholder || '+7 (999) 000-00-00'}
-              keyboardType="numeric"
-            />
-            {error && (
-              <ErrorMessage errorText={String(error.message)} />
-            )}
+      render={({ field, fieldState }) => {
+        const isSuccess =
+          !fieldState.error &&
+          fieldState.isTouched &&
+          isSubmitted &&
+          field.value?.length > 0
+
+        const handleBlur = () => {
+          field.onBlur()
+          if (field.value?.length === 0) {
+            setInputStylesState(styles.textInputInitial)
+          }
+        }
+        const handleChangeText = (
+          masked: string,
+          unmasked: string,
+        ) => {
+          field.onChange(unmasked)
+          if (unmasked.length > 0) {
+            setInputStylesState(styles.textInputTyping)
+          } else {
+            setInputStylesState(styles.textInputInitial)
+          }
+        }
+
+        return (
+          <View style={[styles.wrapper]}>
+            {label && <Text style={[styles.label]}>{label}</Text>}
+            <View style={styles.positionRelative}>
+              <MaskInput
+                style={[
+                  styles.inputBase,
+                  fieldState.error?.message
+                    ? styles.textInputError
+                    : inputStylesState,
+                ]}
+                value={field.value}
+                onChangeText={handleChangeText}
+                onBlur={handleBlur}
+                mask={PHONE_MASK}
+                placeholder={placeholder || '+7 (999) 000-00-00'}
+                keyboardType="numeric"
+              />
+              {fieldState.error && (
+                <ErrorMessage
+                  errorText={String(fieldState.error.message)}
+                />
+              )}
+            </View>
           </View>
-        </View>
-      )}
+        )
+      }}
     />
   )
 }
