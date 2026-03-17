@@ -13,6 +13,7 @@ import { Avatar } from '@shared/uIkit'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { ScrollView, Text, View } from 'react-native'
+import { DataPiker } from '../DataPiker'
 import {
   userFormData,
   userSchema,
@@ -27,12 +28,14 @@ export const EditProfile = () => {
   const stylesImg = useTheme(getStylesImg)
   const styles = useTheme(getStyles)
   const { theme } = useAppTheme()
+  const [date, setDate] = useState(new Date())
+  const [open, setOpen] = useState(false)
 
   const [checked, setChecked] = useState(
     GenderType.Female === user?.gender ? true : false,
   )
 
-  const { control, handleSubmit } = useForm({
+  const { control, handleSubmit, setValue } = useForm({
     resolver: zodResolver(userSchema),
     defaultValues: {
       avatarUrl: '',
@@ -80,6 +83,13 @@ export const EditProfile = () => {
       showsVerticalScrollIndicator={false}
       style={styles.wrapper}
     >
+      <DataPiker
+        date={date}
+        setDate={setDate}
+        open={open}
+        setOpen={setOpen}
+        setValue={setValue}
+      />
       <ImageUpload
         styles={stylesImg}
         setImageUrl={setImageUrl}
@@ -132,6 +142,8 @@ export const EditProfile = () => {
           label="B-day"
           placeholder="Enter B-day"
           control={control}
+          onFocus={() => setOpen(true)}
+          keyboardType="numeric"
         />
       </View>
       <View style={styles.section}>
