@@ -18,6 +18,7 @@ import {
   userSchema,
 } from '../../model/edit-profile-schema'
 
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { DataPiker } from '../date-time-picker/date-time-picker'
 import { getStyles, getStylesImg } from './edit-profile.style'
 
@@ -124,97 +125,104 @@ export const EditProfile = () => {
   }, [submitProfile])
 
   return (
-    <ScrollView
-      contentContainerStyle={{ paddingBottom: 120 }}
+    <KeyboardAwareScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      bottomOffset={0}
       showsVerticalScrollIndicator={false}
-      style={styles.wrapper}
+      keyboardShouldPersistTaps="handled"
     >
-      <ImageUpload
-        styles={stylesImg}
-        setImageUrl={setImageUrl}
-        fileCategory="AVATARS"
-        iconComponent={
-          <>
-            <View style={stylesImg.iconPhotoCameraIcon}>
-              <PhotoCameraIcon fill={theme.icon.photoCamera.icon} />
-            </View>
-            <Avatar size="large" />
-          </>
-        }
-        buttonClick={true}
-      />
-      <View style={styles.section}>
-        <Text style={styles.title}>Personal info</Text>
-        <InputText
-          name="firstName"
-          label="First name"
-          placeholder="Enter your first name"
-          control={control}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.wrapper}
+      >
+        <ImageUpload
+          styles={stylesImg}
+          setImageUrl={setImageUrl}
+          fileCategory="AVATARS"
+          iconComponent={
+            <>
+              <View style={stylesImg.iconPhotoCameraIcon}>
+                <PhotoCameraIcon fill={theme.icon.photoCamera.icon} />
+              </View>
+              <Avatar size="large" />
+            </>
+          }
+          buttonClick={true}
         />
-        <InputText
-          name="lastName"
-          label="Last name"
-          placeholder="Enter your last name"
-          control={control}
-        />
-        <InputText
-          name="middleName"
-          label="Surname"
-          placeholder="Enter your surname"
-          control={control}
-        />
-      </View>
-      <View style={styles.section}>
-        <Text style={styles.title}>Gender</Text>
-        <View style={[styles.gender, styles.mb]}>
-          <RadioButton checked={!checked} setChecked={setChecked} />
-          <Text style={styles.genderText}>Male</Text>
+        <View style={styles.section}>
+          <Text style={styles.title}>Personal info</Text>
+          <InputText
+            name="firstName"
+            label="First name"
+            placeholder="Enter your first name"
+            control={control}
+          />
+          <InputText
+            name="lastName"
+            label="Last name"
+            placeholder="Enter your last name"
+            control={control}
+          />
+          <InputText
+            name="middleName"
+            label="Surname"
+            placeholder="Enter your surname"
+            control={control}
+          />
         </View>
-        <View style={styles.gender}>
-          <RadioButton checked={checked} setChecked={setChecked} />
-          <Text style={styles.genderText}>Female</Text>
+        <View style={styles.section}>
+          <Text style={styles.title}>Gender</Text>
+          <View style={[styles.gender, styles.mb]}>
+            <RadioButton checked={!checked} setChecked={setChecked} />
+            <Text style={styles.genderText}>Male</Text>
+          </View>
+          <View style={styles.gender}>
+            <RadioButton checked={checked} setChecked={setChecked} />
+            <Text style={styles.genderText}>Female</Text>
+          </View>
         </View>
-      </View>
-      <View style={styles.section}>
-        <Text style={styles.title}>Date of birth</Text>
-        <DataPiker
-          date={date}
-          setDate={setDate}
-          open={open}
-          setOpen={setOpen}
-          setValue={setValue}
-        />
-        <InputText
-          name="birthDate"
-          label="B-day"
-          placeholder="Enter B-day"
-          control={control}
-          onFocus={() => setOpen(true)}
-          keyboardType="numeric"
-        />
-      </View>
-      <View style={styles.section}>
-        <Text style={styles.title}>Account info</Text>
-        <InputText
-          name="email"
-          label="E-mail"
-          placeholder="example@example.com"
-          control={control}
-        />
-        <PhoneInput
-          name="phone"
-          label="Phone number"
-          placeholder="Enter your phone number"
-          control={control}
-        />
+        <View style={styles.section}>
+          <Text style={styles.title}>Date of birth</Text>
+          <DataPiker
+            date={date}
+            setDate={setDate}
+            open={open}
+            setOpen={setOpen}
+            setValue={setValue}
+          />
+          <InputText
+            name="birthDate"
+            label="B-day"
+            placeholder="Enter B-day"
+            control={control}
+            onFocus={() => setOpen(true)}
+            keyboardType="numeric"
+          />
+        </View>
+        <View style={styles.section}>
+          <Text style={styles.title}>Account info</Text>
+          <InputText
+            name="email"
+            label="E-mail"
+            placeholder="example@example.com"
+            control={control}
+          />
+          <PhoneInput
+            name="phone"
+            label="Phone number"
+            placeholder="Enter your phone number"
+            control={control}
+          />
 
-        <InputText
-          name="country"
-          label="Country"
-          placeholder="Enter your country"
-          control={control}
-        />
-      </View>
-    </ScrollView>
+          <InputText
+            name="country"
+            label="Country"
+            placeholder="Enter your country"
+            control={control}
+          />
+        </View>
+      </ScrollView>
+    </KeyboardAwareScrollView>
   )
 }

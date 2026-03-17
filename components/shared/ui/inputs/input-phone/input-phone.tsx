@@ -91,6 +91,7 @@ export const PhoneInput = <T extends FieldValues>({
             {label && <Text style={[styles.label]}>{label}</Text>}
             <View style={styles.positionRelative}>
               <MaskInput
+                placeholderTextColor={styles.placeholder.color}
                 style={[
                   styles.inputBase,
                   fieldState.error?.message

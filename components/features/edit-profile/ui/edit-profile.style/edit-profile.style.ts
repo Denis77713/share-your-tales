@@ -61,9 +61,7 @@ export const getStylesImg = (theme: AppColorTheme) => {
 
 export const getStyles = (theme: AppColorTheme) => {
   return StyleSheet.create({
-    wrapper: {
-      marginHorizontal: 16,
-    },
+    wrapper: {},
     title: {
       ...TYPOGRAPHY.body_2_bold_16pt,
       fontWeight: 700,
@@ -83,6 +81,14 @@ export const getStyles = (theme: AppColorTheme) => {
     },
     mb: {
       marginBottom: 16,
+    },
+    container: {
+      marginBottom: 62,
+      flex: 1,
+    },
+    scrollContent: {
+      paddingHorizontal: 16,
+      flexGrow: 1,
     },
   })
 }
