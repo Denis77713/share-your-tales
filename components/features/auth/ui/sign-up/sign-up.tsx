@@ -44,9 +44,9 @@ export const SignUp = () => {
     try {
       const response = await signUp({
         variables: {
-          email: data.email,
-          password: data.password,
-          passwordConfirm: data.confirmPassword,
+          email: data.email.trim(),
+          password: data.password.trim(),
+          passwordConfirm: data.confirmPassword.trim(),
         },
       })
       if (response.data?.userSignUp.problem) {
