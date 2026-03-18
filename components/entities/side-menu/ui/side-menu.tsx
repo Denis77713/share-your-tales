@@ -6,6 +6,7 @@ import {
   UserIcon,
 } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks'
+import { getName } from '@shared/hooks/getName'
 import { useAppDispatch, useAppSelector } from '@shared/store'
 import { TextButtonIconLeft } from '@shared/ui'
 import { Avatar } from '@shared/uIkit'
@@ -199,7 +200,9 @@ export const SideMenu: FC<SideMenuProps> = ({
             <View style={styles.wrapper}>
               <Avatar size="medium" style={styles.icon} />
               <Text style={styles.drawerTitle}>
-                {user?.firstName ? user?.firstName : user?.email}
+                {user?.firstName
+                  ? getName(user?.firstName)
+                  : getName(String(user?.email))}
               </Text>
             </View>
 
@@ -209,7 +212,7 @@ export const SideMenu: FC<SideMenuProps> = ({
                 router.navigate(`/(user)/${123}`)
               }}
               style={styles.profile}
-              text={`profile${user?.firstName && ' - ' + user?.firstName}`}
+              text={`profile${user?.firstName ? ' - ' + getName(user?.firstName) : ' - ' + getName(String(user?.email))}`}
               icon={<UserIcon />}
             />
             <TextButtonIconLeft
