@@ -1,22 +1,12 @@
-import { useAppTheme } from '@shared/hooks/use-app-theme'
+import { useTheme } from '@shared/hooks'
 import { View } from 'react-native'
+import { getStyles } from './wrapper.styles'
 
 type WrapperProps = {
   children: React.ReactNode
 }
 
 export const Wrapper: React.FC<WrapperProps> = ({ children }) => {
-  const { theme } = useAppTheme()
-  return (
-    <View
-      style={{
-        backgroundColor: theme.background.bgPrimary,
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      {children}
-    </View>
-  )
+  const styles = useTheme(getStyles)
+  return <View style={styles.wrapper}>{children}</View>
 }

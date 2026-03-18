@@ -5,6 +5,7 @@ import { useAppTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
 import { router, Stack } from 'expo-router'
 import { Pressable, TouchableOpacity } from 'react-native'
+import { styles } from './post.style'
 
 export default function PostsLayout() {
   const { theme } = useAppTheme()
@@ -59,7 +60,7 @@ export default function PostsLayout() {
             headerRight: () => (
               <Pressable
                 onPress={() => dispatch(switchUpload())}
-                style={{ marginRight: 16 }}
+                style={styles.mr}
               >
                 <CloseIcon
                   width={24}

@@ -165,7 +165,7 @@ export const SideMenu: FC<SideMenuProps> = ({
   return (
     <>
       <View
-        style={{ flex: 1 }}
+        style={styles.flex}
         {...(disableSwipe ? {} : panResponder.panHandlers)}
       >
         {children}

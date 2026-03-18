@@ -57,5 +57,8 @@ export const getStyles = (
       justifyContent: 'flex-start',
       alignItems: 'flex-start',
     },
+    flex: {
+      flex: 1,
+    },
   })
 }
