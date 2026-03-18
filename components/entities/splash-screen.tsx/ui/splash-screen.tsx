@@ -1,16 +1,22 @@
 import { useTheme } from '@shared/hooks'
-import { getStyles } from 'app/index.style'
-import React from 'react'
-import { Image } from 'react-native'
+import { Image, Platform } from 'react-native'
+import { Spinner } from './spinner'
+import { getStyles } from './splash-screen.styles'
 
 export function SplashScreen() {
   const styles = useTheme(getStyles)
 
   return (
-    <Image
-      source={require('../../../../assets/images/indexFon.png')}
-      style={styles.image}
-      resizeMode="cover"
-    />
+    <>
+      {Platform.OS === 'ios' ? (
+        <Image
+          source={require('../../../../assets/images/indexFon.png')}
+          style={styles.image}
+          resizeMode="cover"
+        />
+      ) : (
+        <Spinner />
+      )}
+    </>
   )
 }
