@@ -19,7 +19,16 @@ export const userSchema = z.object({
     ),
   avatarUrl: z.string().optional(),
   country: z.string().optional(),
-  email: z.string().optional(),
+  email: z
+    .string()
+    .optional()
+    .refine(
+      (val) => {
+        if (!val) return true
+        return z.string().email().safeParse(val).success
+      },
+      { message: 'Некорректный email' },
+    ),
   firstName: z.string().optional(),
   gender: z.enum([GenderType.Female, GenderType.Male]).optional(),
   lastName: z.string().optional(),
@@ -30,7 +39,6 @@ export const userSchema = z.object({
     .refine(
       (val) => {
         if (!val) return true
-        // Убираем всё кроме цифр
         const digits = val.replace(/\D/g, '')
         return digits.length === 10
       },
