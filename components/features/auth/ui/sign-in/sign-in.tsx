@@ -1,8 +1,5 @@
-import {
-  SignInFormData,
-  SignInSchema,
-} from '@features/auth/libs/validation'
-import { signInReducer } from '@features/auth/model/auth-slice'
+import { signInSubmit } from '@features/auth/api/signInSubmit'
+import { SignInSchema } from '@features/auth/libs/validation'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSignInMutation } from '@shared/api/graphql/generated'
 import { useTheme } from '@shared/hooks'
@@ -34,39 +31,17 @@ export const SignIn = () => {
     },
     mode: 'onBlur',
   })
-  console.log(isValid)
   const [signIn, { loading }] = useSignInMutation()
   const [errorText, setErrorText] = useState<string | null>(null)
-  const dispatch = useAppDispatch()
 
-  const onSubmit = async (data: SignInFormData) => {
-    setErrorText(null)
-    try {
-      const response = await signIn({
-        variables: {
-          email: data.email,
-          password: data.password,
-        },
-      })
-      if (response.data?.userSignIn.problem) {
-        setErrorText(response.data?.userSignIn.problem.message)
-      } else {
-        const user = response.data?.userSignIn.user
-        const token = response.data?.userSignIn.token
-        dispatch(signInReducer({ user, token }))
-        router.replace('/(tabs)/main')
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
+  const dispatch = useAppDispatch()
 
   const styles = useTheme(getStyles)
   return (
     <KeyboardAwareScrollView
       style={styles.container}
       contentContainerStyle={styles.scrollContent}
-      bottomOffset={20}
+      bottomOffset={0}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >
@@ -102,7 +77,9 @@ export const SignIn = () => {
       <Button
         style={styles.button}
         text="Continue"
-        onPress={handleSubmit(onSubmit)}
+        onPress={handleSubmit((data) =>
+          signInSubmit(data, signIn, setErrorText, dispatch),
+        )}
         disabled={!isValid}
         isLoading={loading}
       />

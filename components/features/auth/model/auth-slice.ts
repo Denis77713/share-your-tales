@@ -11,7 +11,7 @@ type UserModel =
       avatarUrl?: string | null | undefined
       birthDate?: string | null | undefined
       country?: string | null | undefined
-      gender?: string | null | undefined
+      gender?: string | null
       phone?: string | null | undefined
       createdAt: string
       updatedAt: string
@@ -23,11 +23,13 @@ type UserModel =
 interface AuthState {
   user: UserModel | null
   token: string | null | undefined
+  password: string | null
 }
 
 const initialState: AuthState = {
   user: null,
   token: null,
+  password: null,
 }
 
 const authSlice = createSlice({
@@ -37,20 +39,34 @@ const authSlice = createSlice({
     logout: (state) => {
       state.user = null
       state.token = null
+      state.password = null
     },
     signInReducer: (state, action: { payload: AuthState }) => {
-      const { user, token } = action.payload
+      const { user, token, password } = action.payload
       state.user = user
       state.token = token
+      state.password = password
     },
     signUpReducer: (state, action: { payload: AuthState }) => {
-      const { user, token } = action.payload
+      const { user, token, password } = action.payload
       state.user = user
       state.token = token
+      state.password = password
+    },
+    testToken: (state, action: { payload: string }) => {
+      state.token = action.payload
+    },
+    updateUser: (state, action: { payload: UserModel }) => {
+      state.user = action.payload
     },
   },
 })
 
-export const { logout, signInReducer, signUpReducer } =
-  authSlice.actions
+export const {
+  logout,
+  signInReducer,
+  signUpReducer,
+  testToken,
+  updateUser,
+} = authSlice.actions
 export default authSlice.reducer

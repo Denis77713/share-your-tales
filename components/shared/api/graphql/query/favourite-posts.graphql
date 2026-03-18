@@ -1,0 +1,38 @@
+query GetFavouritePosts($afterCursor: String, $limit: Int = 10) {
+  favouritePosts(
+    input: { afterCursor: $afterCursor, limit: $limit }
+  ) {
+    data {
+      id
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      authorId
+      author {
+        id
+        email
+        firstName
+        lastName
+        middleName
+        avatarUrl
+        birthDate
+        country
+        gender
+        phone
+        createdAt
+        updatedAt
+        deletedAt
+      }
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}

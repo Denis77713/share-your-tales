@@ -3,10 +3,16 @@ import { StyleSheet } from 'react-native'
 
 export const getStyles = (
   theme: AppColorTheme,
-  size: 'small' | 'medium' | 'large',
+  size: 'post' | 'small' | 'medium' | 'large',
 ) => {
   const avatarSize =
-    size === 'small' ? 40 : size === 'medium' ? 80 : 160
+    size === 'post'
+      ? 24
+      : size === 'small'
+        ? 40
+        : size === 'medium'
+          ? 80
+          : 160
 
   return StyleSheet.create({
     iconColor: {

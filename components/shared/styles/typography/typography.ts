@@ -48,6 +48,11 @@ export const TYPOGRAPHY = {
     lineHeight: 21,
     ...FONT_OUTFIT.medium,
   },
+  body_2_bold_16pt: {
+    fontSize: 16,
+    lineHeight: 21,
+    ...FONT_OUTFIT.bold,
+  },
   body_3_medium_14pt: {
     fontSize: 14,
     lineHeight: 19,

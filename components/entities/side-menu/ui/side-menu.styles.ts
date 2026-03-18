@@ -36,7 +36,7 @@ export const getStyles = (
     drawerContent: {
       flex: 1,
       marginTop: 80,
-      marginBottom: 40,
+      marginBottom: 80,
       paddingHorizontal: 32,
       flexDirection: 'column',
       justifyContent: 'space-between',
@@ -51,6 +51,14 @@ export const getStyles = (
     },
     profile: {
       marginBottom: 32,
+    },
+    wrapper: {
+      flexDirection: 'column',
+      justifyContent: 'flex-start',
+      alignItems: 'flex-start',
+    },
+    flex: {
+      flex: 1,
     },
   })
 }

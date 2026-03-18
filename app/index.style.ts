@@ -19,6 +19,11 @@ export const getStyles = (theme: AppColorTheme) => {
     button2: {
       position: 'absolute',
       bottom: 170,
+      flexDirection: 'row',
+    },
+    text: {
+      marginLeft: 8,
+      color: theme.text.contrast,
     },
   })
 }

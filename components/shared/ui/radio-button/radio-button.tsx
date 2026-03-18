@@ -1,15 +1,18 @@
 import { useTheme } from '@shared/hooks/use-theme'
-import { useState } from 'react'
 import { Pressable, View, ViewProps } from 'react-native'
 import { getStyles } from './radio-button.style'
 
-type RadioButtonProps = ViewProps & {}
+type RadioButtonProps = ViewProps & {
+  checked: boolean
+  setChecked: React.Dispatch<React.SetStateAction<boolean>>
+}
 
 export const RadioButton: React.FC<RadioButtonProps> = ({
   style,
+  checked,
+  setChecked,
   ...props
 }) => {
-  const [checked, setChecked] = useState(false)
   const styles = useTheme(getStyles)
 
   return (
@@ -22,7 +25,7 @@ export const RadioButton: React.FC<RadioButtonProps> = ({
           : styles.radioButtonUnchecked,
         style,
       ]}
-      onPress={() => setChecked(true)}
+      onPress={() => setChecked((prev) => !prev)}
     >
       {checked && <View style={styles.radioButtonIcon}></View>}
     </Pressable>

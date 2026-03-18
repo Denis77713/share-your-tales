@@ -1,0 +1,39 @@
+mutation CreatePost(
+  $title: String!
+  $description: String!
+  $mediaUrl: String!
+) {
+  postCreate(
+    input: {
+      title: $title
+      description: $description
+      mediaUrl: $mediaUrl
+    }
+  ) {
+    id
+    title
+    description
+    mediaUrl
+    likesCount
+    isLiked
+    authorId
+    author {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}

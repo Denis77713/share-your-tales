@@ -30,6 +30,7 @@ export type Colors = typeof colors
 
 export const APP_LIGHT_COLOR_THEME = {
   background: {
+    black: '#131313',
     bgPrimary: '#FFFFFF',
     bgPrimaryOpacity: 'rgba(0, 0, 0, 0.5)',
     bgSecondary: '#F4F5F4',
@@ -46,6 +47,8 @@ export const APP_LIGHT_COLOR_THEME = {
     borderUnderline: '#87B71F',
   },
   text: {
+    contrast: '#FFFFFF',
+
     registrationSuccess: '#FFFFFF',
     textPrimary: '#131313',
     title: '#87B71F',
@@ -89,6 +92,10 @@ export const APP_LIGHT_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#CFCFCF',
+    photoCamera: {
+      ellipse: '#87B71F',
+      icon: '#FFFFFF',
+    },
     eyeIcon: {
       initial: '#9B9B9B',
       typing: '#131313',
@@ -124,6 +131,25 @@ export const APP_LIGHT_COLOR_THEME = {
     },
   },
   control: {
+    datePicker: {
+      bg: '#FFFFFF',
+      top: '#87B71F',
+      bottom: '#C2534C',
+      opacity: 'rgba(0, 0, 0, 0.4)',
+      title: '#131313',
+    },
+    delete: {
+      color: '#C2534C',
+      text: '#FFFFFF',
+      icon: '#FFFFFF',
+    },
+    imageUpload: {
+      border: '#87B71F',
+      icon: '#87B71F',
+      background: '#F4F5F4',
+      text: '#131313',
+    },
+    backArrow: '#131313',
     button: {
       large: {
         buttonInitial: '#87B71F',
@@ -181,10 +207,21 @@ export const APP_LIGHT_COLOR_THEME = {
       },
     },
   },
+  post: {
+    background: '#F4F5F4',
+    title: '#131313',
+    date: '#9B9B9B',
+    userName: '#9B9B9B',
+    likesActive: '#87B71F',
+    likes: '#9B9B9B',
+    likesCount: '#131313',
+    share: '#131313',
+  },
 }
 
 export const APP_DARK_COLOR_THEME = {
   background: {
+    black: '#131313',
     bgPrimary: '#131313',
     bgPrimaryOpacity: 'rgba(0, 0, 0, 0.5)',
     bgSecondary: '#1B1B1B',
@@ -201,6 +238,7 @@ export const APP_DARK_COLOR_THEME = {
     borderUnderline: '#B8DE64',
   },
   text: {
+    contrast: '#FFFFFF',
     title: '#B8DE64',
     textPrimary: '#FFFFFF',
     registrationSuccess: '#131313',
@@ -245,6 +283,10 @@ export const APP_DARK_COLOR_THEME = {
     iconNegative: '#C2534C',
     iconDisabled: '#696969',
     iconInitial: '#303030',
+    photoCamera: {
+      ellipse: '#B8DE64',
+      icon: '#131313',
+    },
     eyeIcon: {
       initial: '#696969',
       typing: '#DEDEDE',
@@ -281,6 +323,25 @@ export const APP_DARK_COLOR_THEME = {
     },
   },
   control: {
+    datePicker: {
+      bg: '#131313',
+      top: '#B8DE64',
+      bottom: '#C2534C',
+      opacity: 'rgba(255, 255, 255, 0.4)',
+      title: '#ffffff',
+    },
+    delete: {
+      color: '#C2534C',
+      text: '#FFFFFF',
+      icon: '#FFFFFF',
+    },
+    imageUpload: {
+      border: '#696969',
+      icon: '#B8DE64',
+      background: '#303030',
+      text: '#FFFFFF',
+    },
+    backArrow: '#ffffff',
     button: {
       large: {
         buttonInitial: '#303030',
@@ -337,6 +398,16 @@ export const APP_DARK_COLOR_THEME = {
         icon: '#B8DE64',
       },
     },
+  },
+  post: {
+    background: '#1B1B1B',
+    title: '#FFFFFF',
+    date: '#9B9B9B',
+    userName: '#9B9B9B',
+    likesActive: '#B8DE64',
+    likes: '#DEDEDE',
+    likesCount: '#9B9B9B',
+    share: '#DEDEDE',
   },
 }
 export type AppColorTheme = typeof APP_LIGHT_COLOR_THEME

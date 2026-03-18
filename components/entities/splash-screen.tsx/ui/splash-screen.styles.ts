@@ -7,5 +7,9 @@ export const getStyles = (theme: AppColorTheme) => {
       flex: 1,
       width: '100%',
     },
+    container: {
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
   })
 }

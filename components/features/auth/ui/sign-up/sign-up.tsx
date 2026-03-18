@@ -44,9 +44,9 @@ export const SignUp = () => {
     try {
       const response = await signUp({
         variables: {
-          email: data.email,
-          password: data.password,
-          passwordConfirm: data.confirmPassword,
+          email: data.email.trim(),
+          password: data.password.trim(),
+          passwordConfirm: data.confirmPassword.trim(),
         },
       })
       if (response.data?.userSignUp.problem) {
@@ -54,10 +54,11 @@ export const SignUp = () => {
       } else {
         const user = response.data?.userSignUp.user
         const token = response.data?.userSignUp.token
-        dispatch(signUpReducer({ user, token }))
+        dispatch(
+          signUpReducer({ user, token, password: data.password }),
+        )
         router.replace('/(auth)/registration-success')
       }
-      console.log(response)
     } catch (err) {
       console.log(err)
     }
@@ -69,7 +70,6 @@ export const SignUp = () => {
     <KeyboardAwareScrollView
       style={styles.container}
       contentContainerStyle={styles.scrollContent}
-      bottomOffset={20}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >

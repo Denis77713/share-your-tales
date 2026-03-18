@@ -1,4 +1,4 @@
-import { LoginPage } from '@pages/login/ui/login-page'
+import { LoginPage } from '@pages/auth/login/ui/login-page'
 
 const Login = () => {
   return <LoginPage />

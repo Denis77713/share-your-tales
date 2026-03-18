@@ -1,0 +1,29 @@
+query GetPost($id: String!) {
+  post(input: { id: $id }) {
+    id
+    title
+    description
+    mediaUrl
+    likesCount
+    isLiked
+    authorId
+    author {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}

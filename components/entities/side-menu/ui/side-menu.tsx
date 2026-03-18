@@ -26,24 +26,24 @@ const DRAWER_WIDTH = width * 0.8
 
 type SideMenuProps = {
   children: React.ReactNode
-  userName: string
+  disableSwipe: boolean
 }
 
 export const SideMenu: FC<SideMenuProps> = ({
   children,
-  userName,
+  disableSwipe,
 }) => {
   const { theme, themeId, setDark, setLight } = useAppTheme()
-
   const styles = useMemo(
     () => getStyles(theme, DRAWER_WIDTH),
     [theme],
   )
   const isOpened = useAppSelector((state) => state.sideMenu.isOpened)
-  const dispatch = useAppDispatch()
 
+  const dispatch = useAppDispatch()
   const translateX = useRef(new Animated.Value(-DRAWER_WIDTH)).current
   const overlayOpacity = useRef(new Animated.Value(0)).current
+  const user = useAppSelector((state) => state.auth.user)
 
   useEffect(() => {
     if (isOpened) {
@@ -78,6 +78,7 @@ export const SideMenu: FC<SideMenuProps> = ({
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, gestureState) => {
+        if (disableSwipe) return false
         const isFromLeftEdge = gestureState.x0 < 30
         const isHorizontalSwipe =
           Math.abs(gestureState.dx) > Math.abs(gestureState.dy)
@@ -162,7 +163,10 @@ export const SideMenu: FC<SideMenuProps> = ({
 
   return (
     <>
-      <View style={{ flex: 1 }} {...panResponder.panHandlers}>
+      <View
+        style={styles.flex}
+        {...(disableSwipe ? {} : panResponder.panHandlers)}
+      >
         {children}
       </View>
 
@@ -192,11 +196,20 @@ export const SideMenu: FC<SideMenuProps> = ({
       >
         <View style={styles.drawerContent}>
           <View>
-            <Avatar size="medium" style={styles.icon} />
-            <Text style={styles.drawerTitle}>{userName}</Text>
+            <View style={styles.wrapper}>
+              <Avatar size="medium" style={styles.icon} />
+              <Text style={styles.drawerTitle}>
+                {user?.firstName ? user?.firstName : user?.email}
+              </Text>
+            </View>
+
             <TextButtonIconLeft
+              onPress={() => {
+                dispatch(switchSideMenu(false))
+                router.navigate(`/(user)/${123}`)
+              }}
               style={styles.profile}
-              text="profile"
+              text={`profile${user?.firstName && ' - ' + user?.firstName}`}
               icon={<UserIcon />}
             />
             <TextButtonIconLeft

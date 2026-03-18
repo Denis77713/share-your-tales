@@ -1,11 +1,7 @@
-import { Text } from 'react-native'
+import { MainPage } from '@pages/tabs/main/ui/main-page'
 
 const Main = () => {
-  return (
-    <>
-      <Text>main</Text>
-    </>
-  )
+  return <MainPage />
 }
 
 export default Main

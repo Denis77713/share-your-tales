@@ -13,6 +13,7 @@ export const getStyles = (theme: AppColorTheme) => {
       marginHorizontal: 16,
     },
     title: {
+      color: theme.text.textPrimary,
       ...TYPOGRAPHY.title_2_Medium_32pt,
     },
   })

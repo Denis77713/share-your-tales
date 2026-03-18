@@ -1,4 +1,4 @@
-import { RegisterPage } from '@pages/register/ui/register-page'
+import { RegisterPage } from '@pages/auth/register/ui/register-page'
 
 const Register = () => {
   return <RegisterPage />

@@ -1,0 +1,50 @@
+mutation EditProfile(
+  $avatarUrl: String
+  $birthDate: String
+  $country: String
+  $email: String!
+  $firstName: String
+  $gender: GenderType
+  $lastName: String
+  $middleName: String
+  $phone: String
+) {
+  userEditProfile(
+    input: {
+      avatarUrl: $avatarUrl
+      birthDate: $birthDate
+      country: $country
+      email: $email
+      firstName: $firstName
+      gender: $gender
+      lastName: $lastName
+      middleName: $middleName
+      phone: $phone
+    }
+  ) {
+    problem {
+      __typename
+      ... on EmailAlreadyUsedProblem {
+        message
+      }
+      ... on PhoneAlreadyUsedProblem {
+        message
+      }
+    }
+    user {
+      id
+      email
+      firstName
+      lastName
+      middleName
+      avatarUrl
+      birthDate
+      country
+      gender
+      phone
+      createdAt
+      updatedAt
+      deletedAt
+    }
+  }
+}
