@@ -91,7 +91,6 @@ export const PostsList: FC<PostsListProps> = ({
           },
         })
       }
-      console.log(res)
     } catch (e) {
       console.log(e)
     }

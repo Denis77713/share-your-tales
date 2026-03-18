@@ -36,7 +36,7 @@ export const CreatePostContent = () => {
   const onSubmit = async (data: createPostFormData) => {
     if (imageUrl.length !== 0) {
       try {
-        const res = await createPost({
+        await createPost({
           variables: {
             mediaUrl: imageUrl,
             title: data.title,
@@ -44,7 +44,6 @@ export const CreatePostContent = () => {
           },
         })
         router.push('/(tabs)/my-posts')
-        console.log(res)
       } catch (err) {
         console.log(JSON.stringify(err, null, 2))
       }

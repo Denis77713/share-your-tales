@@ -28,7 +28,6 @@ const Index = () => {
       }
     }
     signInCheck()
-    console.log(123)
   })
 
   const styles = useTheme(getStyles)

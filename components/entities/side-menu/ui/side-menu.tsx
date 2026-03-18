@@ -34,7 +34,6 @@ export const SideMenu: FC<SideMenuProps> = ({
   disableSwipe,
 }) => {
   const { theme, themeId, setDark, setLight } = useAppTheme()
-  console.log(disableSwipe)
   const styles = useMemo(
     () => getStyles(theme, DRAWER_WIDTH),
     [theme],
