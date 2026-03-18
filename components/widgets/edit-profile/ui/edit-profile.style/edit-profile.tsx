@@ -99,7 +99,7 @@ export const EditProfile = () => {
 
       const response = await editProfile({ variables })
       console.log(response)
-      if (response.data) {
+      if (response.data?.userEditProfile.user) {
         dispatch(updateUser(response.data.userEditProfile.user))
       }
     } catch (err) {
