@@ -57,7 +57,7 @@ export const getStyles = (theme: AppColorTheme) => {
       width: '90%',
       padding: 20,
       alignItems: 'center',
-      shadowColor: '#000',
+      shadowColor: theme.background.black,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
       shadowRadius: 4,

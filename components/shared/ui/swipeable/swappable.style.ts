@@ -23,7 +23,7 @@ export const getStyles = (theme: AppColorTheme) => {
       alignItems: 'center',
     },
     deleteText: {
-      color: '#fff',
+      color: theme.text.contrast,
       fontWeight: 'bold',
     },
     text: {
