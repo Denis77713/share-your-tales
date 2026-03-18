@@ -2,15 +2,18 @@ import { SideMenu } from '@entities/side-menu'
 import { switchUpload } from '@features/image-upload/model/image-upload-slice'
 import { BackArrowIcon, CloseIcon } from '@shared/assets'
 import { useAppTheme } from '@shared/hooks'
-import { useAppDispatch } from '@shared/store'
+import { useAppDispatch, useAppSelector } from '@shared/store'
 import { router, Stack } from 'expo-router'
 import { Pressable, TouchableOpacity } from 'react-native'
 
 export default function PostsLayout() {
   const { theme } = useAppTheme()
   const dispatch = useAppDispatch()
+  const disableSwipe = useAppSelector(
+    (state) => state.sideMenu.disableSwipe,
+  )
   return (
-    <SideMenu userName="User">
+    <SideMenu disableSwipe={disableSwipe}>
       <Stack
         screenOptions={{
           headerStyle: {

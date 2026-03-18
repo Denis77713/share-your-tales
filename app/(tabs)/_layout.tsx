@@ -11,6 +11,9 @@ import { Tabs } from 'expo-router'
 function TabsLayout() {
   const { theme } = useAppTheme()
   const user = useAppSelector((state) => state.auth.user)
+  const disableSwipe = useAppSelector(
+    (state) => state.sideMenu.disableSwipe,
+  )
   const routes = [
     {
       name: 'main',
@@ -32,7 +35,7 @@ function TabsLayout() {
     },
   ]
   return (
-    <SideMenu userName="User">
+    <SideMenu disableSwipe={disableSwipe}>
       <Tabs
         screenOptions={({ route }) => ({
           tabBarActiveTintColor: theme.icon.iconAccent,

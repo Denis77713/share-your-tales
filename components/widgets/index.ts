@@ -1,4 +1,5 @@
 export * from './demo-ui'
+export * from './edit-profile'
 export * from './favorites'
 export * from './header-tabs'
 export * from './main'

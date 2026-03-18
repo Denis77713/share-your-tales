@@ -1,10 +1,10 @@
 import sideMenuSlice from '@entities/side-menu/model/side-menu-slice'
 import authSlice from '@features/auth/model/auth-slice'
-import profileUploadSlice from '@features/edit-profile/model/edit-profile-slice'
 import imageUploadSlice from '@features/image-upload/model/image-upload-slice'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { configureStore } from '@reduxjs/toolkit'
 import themeSlice from '@shared/styles/theme/theme-slice'
+import profileUploadSlice from '@widgets/edit-profile/model/edit-profile-slice'
 
 import {
   TypedUseSelectorHook,

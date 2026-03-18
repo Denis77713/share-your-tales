@@ -1,5 +1,6 @@
+import { switchDisableSwipe } from '@entities/side-menu'
 import { api } from '@shared/api'
-import { useAppSelector } from '@shared/store'
+import { useAppDispatch, useAppSelector } from '@shared/store'
 import * as ImagePicker from 'expo-image-picker'
 import React, { useEffect, useState } from 'react'
 import {
@@ -39,7 +40,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     useState<ImagePicker.ImagePickerAsset | null>(null)
   const [uploading, setUploading] = useState(false)
   const [isModal, setIsModal] = useState(false)
-
+  const dispatch = useAppDispatch()
   const uploadImageToServer = async (
     image: ImagePicker.ImagePickerAsset,
   ) => {
@@ -134,6 +135,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     setImageUrl('')
     setUploading(false)
   }, [clearImg])
+
+  useEffect(() => {
+    dispatch(switchDisableSwipe(isModal))
+  }, [isModal])
 
   return (
     <>
