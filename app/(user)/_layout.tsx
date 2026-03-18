@@ -3,7 +3,7 @@ import { useAppTheme } from '@shared/hooks'
 import { useAppDispatch, useAppSelector } from '@shared/store'
 import { TextButton } from '@shared/ui'
 import { switchEditProfile } from '@widgets/edit-profile/model/edit-profile-slice'
-import { Stack } from 'expo-router'
+import { router, Stack } from 'expo-router'
 
 export default function UserLayout() {
   const { theme } = useAppTheme()
@@ -38,7 +38,10 @@ export default function UserLayout() {
             headerRight: () => (
               <TextButton
                 text="Done"
-                onPress={() => dispatch(switchEditProfile())}
+                onPress={() => {
+                  dispatch(switchEditProfile())
+                  router.back()
+                }}
               />
             ),
           }}
