@@ -209,7 +209,7 @@ export const SideMenu: FC<SideMenuProps> = ({
                 router.navigate(`/(user)/${123}`)
               }}
               style={styles.profile}
-              text="profile"
+              text={`profile${user?.firstName && ' - ' + user?.firstName}`}
               icon={<UserIcon />}
             />
             <TextButtonIconLeft

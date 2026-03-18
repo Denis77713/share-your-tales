@@ -14,8 +14,8 @@ export const signInSubmit = async (
   try {
     const response = await signIn({
       variables: {
-        email: data.email,
-        password: data.password,
+        email: data.email.trim(),
+        password: data.password.trim(),
       },
     })
     if (response.data?.userSignIn.problem) {

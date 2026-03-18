@@ -26,7 +26,7 @@ import {
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['auth'],
+  whitelist: ['auth', 'theme'],
 }
 
 const rootReducer = combineReducers({
